@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T15:10:59.595299+00:00",
+  "updated_at": "2026-11-29T05:15:23.923250+00:00",
   "resorts": {
     "chamonix": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 0.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 121.8,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 121.5,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 269.7,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 268.9,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -28,22 +28,22 @@
     "val-disere": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 35.9,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 35.8,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 105.5,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 105.2,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 183.9,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 183.4,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -51,22 +51,22 @@
     "meribel": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 31.9,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 31.8,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 107.3,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 107.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 129.7,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 129.3,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -74,22 +74,22 @@
     "val-thorens": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 117.4,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 117.1,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 126.3,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 125.9,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 199.9,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 199.3,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -97,22 +97,22 @@
     "les-arcs": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 0.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 115.1,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 114.8,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 215.5,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 214.9,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -120,22 +120,22 @@
     "avoriaz": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 108.7,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 108.4,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 139.6,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 139.2,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 141.9,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 141.5,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -143,22 +143,22 @@
     "les-deux-alpes": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 43.2,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 43.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 147.8,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 147.4,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 243.5,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 242.8,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -166,22 +166,22 @@
     "serre-chevalier": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 0.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 47.2,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 47.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 72.3,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 72.1,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -189,22 +189,22 @@
     "flaine": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 55.3,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 54.7,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 140.0,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 139.6,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 156.8,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 156.4,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -212,22 +212,22 @@
     "la-clusaz": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 0.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 53.7,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 53.5,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 55.8,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 55.6,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -235,22 +235,22 @@
     "megeve": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 0.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 100.8,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 100.5,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 121.9,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 121.6,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -258,22 +258,22 @@
     "morzine": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 0.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 69.8,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 69.6,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 109.0,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 108.7,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -281,22 +281,22 @@
     "zermatt": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 0.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 122.8,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 122.5,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 132.5,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 132.1,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -304,22 +304,22 @@
     "verbier": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 20.2,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 19.5,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 76.2,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 76.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 177.8,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 177.3,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -327,22 +327,22 @@
     "st-moritz": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 15.6,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 24.9,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 24.8,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 31.0,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 30.9,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -350,22 +350,22 @@
     "saas-fee": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 4.6,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 4.5,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 91.3,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 91.0,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 140.0,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 139.6,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -373,22 +373,22 @@
     "grindelwald": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 0.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 29.6,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 29.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 48.3,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 48.1,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -396,22 +396,22 @@
     "adelboden-lenk": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 0.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 54.4,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 54.2,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 76.6,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 76.4,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -419,22 +419,22 @@
     "engelberg": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 14.6,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 14.3,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 62.6,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 62.4,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 139.0,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 138.6,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -442,22 +442,22 @@
     "crans-montana": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 29.0,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 28.9,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 91.2,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 90.9,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 175.9,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 175.4,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -465,22 +465,22 @@
     "st-anton": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 1.4,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 49.2,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 49.1,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 55.5,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 55.3,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -488,22 +488,22 @@
     "ischgl": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 2.6,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 2.2,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 32.2,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 32.1,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 38.0,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 37.9,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -511,21 +511,21 @@
     "kitzbuhel": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 4.6,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 4.5,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 10.5,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
@@ -534,22 +534,22 @@
     "solden": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 1.8,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 65.0,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 64.8,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 96.8,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 96.5,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -557,21 +557,21 @@
     "mayrhofen": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 2.1,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 5.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 13.4,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
@@ -580,21 +580,21 @@
     "saalbach": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 0.8,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 4.8,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 10.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
@@ -603,21 +603,21 @@
     "zell-am-see": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 0.9,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 2.7,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 8.4,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
@@ -626,21 +626,21 @@
     "obertauern": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 8.4,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 10.3,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 10.9,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
@@ -649,22 +649,22 @@
     "obergurgl": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 11.9,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 16.2,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 20.4,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 20.3,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -672,22 +672,22 @@
     "stubai-glacier": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 6.6,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 6.5,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 66.3,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 66.1,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 95.2,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 94.9,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -695,22 +695,22 @@
     "cortina": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 2.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 14.6,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 18.1,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 18.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -718,22 +718,22 @@
     "cervinia": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 17.8,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 102.1,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 101.8,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 129.5,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 129.1,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -741,22 +741,22 @@
     "livigno": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 10.1,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 24.7,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 24.6,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 26.4,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 26.3,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -764,21 +764,21 @@
     "val-gardena": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 0.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 11.8,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 14.7,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
@@ -787,22 +787,22 @@
     "madonna-di-campiglio": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 10.4,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 18.8,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 18.7,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 20.5,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 20.4,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -810,22 +810,22 @@
     "courmayeur": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 2.5,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 79.3,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 79.1,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 168.2,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 167.7,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -833,21 +833,21 @@
     "kronplatz": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 0.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 8.3,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 13.6,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
@@ -856,21 +856,21 @@
     "3-zinnen": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 0.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 10.3,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 13.6,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
@@ -879,22 +879,22 @@
     "sestriere": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 26.3,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 26.2,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 34.9,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 34.8,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 35.1,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 35.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -902,22 +902,22 @@
     "garmisch": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 7.6,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 8.1,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 24.6,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 24.5,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -925,22 +925,22 @@
     "oberstdorf": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 7.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 13.3,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 13.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 27.7,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 27.6,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -948,22 +948,22 @@
     "kaprun": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 1.8,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 44.3,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 44.2,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 72.8,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 72.6,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -971,22 +971,22 @@
     "isola-2000": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 6.4,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 5.7,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 32.5,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 32.4,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 43.1,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 43.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -994,22 +994,22 @@
     "belle-plagne": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 109.3,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 109.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 137.4,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 137.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 220.2,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 219.6,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -1017,22 +1017,22 @@
     "tignes": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 89.5,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 89.2,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 184.5,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 184.0,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
-        "pack_cm": 213.6,
+        "last_hour": "2026-11-29T06:00",
+        "pack_cm": 213.0,
         "depot_applied": true,
         "nwp_glacier_floor_cm": 0.0
       }
@@ -1040,21 +1040,21 @@
     "saalbach-leogang": {
       "base": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 3.1,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "mid": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 6.4,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
       },
       "peak": {
         "season": "2026-2027",
-        "last_hour": "2026-11-28T16:00",
+        "last_hour": "2026-11-29T06:00",
         "pack_cm": 10.0,
         "depot_applied": false,
         "nwp_glacier_floor_cm": 0.0
