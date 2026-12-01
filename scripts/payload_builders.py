@@ -1,4 +1,4 @@
-"""JSON payload builders for public (41-resort) and personal (10-resort) tracker outputs."""
+"""JSON payload builders for public (41-resort), personal (10-resort), and extended snow feeds."""
 
 from __future__ import annotations
 
@@ -112,3 +112,48 @@ def build_personal_payloads(
     history_entries.append(entry)
     history_entries.sort(key=lambda x: x["date"])
     return tracker_payload, {"history": history_entries}
+
+
+def build_extended_payload(
+    extended_resorts: list[dict[str, Any]],
+    metrics_by_id: dict[str, dict[str, Any]],
+    public_ids: set[str],
+    personal_ids: set[str],
+    climatology_ids: set[str],
+    now_utc: datetime,
+    scope: str = "",
+) -> dict[str, Any]:
+    """Build compact slug-keyed all-resorts-snow.json payload for individual resort pages."""
+    resorts_map: dict[str, dict[str, Any]] = {}
+    for entry in extended_resorts:
+        slug = entry["slug"]
+        tid = entry.get("tracker_id") or slug
+        m = metrics_by_id.get(tid)
+        if not m:
+            continue
+        source = "public" if tid in public_ids else ("personal" if tid in personal_ids else "extended")
+        record: dict[str, Any] = {
+            "source": source,
+            "base_elevation": int(entry["base_elevation"]),
+            "mid_elevation": int(m["mid_elevation"]),
+            "peak_elevation": int(entry["peak_elevation"]),
+            "snow_depth_base_cm": m["snow_depth_base_cm"],
+            "snow_depth_cm": m["snow_depth_cm"],
+            "snow_depth_peak_cm": m["snow_depth_peak_cm"],
+            "current_snowfall_cm": m["current_snowfall_cm"],
+            "snowfall_base_cm": m["snowfall_base_cm"],
+            "snowfall_peak_cm": m["snowfall_peak_cm"],
+            "avg_freezing_level_m": m["avg_freezing_level_m"],
+        }
+        if tid in climatology_ids:
+            record["snow_anomaly_pct"] = m["snow_anomaly_pct"]
+        resorts_map[slug] = record
+
+    return {
+        "schema_version": 1,
+        "last_updated": now_utc.isoformat(),
+        "scope": scope or f"{len(resorts_map)} tracked European resorts",
+        "resort_count": len(resorts_map),
+        "benchmark_count": len(public_ids),
+        "resorts": resorts_map,
+    }

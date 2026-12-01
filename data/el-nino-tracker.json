@@ -1,17 +1,17 @@
 {
-  "last_updated": "2026-12-01T05:15:22.807798+00:00",
+  "last_updated": "2026-12-01T09:20:10.228018+00:00",
   "summary": {
     "overall_sample_size": 41,
     "high_altitude_snow_anomaly_pct": -35.3,
     "mid_altitude_snow_anomaly_pct": -32.2,
     "low_altitude_snow_anomaly_pct": -57.1,
-    "high_altitude_snow_depth_cm": 85.9,
-    "mid_altitude_snow_depth_cm": 59.7,
-    "low_altitude_snow_depth_cm": 31.2,
+    "high_altitude_snow_depth_cm": 86.3,
+    "mid_altitude_snow_depth_cm": 61.4,
+    "low_altitude_snow_depth_cm": 32.7,
     "high_altitude_baseline_depth_cm": 70.2,
     "mid_altitude_baseline_depth_cm": 49.7,
     "low_altitude_baseline_depth_cm": 37.7,
-    "overall_avg_freezing_level_m": 2006
+    "overall_avg_freezing_level_m": 2015
   },
   "resorts": [
     {
@@ -29,10 +29,10 @@
       "baseline_snowfall_cm": 28.7,
       "snow_anomaly_pct": -67.8,
       "weekly_precip_mm": 13.2,
-      "avg_freezing_level_m": 2385,
-      "snow_depth_cm": 120.6,
+      "avg_freezing_level_m": 2398,
+      "snow_depth_cm": 120.5,
       "snow_depth_base_cm": 0.0,
-      "snow_depth_peak_cm": 267.0,
+      "snow_depth_peak_cm": 266.8,
       "baseline_snow_depth_cm": 87.5
     },
     {
@@ -50,10 +50,10 @@
       "baseline_snowfall_cm": 24.6,
       "snow_anomaly_pct": -67.6,
       "weekly_precip_mm": 11.5,
-      "avg_freezing_level_m": 2244,
-      "snow_depth_cm": 104.2,
-      "snow_depth_base_cm": 33.1,
-      "snow_depth_peak_cm": 181.6,
+      "avg_freezing_level_m": 2245,
+      "snow_depth_cm": 104.1,
+      "snow_depth_base_cm": 33.0,
+      "snow_depth_peak_cm": 181.5,
       "baseline_snow_depth_cm": 83.0
     },
     {
@@ -71,10 +71,10 @@
       "baseline_snowfall_cm": 24.4,
       "snow_anomaly_pct": -66.7,
       "weekly_precip_mm": 13.6,
-      "avg_freezing_level_m": 2190,
-      "snow_depth_cm": 106.0,
-      "snow_depth_base_cm": 27.8,
-      "snow_depth_peak_cm": 128.1,
+      "avg_freezing_level_m": 2192,
+      "snow_depth_cm": 105.9,
+      "snow_depth_base_cm": 27.7,
+      "snow_depth_peak_cm": 128.0,
       "baseline_snow_depth_cm": 66.2
     },
     {
@@ -92,10 +92,10 @@
       "baseline_snowfall_cm": 23.7,
       "snow_anomaly_pct": -55.1,
       "weekly_precip_mm": 16.9,
-      "avg_freezing_level_m": 2393,
-      "snow_depth_cm": 124.7,
-      "snow_depth_base_cm": 116.0,
-      "snow_depth_peak_cm": 197.5,
+      "avg_freezing_level_m": 2394,
+      "snow_depth_cm": 124.6,
+      "snow_depth_base_cm": 115.9,
+      "snow_depth_peak_cm": 197.3,
       "baseline_snow_depth_cm": 68.5
     },
     {
@@ -113,10 +113,10 @@
       "baseline_snowfall_cm": 27.8,
       "snow_anomaly_pct": -72.8,
       "weekly_precip_mm": 13.4,
-      "avg_freezing_level_m": 2177,
-      "snow_depth_cm": 113.9,
+      "avg_freezing_level_m": 2184,
+      "snow_depth_cm": 113.8,
       "snow_depth_base_cm": 0.0,
-      "snow_depth_peak_cm": 213.1,
+      "snow_depth_peak_cm": 212.9,
       "baseline_snow_depth_cm": 73.2
     },
     {
@@ -134,10 +134,10 @@
       "baseline_snowfall_cm": 29.3,
       "snow_anomaly_pct": -51.5,
       "weekly_precip_mm": 20.5,
-      "avg_freezing_level_m": 2113,
-      "snow_depth_cm": 138.1,
-      "snow_depth_base_cm": 107.0,
-      "snow_depth_peak_cm": 140.3,
+      "avg_freezing_level_m": 2131,
+      "snow_depth_cm": 138.0,
+      "snow_depth_base_cm": 106.9,
+      "snow_depth_peak_cm": 140.2,
       "baseline_snow_depth_cm": 37.2
     },
     {
@@ -155,10 +155,10 @@
       "baseline_snowfall_cm": 29.1,
       "snow_anomaly_pct": 36.6,
       "weekly_precip_mm": 57.1,
-      "avg_freezing_level_m": 2450,
-      "snow_depth_cm": 146.1,
-      "snow_depth_base_cm": 39.4,
-      "snow_depth_peak_cm": 240.8,
+      "avg_freezing_level_m": 2451,
+      "snow_depth_cm": 146.0,
+      "snow_depth_base_cm": 39.2,
+      "snow_depth_peak_cm": 240.6,
       "baseline_snow_depth_cm": 59.2
     },
     {
@@ -176,10 +176,10 @@
       "baseline_snowfall_cm": 19.0,
       "snow_anomaly_pct": -2.4,
       "weekly_precip_mm": 27.1,
-      "avg_freezing_level_m": 2233,
+      "avg_freezing_level_m": 2244,
       "snow_depth_cm": 44.8,
       "snow_depth_base_cm": 0.0,
-      "snow_depth_peak_cm": 71.5,
+      "snow_depth_peak_cm": 71.4,
       "baseline_snow_depth_cm": 54.0
     },
     {
@@ -197,10 +197,10 @@
       "baseline_snowfall_cm": 28.6,
       "snow_anomaly_pct": -54.5,
       "weekly_precip_mm": 19.0,
-      "avg_freezing_level_m": 2187,
-      "snow_depth_cm": 138.2,
+      "avg_freezing_level_m": 2197,
+      "snow_depth_cm": 138.1,
       "snow_depth_base_cm": 50.4,
-      "snow_depth_peak_cm": 155.0,
+      "snow_depth_peak_cm": 154.9,
       "baseline_snow_depth_cm": 80.3
     },
     {
@@ -218,7 +218,7 @@
       "baseline_snowfall_cm": 23.2,
       "snow_anomaly_pct": -84.6,
       "weekly_precip_mm": 26.9,
-      "avg_freezing_level_m": 2036,
+      "avg_freezing_level_m": 2047,
       "snow_depth_cm": 52.7,
       "snow_depth_base_cm": 0.0,
       "snow_depth_peak_cm": 55.0,
@@ -239,10 +239,10 @@
       "baseline_snowfall_cm": 28.5,
       "snow_anomaly_pct": -72.0,
       "weekly_precip_mm": 19.3,
-      "avg_freezing_level_m": 2030,
-      "snow_depth_cm": 98.3,
+      "avg_freezing_level_m": 2043,
+      "snow_depth_cm": 98.2,
       "snow_depth_base_cm": 0.0,
-      "snow_depth_peak_cm": 120.4,
+      "snow_depth_peak_cm": 120.3,
       "baseline_snow_depth_cm": 52.5
     },
     {
@@ -260,10 +260,10 @@
       "baseline_snowfall_cm": 20.8,
       "snow_anomaly_pct": -60.6,
       "weekly_precip_mm": 15.9,
-      "avg_freezing_level_m": 1981,
-      "snow_depth_cm": 66.3,
+      "avg_freezing_level_m": 1993,
+      "snow_depth_cm": 66.2,
       "snow_depth_base_cm": 0.0,
-      "snow_depth_peak_cm": 107.7,
+      "snow_depth_peak_cm": 107.6,
       "baseline_snow_depth_cm": 31.3
     },
     {
@@ -281,8 +281,8 @@
       "baseline_snowfall_cm": 15.1,
       "snow_anomaly_pct": -38.3,
       "weekly_precip_mm": 13.4,
-      "avg_freezing_level_m": 2426,
-      "snow_depth_cm": 121.3,
+      "avg_freezing_level_m": 2427,
+      "snow_depth_cm": 121.2,
       "snow_depth_base_cm": 0.0,
       "snow_depth_peak_cm": 157.0,
       "baseline_snow_depth_cm": 81.2
@@ -302,10 +302,10 @@
       "baseline_snowfall_cm": 21.6,
       "snow_anomaly_pct": -71.8,
       "weekly_precip_mm": 8.9,
-      "avg_freezing_level_m": 2304,
-      "snow_depth_cm": 75.2,
-      "snow_depth_base_cm": 19.0,
-      "snow_depth_peak_cm": 175.9,
+      "avg_freezing_level_m": 2308,
+      "snow_depth_cm": 75.1,
+      "snow_depth_base_cm": 17.0,
+      "snow_depth_peak_cm": 175.8,
       "baseline_snow_depth_cm": 78.8
     },
     {
@@ -323,10 +323,10 @@
       "baseline_snowfall_cm": 12.4,
       "snow_anomaly_pct": -13.1,
       "weekly_precip_mm": 15.6,
-      "avg_freezing_level_m": 2157,
-      "snow_depth_cm": 34.0,
-      "snow_depth_base_cm": 18.0,
-      "snow_depth_peak_cm": 42.7,
+      "avg_freezing_level_m": 2160,
+      "snow_depth_cm": 40.0,
+      "snow_depth_base_cm": 17.0,
+      "snow_depth_peak_cm": 41.0,
       "baseline_snow_depth_cm": 69.0
     },
     {
@@ -344,9 +344,9 @@
       "baseline_snowfall_cm": 14.0,
       "snow_anomaly_pct": -56.0,
       "weekly_precip_mm": 8.9,
-      "avg_freezing_level_m": 2309,
-      "snow_depth_cm": 90.2,
-      "snow_depth_base_cm": 47.0,
+      "avg_freezing_level_m": 2313,
+      "snow_depth_cm": 90.1,
+      "snow_depth_base_cm": 43.0,
       "snow_depth_peak_cm": 161.0,
       "baseline_snow_depth_cm": 93.2
     },
@@ -365,7 +365,7 @@
       "baseline_snowfall_cm": 24.5,
       "snow_anomaly_pct": -76.6,
       "weekly_precip_mm": 8.3,
-      "avg_freezing_level_m": 2061,
+      "avg_freezing_level_m": 2075,
       "snow_depth_cm": 46.0,
       "snow_depth_base_cm": 0.0,
       "snow_depth_peak_cm": 55.0,
@@ -386,10 +386,10 @@
       "baseline_snowfall_cm": 22.5,
       "snow_anomaly_pct": -77.3,
       "weekly_precip_mm": 7.4,
-      "avg_freezing_level_m": 2023,
+      "avg_freezing_level_m": 2041,
       "snow_depth_cm": 51.7,
       "snow_depth_base_cm": 0.0,
-      "snow_depth_peak_cm": 75.7,
+      "snow_depth_peak_cm": 75.6,
       "baseline_snow_depth_cm": 64.5
     },
     {
@@ -407,10 +407,10 @@
       "baseline_snowfall_cm": 27.1,
       "snow_anomaly_pct": -73.7,
       "weekly_precip_mm": 10.4,
-      "avg_freezing_level_m": 2049,
+      "avg_freezing_level_m": 2062,
       "snow_depth_cm": 62.0,
-      "snow_depth_base_cm": 12.0,
-      "snow_depth_peak_cm": 138.0,
+      "snow_depth_base_cm": 11.0,
+      "snow_depth_peak_cm": 137.9,
       "baseline_snow_depth_cm": 61.6
     },
     {
@@ -428,10 +428,10 @@
       "baseline_snowfall_cm": 19.4,
       "snow_anomaly_pct": -75.5,
       "weekly_precip_mm": 7.1,
-      "avg_freezing_level_m": 2145,
-      "snow_depth_cm": 90.1,
+      "avg_freezing_level_m": 2153,
+      "snow_depth_cm": 90.0,
       "snow_depth_base_cm": 25.7,
-      "snow_depth_peak_cm": 174.1,
+      "snow_depth_peak_cm": 174.0,
       "baseline_snow_depth_cm": 55.4
     },
     {
@@ -449,9 +449,9 @@
       "baseline_snowfall_cm": 23.5,
       "snow_anomaly_pct": -50.0,
       "weekly_precip_mm": 17.6,
-      "avg_freezing_level_m": 1909,
+      "avg_freezing_level_m": 1913,
       "snow_depth_cm": 48.6,
-      "snow_depth_base_cm": 18.0,
+      "snow_depth_base_cm": 14.0,
       "snow_depth_peak_cm": 55.3,
       "baseline_snow_depth_cm": 60.1
     },
@@ -470,9 +470,9 @@
       "baseline_snowfall_cm": 16.9,
       "snow_anomaly_pct": -21.3,
       "weekly_precip_mm": 19.2,
-      "avg_freezing_level_m": 1916,
+      "avg_freezing_level_m": 1922,
       "snow_depth_cm": 34.0,
-      "snow_depth_base_cm": 20.0,
+      "snow_depth_base_cm": 17.0,
       "snow_depth_peak_cm": 37.6,
       "baseline_snow_depth_cm": 62.2
     },
@@ -491,8 +491,8 @@
       "baseline_snowfall_cm": 15.1,
       "snow_anomaly_pct": -58.7,
       "weekly_precip_mm": 9.2,
-      "avg_freezing_level_m": 1562,
-      "snow_depth_cm": 8.0,
+      "avg_freezing_level_m": 1582,
+      "snow_depth_cm": 9.0,
       "snow_depth_base_cm": 4.5,
       "snow_depth_peak_cm": 10.8,
       "baseline_snow_depth_cm": 27.3
@@ -512,10 +512,10 @@
       "baseline_snowfall_cm": 14.2,
       "snow_anomaly_pct": -25.1,
       "weekly_precip_mm": 15.6,
-      "avg_freezing_level_m": 2279,
-      "snow_depth_cm": 64.7,
-      "snow_depth_base_cm": 17.0,
-      "snow_depth_peak_cm": 96.0,
+      "avg_freezing_level_m": 2288,
+      "snow_depth_cm": 64.6,
+      "snow_depth_base_cm": 26.0,
+      "snow_depth_peak_cm": 95.9,
       "baseline_snow_depth_cm": 61.0
     },
     {
@@ -533,10 +533,10 @@
       "baseline_snowfall_cm": 16.8,
       "snow_anomaly_pct": -61.3,
       "weekly_precip_mm": 9.7,
-      "avg_freezing_level_m": 1579,
-      "snow_depth_cm": 17.0,
-      "snow_depth_base_cm": 4.0,
-      "snow_depth_peak_cm": 41.0,
+      "avg_freezing_level_m": 1591,
+      "snow_depth_cm": 21.0,
+      "snow_depth_base_cm": 3.0,
+      "snow_depth_peak_cm": 46.0,
       "baseline_snow_depth_cm": 37.8
     },
     {
@@ -554,10 +554,10 @@
       "baseline_snowfall_cm": 13.6,
       "snow_anomaly_pct": -70.7,
       "weekly_precip_mm": 6.0,
-      "avg_freezing_level_m": 1526,
-      "snow_depth_cm": 9.0,
+      "avg_freezing_level_m": 1541,
+      "snow_depth_cm": 11.0,
       "snow_depth_base_cm": 6.0,
-      "snow_depth_peak_cm": 9.9,
+      "snow_depth_peak_cm": 13.4,
       "baseline_snow_depth_cm": 26.4
     },
     {
@@ -575,7 +575,7 @@
       "baseline_snowfall_cm": 16.0,
       "snow_anomaly_pct": -78.1,
       "weekly_precip_mm": 5.2,
-      "avg_freezing_level_m": 1426,
+      "avg_freezing_level_m": 1436,
       "snow_depth_cm": 9.0,
       "snow_depth_base_cm": 4.0,
       "snow_depth_peak_cm": 11.2,
@@ -596,9 +596,9 @@
       "baseline_snowfall_cm": 14.9,
       "snow_anomaly_pct": -62.4,
       "weekly_precip_mm": 8.6,
-      "avg_freezing_level_m": 1582,
+      "avg_freezing_level_m": 1589,
       "snow_depth_cm": 24.0,
-      "snow_depth_base_cm": 18.0,
+      "snow_depth_base_cm": 19.0,
       "snow_depth_peak_cm": 27.3,
       "baseline_snow_depth_cm": 34.1
     },
@@ -617,10 +617,10 @@
       "baseline_snowfall_cm": 10.8,
       "snow_anomaly_pct": 29.6,
       "weekly_precip_mm": 20.2,
-      "avg_freezing_level_m": 2062,
-      "snow_depth_cm": 34.0,
-      "snow_depth_base_cm": 17.4,
-      "snow_depth_peak_cm": 40.0,
+      "avg_freezing_level_m": 2072,
+      "snow_depth_cm": 39.0,
+      "snow_depth_base_cm": 19.9,
+      "snow_depth_peak_cm": 45.0,
       "baseline_snow_depth_cm": 58.2
     },
     {
@@ -638,10 +638,10 @@
       "baseline_snowfall_cm": 15.2,
       "snow_anomaly_pct": -8.4,
       "weekly_precip_mm": 20.0,
-      "avg_freezing_level_m": 2178,
-      "snow_depth_cm": 65.6,
-      "snow_depth_base_cm": 34.0,
-      "snow_depth_peak_cm": 94.9,
+      "avg_freezing_level_m": 2185,
+      "snow_depth_cm": 65.5,
+      "snow_depth_base_cm": 39.0,
+      "snow_depth_peak_cm": 94.8,
       "baseline_snow_depth_cm": 65.7
     },
     {
@@ -659,10 +659,10 @@
       "baseline_snowfall_cm": 7.6,
       "snow_anomaly_pct": 14.2,
       "weekly_precip_mm": 12.5,
-      "avg_freezing_level_m": 1891,
-      "snow_depth_cm": 33.0,
-      "snow_depth_base_cm": 9.0,
-      "snow_depth_peak_cm": 45.0,
+      "avg_freezing_level_m": 1895,
+      "snow_depth_cm": 38.0,
+      "snow_depth_base_cm": 10.0,
+      "snow_depth_peak_cm": 44.0,
       "baseline_snow_depth_cm": 36.5
     },
     {
@@ -680,10 +680,10 @@
       "baseline_snowfall_cm": 16.8,
       "snow_anomaly_pct": -40.4,
       "weekly_precip_mm": 14.4,
-      "avg_freezing_level_m": 2442,
-      "snow_depth_cm": 100.8,
+      "avg_freezing_level_m": 2446,
+      "snow_depth_cm": 100.7,
       "snow_depth_base_cm": 67.0,
-      "snow_depth_peak_cm": 128.0,
+      "snow_depth_peak_cm": 127.9,
       "baseline_snow_depth_cm": 82.4
     },
     {
@@ -701,10 +701,10 @@
       "baseline_snowfall_cm": 11.4,
       "snow_anomaly_pct": 2.5,
       "weekly_precip_mm": 17.0,
-      "avg_freezing_level_m": 1884,
-      "snow_depth_cm": 34.0,
-      "snow_depth_base_cm": 21.0,
-      "snow_depth_peak_cm": 40.7,
+      "avg_freezing_level_m": 1890,
+      "snow_depth_cm": 31.0,
+      "snow_depth_base_cm": 20.0,
+      "snow_depth_peak_cm": 38.0,
       "baseline_snow_depth_cm": 62.0
     },
     {
@@ -722,10 +722,10 @@
       "baseline_snowfall_cm": 6.1,
       "snow_anomaly_pct": -25.4,
       "weekly_precip_mm": 6.7,
-      "avg_freezing_level_m": 1756,
-      "snow_depth_cm": 37.0,
-      "snow_depth_base_cm": 23.0,
-      "snow_depth_peak_cm": 46.5,
+      "avg_freezing_level_m": 1767,
+      "snow_depth_cm": 44.0,
+      "snow_depth_base_cm": 28.0,
+      "snow_depth_peak_cm": 55.3,
       "baseline_snow_depth_cm": 28.6
     },
     {
@@ -743,10 +743,10 @@
       "baseline_snowfall_cm": 8.9,
       "snow_anomaly_pct": 60.4,
       "weekly_precip_mm": 21.1,
-      "avg_freezing_level_m": 1829,
-      "snow_depth_cm": 26.0,
-      "snow_depth_base_cm": 16.0,
-      "snow_depth_peak_cm": 33.0,
+      "avg_freezing_level_m": 1836,
+      "snow_depth_cm": 34.0,
+      "snow_depth_base_cm": 21.0,
+      "snow_depth_peak_cm": 38.0,
       "baseline_snow_depth_cm": 34.8
     },
     {
@@ -764,10 +764,10 @@
       "baseline_snowfall_cm": 22.5,
       "snow_anomaly_pct": -35.3,
       "weekly_precip_mm": 21.0,
-      "avg_freezing_level_m": 2000,
-      "snow_depth_cm": 78.4,
-      "snow_depth_base_cm": 11.0,
-      "snow_depth_peak_cm": 166.3,
+      "avg_freezing_level_m": 1999,
+      "snow_depth_cm": 78.3,
+      "snow_depth_base_cm": 12.0,
+      "snow_depth_peak_cm": 166.2,
       "baseline_snow_depth_cm": 82.8
     },
     {
@@ -785,10 +785,10 @@
       "baseline_snowfall_cm": 6.2,
       "snow_anomaly_pct": -31.1,
       "weekly_precip_mm": 6.5,
-      "avg_freezing_level_m": 1484,
-      "snow_depth_cm": 22.0,
+      "avg_freezing_level_m": 1492,
+      "snow_depth_cm": 26.0,
       "snow_depth_base_cm": 0.0,
-      "snow_depth_peak_cm": 37.0,
+      "snow_depth_peak_cm": 43.0,
       "baseline_snow_depth_cm": 31.5
     },
     {
@@ -806,10 +806,10 @@
       "baseline_snowfall_cm": 6.3,
       "snow_anomaly_pct": 5.6,
       "weekly_precip_mm": 9.8,
-      "avg_freezing_level_m": 1330,
-      "snow_depth_cm": 16.0,
-      "snow_depth_base_cm": 9.0,
-      "snow_depth_peak_cm": 33.0,
+      "avg_freezing_level_m": 1331,
+      "snow_depth_cm": 18.0,
+      "snow_depth_base_cm": 10.0,
+      "snow_depth_peak_cm": 35.0,
       "baseline_snow_depth_cm": 36.3
     },
     {
@@ -827,7 +827,7 @@
       "baseline_snowfall_cm": 16.8,
       "snow_anomaly_pct": -10.8,
       "weekly_precip_mm": 21.6,
-      "avg_freezing_level_m": 2274,
+      "avg_freezing_level_m": 2272,
       "snow_depth_cm": 34.4,
       "snow_depth_base_cm": 24.9,
       "snow_depth_peak_cm": 34.6,
@@ -848,8 +848,8 @@
       "baseline_snowfall_cm": 19.7,
       "snow_anomaly_pct": -46.7,
       "weekly_precip_mm": 17.5,
-      "avg_freezing_level_m": 1682,
-      "snow_depth_cm": 15.0,
+      "avg_freezing_level_m": 1702,
+      "snow_depth_cm": 17.0,
       "snow_depth_base_cm": 6.3,
       "snow_depth_peak_cm": 33.0,
       "baseline_snow_depth_cm": 27.3
@@ -869,8 +869,8 @@
       "baseline_snowfall_cm": 22.5,
       "snow_anomaly_pct": -58.3,
       "weekly_precip_mm": 14.2,
-      "avg_freezing_level_m": 1769,
-      "snow_depth_cm": 16.0,
+      "avg_freezing_level_m": 1791,
+      "snow_depth_cm": 19.0,
       "snow_depth_base_cm": 4.5,
       "snow_depth_peak_cm": 27.9,
       "baseline_snow_depth_cm": 33.5

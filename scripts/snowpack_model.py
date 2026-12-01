@@ -28,11 +28,7 @@ def find_current_hour_end_idx(
     utc_offset_seconds: int = 0,
     now_utc: datetime | None = None,
 ) -> int:
-    """Return exclusive slice index covering all hourly data up through the current local hour.
-
-    Replaces the old `len(snow_list) - 24` shortcut so morning runs (e.g. 05:15 UTC / 06:15 CET)
-    include overnight snowfall from 00:00 to 06:00 local time rather than stopping at 23:00 yesterday.
-    """
+    """Return exclusive slice index covering all hourly data up through the current local hour."""
     if not time_list:
         return 0
     now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
@@ -69,13 +65,7 @@ def simulate_piste_snowpack(
     prior_state: dict[str, Any] | None = None,
     now_utc: datetime | None = None,
 ) -> tuple[float, dict[str, Any] | None]:
-    """Run cumulative hourly piste accumulation, settling, and degree-hour melt simulation.
-
-    Fixes two seasonal bugs:
-    1. Anchors glacier depot deployment to fixed 15 October rather than a sliding 21-day window.
-    2. Carries snowpack state forward across daily runs (season-long from 1 Sep to 31 Aug)
-       so November/December snow does not drop off a 60-day rolling window in January-April.
-    """
+    """Run cumulative hourly piste accumulation, settling, and degree-hour melt simulation."""
     now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
     season_id, season_start_year = get_ski_season_id(now)
     depot_iso = f"{season_start_year}-{GLACIER_DEPOT_MONTH:02d}-{GLACIER_DEPOT_DAY:02d}T00:00"
@@ -95,21 +85,18 @@ def simulate_piste_snowpack(
         and isinstance(prior_state.get("last_hour"), str)
     ):
         last_hour = prior_state["last_hour"]
-        # Carry forward cleanly if last_hour is present inside the fetched window.
         try:
             pos = time_list[:n].index(last_hour)
             start_idx = pos + 1
             pack_cm = max(0.0, float(prior_state.get("pack_cm", 0.0) or 0.0))
             depot_applied = bool(prior_state.get("depot_applied", False))
         except ValueError:
-            # If last_hour is newer than the window (clock skew), preserve prior pack safely.
             if last_hour >= time_list[n - 1]:
                 return round(max(0.0, float(prior_state.get("pack_cm", 0.0) or 0.0)), 1), prior_state
             start_idx = 0
             pack_cm = 0.0
             depot_applied = False
 
-    # If bootstrapping mid-season after 15 October with no prior state, deploy glacier base at window start.
     if start_idx == 0 and not depot_applied and depot_cm > 0 and time_list[0] > depot_iso:
         pack_cm = max(pack_cm, depot_cm)
         depot_applied = True
@@ -122,15 +109,12 @@ def simulate_piste_snowpack(
         s = float(snow_list[i]) if snow_list[i] is not None else 0.0
         t = float(temp_list[i]) if temp_list[i] is not None else 0.0
 
-        # Compacted piste equivalent (~0.78 of fresh dendritic snowfall).
         if s > 0:
             pack_cm += s * 0.78
 
-        # Gradual settling when sub-zero / near freezing.
         if pack_cm > 0 and t <= 0.5:
             pack_cm *= 0.9998
 
-        # Degree-hour ablation when air temperature exceeds +0.5C.
         if pack_cm > 0 and t > 0.5:
             if is_glacier_sector and elev_m >= 2400:
                 melt_factor = 0.006 if elev_m >= 2850 else 0.010
@@ -158,11 +142,9 @@ def resolve_raw_snow_depth_cm(
     now_utc: datetime,
     prior_nwp_floor_cm: float = 0.0,
     era5_summer_floor_cm: float = 0.0,
+    window_start_iso: str | None = None,
 ) -> tuple[float, float]:
-    """Convert raw NWP snow_depth (m) to seasonal cm without zeroing genuine >250 cm winter snowpacks.
-
-    Returns (seasonal_raw_depth_cm, updated_nwp_glacier_floor_cm).
-    """
+    """Convert raw NWP snow_depth (m) to seasonal cm without zeroing genuine >250 cm winter snowpacks."""
     valid_cm = [float(d) * 100.0 for d in depth_upto_now_m if d is not None]
     if not valid_cm:
         return 0.0, max(0.0, prior_nwp_floor_cm)
@@ -171,15 +153,26 @@ def resolve_raw_snow_depth_cm(
     min_window_cm = min(valid_cm)
     nwp_floor_cm = max(0.0, prior_nwp_floor_cm)
 
-    # Record permanent NWP glacier floor during autumn when seasonal snow is still shallow.
+    # Detect permanent NWP glacier floors either during autumn runs or during a 60-day bootstrap
+    # whose window begins in September/October/November.
+    window_starts_autumn = False
+    if window_start_iso and len(window_start_iso) >= 7:
+        try:
+            window_starts_autumn = int(window_start_iso[5:7]) in EARLY_SEASON_MONTHS
+        except ValueError:
+            window_starts_autumn = False
+
     if now_utc.month in EARLY_SEASON_MONTHS and min_window_cm >= EARLY_SEASON_GLACIER_FLOOR_CM:
         nwp_floor_cm = round(min_window_cm, 1)
+    elif nwp_floor_cm == 0.0 and window_starts_autumn and len(valid_cm) >= 24 * 25:
+        early_slice_min = min(valid_cm[:72])
+        if early_slice_min >= EARLY_SEASON_GLACIER_FLOOR_CM:
+            nwp_floor_cm = round(early_slice_min, 1)
     elif nwp_floor_cm == 0.0 and era5_summer_floor_cm >= 100.0 and min_window_cm >= 150.0:
         nwp_floor_cm = round(min_window_cm, 1)
 
     adjusted_cm = max(0.0, raw_latest_cm - nwp_floor_cm) if nwp_floor_cm >= 100.0 else raw_latest_cm
 
-    # Guard against unflagged permanent glacier cells without cutting off real 250-450 cm winter bases.
     plausibility_ceiling = max(450.0, modelled_depth_cm * 2.5 + 100.0)
     if adjusted_cm >= IMPLAUSIBLE_RAW_DEPTH_CM:
         adjusted_cm = 0.0
@@ -244,11 +237,11 @@ def extract_tier_metrics(
         now_utc=now,
         prior_nwp_floor_cm=prior_nwp_floor,
         era5_summer_floor_cm=era5_summer_floor_cm,
+        window_start_iso=time_list[0] if time_list else None,
     )
     if isinstance(next_state, dict):
         next_state["nwp_glacier_floor_cm"] = updated_nwp_floor
 
-    # Prevent high-canyon NWP grid cells from bleeding snow onto warm valley bases.
     if is_base_tier and avg_freezing_m > (elev_m + 250) and snow_cm < 1.0:
         raw_depth_cm = 0.0
 

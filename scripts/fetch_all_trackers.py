@@ -1,12 +1,11 @@
-"""Unified daily ski weather data pipeline for public (41) and personal (10) trackers.
+"""Unified daily ski weather data pipeline for benchmark (41), personal (10), and extended resorts.
 
-Improvements over v2:
-- Deduplicates overlapping resorts (46 unique resorts instead of 51).
-- Batches Open-Meteo /v1/forecast requests (10 resorts = 30 elevation points per call -> ~5 requests).
-- Reads 10-year ERA5 baselines from precomputed data/climatology-baselines.json (0 archive calls/day).
-- Slices hourly arrays through the current local hour (captures overnight snowfall).
-- Persists cumulative season snowpack state in data/snowpack-state.json (fixes 60-day winter cliff).
-- Validates outputs before writing so broken/empty runs never silently overwrite live feeds.
+Key scaling features:
+- Steady-state daily runs use past_days=8 (<= 14-day Open-Meteo 1.0x weight) thanks to snowpack-state.json.
+- Only resorts missing recent current-season state bootstrap once with past_days=60.
+- Polite batch pacing (~300-360 weighted calls/min) avoids HTTP 429 on shared GitHub Actions runner IPs.
+- Deduplicates across public, personal, and extended catalogues so every unique resort is fetched once.
+- Emits data/all-resorts-snow.json keyed by canonical europe-ski.com slug alongside benchmark feeds.
 """
 
 from __future__ import annotations
@@ -14,27 +13,33 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from payload_builders import build_personal_payloads, build_public_payloads
-from snowpack_model import extract_tier_metrics
+from payload_builders import build_extended_payload, build_personal_payloads, build_public_payloads
+from snowpack_model import extract_tier_metrics, get_ski_season_id
 from tracker_lib import (
     compute_snow_anomaly_pct,
     deduplicate_resorts,
     fetch_json,
     is_already_updated_today,
     lookup_climatology_baseline,
+    needs_bootstrap,
     resolve_resort_geometry,
     validate_tracker_results,
 )
 
-FORECAST_BATCH_SIZE = 10
-FORECAST_PAST_DAYS = 60
+STEADY_PAST_DAYS = 8
+BOOTSTRAP_PAST_DAYS = 60
+STEADY_BATCH_SIZE = 10
+BOOTSTRAP_BATCH_SIZE = 5
+STEADY_PACE_SECONDS = 4.5
+BOOTSTRAP_PACE_SECONDS = 11.0
 
 
-def _build_forecast_url(geoms: list[dict[str, Any]]) -> str:
+def _build_forecast_url(geoms: list[dict[str, Any]], past_days: int) -> str:
     lats: list[str] = []
     lons: list[str] = []
     elevs: list[str] = []
@@ -47,7 +52,7 @@ def _build_forecast_url(geoms: list[dict[str, Any]]) -> str:
         f"latitude={','.join(lats)}"
         f"&longitude={','.join(lons)}"
         f"&elevation={','.join(elevs)}"
-        f"&past_days={FORECAST_PAST_DAYS}&forecast_days=1"
+        f"&past_days={past_days}&forecast_days=1"
         "&hourly=snowfall,precipitation,freezing_level_height,snow_depth,temperature_2m"
         "&timezone=auto"
     )
@@ -55,14 +60,19 @@ def _build_forecast_url(geoms: list[dict[str, Any]]) -> str:
 
 def fetch_forecasts_batched(
     geoms: list[dict[str, Any]],
-    batch_size: int = FORECAST_BATCH_SIZE,
+    past_days: int = STEADY_PAST_DAYS,
+    batch_size: int = STEADY_BATCH_SIZE,
+    pace_seconds: float = STEADY_PACE_SECONDS,
 ) -> dict[str, tuple[dict[str, Any], dict[str, Any], dict[str, Any]]]:
-    """Fetch 3-elevation forecast payloads for all unique resorts in compact multi-location batches."""
+    """Fetch 3-elevation forecast payloads in paced multi-location batches with per-resort fallback."""
     by_id: dict[str, tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = {}
+    if not geoms:
+        return by_id
 
-    for start in range(0, len(geoms), batch_size):
+    total_batches = (len(geoms) + batch_size - 1) // batch_size
+    for batch_idx, start in enumerate(range(0, len(geoms), batch_size), start=1):
         chunk = geoms[start : start + batch_size]
-        url = _build_forecast_url(chunk)
+        url = _build_forecast_url(chunk, past_days=past_days)
         expected_points = len(chunk) * 3
         try:
             payload = fetch_json(url, timeout=25, retries=4, base_backoff=2.0)
@@ -70,19 +80,27 @@ def fetch_forecasts_batched(
                 for idx, g in enumerate(chunk):
                     offset = idx * 3
                     by_id[g["id"]] = (payload[offset], payload[offset + 1], payload[offset + 2])
-                continue
-            raise ValueError(
-                f"Unexpected batch payload length: expected {expected_points}, got {len(payload) if isinstance(payload, list) else type(payload).__name__}"
-            )
+            else:
+                raise ValueError(
+                    f"Unexpected batch payload length: expected {expected_points}, "
+                    f"got {len(payload) if isinstance(payload, list) else type(payload).__name__}"
+                )
         except Exception as err:
-            print(f"[WARN] Batch {start // batch_size + 1} failed ({err}); falling back per resort.", flush=True)
+            print(
+                f"[WARN] Batch {batch_idx}/{total_batches} (past_days={past_days}) failed ({err}); "
+                "falling back per resort.",
+                flush=True,
+            )
             for g in chunk:
                 try:
-                    single = fetch_json(_build_forecast_url([g]), timeout=20, retries=3, base_backoff=2.0)
+                    single = fetch_json(_build_forecast_url([g], past_days=past_days), timeout=20, retries=3, base_backoff=2.0)
                     if isinstance(single, list) and len(single) == 3:
                         by_id[g["id"]] = (single[0], single[1], single[2])
                 except Exception as single_err:
                     print(f"[ERROR] Forecast fetch failed for {g['id']}: {single_err}", flush=True)
+
+        if batch_idx < total_batches and pace_seconds > 0:
+            time.sleep(pace_seconds)
 
     return by_id
 
@@ -98,7 +116,7 @@ def compute_resort_metrics(
     """Compute full tracker metrics for one resort. Returns (metrics, updated_state, fetch_failed)."""
     rid = geom["id"]
     today_utc = now_utc.date()
-    baseline_snow, baseline_depth, era5_summer_floor = lookup_climatology_baseline(
+    baseline_snow, baseline_depth, era5_summer_floor, has_clim = lookup_climatology_baseline(
         climatology, rid, today_utc, previous_resort_data
     )
 
@@ -112,7 +130,7 @@ def compute_resort_metrics(
                 "snowfall_base_cm": float(previous_resort_data.get("snowfall_base_cm", fallback_mid_snow) or 0.0),
                 "snowfall_peak_cm": float(previous_resort_data.get("snowfall_peak_cm", fallback_mid_snow) or 0.0),
                 "baseline_snowfall_cm": round(baseline_snow, 1),
-                "snow_anomaly_pct": compute_snow_anomaly_pct(fallback_mid_snow, baseline_snow),
+                "snow_anomaly_pct": compute_snow_anomaly_pct(fallback_mid_snow, baseline_snow) if has_clim else 0.0,
                 "weekly_precip_mm": float(previous_resort_data.get("weekly_precip_mm", 0.0) or 0.0),
                 "avg_freezing_level_m": int(previous_resort_data.get("avg_freezing_level_m", 0) or 0),
                 "snow_depth_cm": fallback_mid_depth,
@@ -194,7 +212,7 @@ def compute_resort_metrics(
         "snowfall_base_cm": round(base_tier["snow_cm"], 1),
         "snowfall_peak_cm": round(peak_tier["snow_cm"], 1),
         "baseline_snowfall_cm": round(baseline_snow, 1),
-        "snow_anomaly_pct": compute_snow_anomaly_pct(current_snow, baseline_snow),
+        "snow_anomaly_pct": compute_snow_anomaly_pct(current_snow, baseline_snow) if has_clim else 0.0,
         "weekly_precip_mm": round(current_precip, 1),
         "avg_freezing_level_m": round(avg_freezing_level),
         "snow_depth_cm": round(current_snow_depth, 1),
@@ -213,32 +231,57 @@ def _load_json(path: Path, default: Any) -> Any:
         return default
 
 
-def run_pipeline(root_dir: Path, skip_if_updated_today: bool = False, dry_run: bool = False) -> int:
+def run_pipeline(
+    root_dir: Path,
+    skip_if_updated_today: bool = False,
+    dry_run: bool = False,
+    steady_pace: float = STEADY_PACE_SECONDS,
+    bootstrap_pace: float = BOOTSTRAP_PACE_SECONDS,
+) -> int:
     now_utc = datetime.now(timezone.utc)
+    season_id, _ = get_ski_season_id(now_utc)
     public_out = root_dir / "data" / "el-nino-tracker.json"
     public_hist = root_dir / "data" / "season-history.json"
     personal_out = root_dir / "data" / "personal-tracker.json"
     personal_hist = root_dir / "data" / "personal-history.json"
+    extended_out = root_dir / "data" / "all-resorts-snow.json"
     state_path = root_dir / "data" / "snowpack-state.json"
     clim_path = root_dir / "data" / "climatology-baselines.json"
+    extended_cfg_path = root_dir / "extended-resorts.json"
 
-    if skip_if_updated_today and is_already_updated_today(str(public_out), now_utc.date()):
+    has_extended_cfg = extended_cfg_path.exists()
+    if skip_if_updated_today and is_already_updated_today(
+        str(public_out),
+        now_utc.date(),
+        str(extended_out) if has_extended_cfg else None,
+    ):
         print(f"Trackers already have a valid update for {now_utc.date().isoformat()}; skipping.", flush=True)
         return 0
 
     public_resorts = _load_json(root_dir / "resorts.json", [])
     personal_resorts = _load_json(root_dir / "private-data" / "personal-resorts.json", [])
-    unique_resorts = deduplicate_resorts(public_resorts, personal_resorts)
+    extended_doc = _load_json(extended_cfg_path, {}) if has_extended_cfg else {}
+    extended_resorts = extended_doc.get("resorts", []) if isinstance(extended_doc, dict) else []
+
+    unique_resorts = deduplicate_resorts(public_resorts, personal_resorts, extended_resorts)
     if not unique_resorts:
-        print("[ERROR] No resorts found in resorts.json or private-data/personal-resorts.json.", flush=True)
+        print("[ERROR] No resorts found to fetch.", flush=True)
         return 1
 
     climatology = _load_json(clim_path, None)
+    climatology_ids = set((climatology or {}).get("resorts", {}).keys())
     if climatology is None:
         print(f"[WARN] {clim_path} not found; falling back to previous baseline values.", flush=True)
 
     prev_map: dict[str, dict[str, Any]] = {}
-    for prev_file in (public_out, personal_out):
+    if extended_out.exists():
+        ext_prev = _load_json(extended_out, {})
+        ext_by_slug = ext_prev.get("resorts", {}) if isinstance(ext_prev, dict) else {}
+        for entry in extended_resorts:
+            tid = entry.get("tracker_id") or entry["slug"]
+            if entry["slug"] in ext_by_slug:
+                prev_map[tid] = ext_by_slug[entry["slug"]]
+    for prev_file in (personal_out, public_out):
         prev_data = _load_json(prev_file, {})
         for pr in prev_data.get("resorts", []):
             if "id" in pr:
@@ -248,15 +291,40 @@ def run_pipeline(root_dir: Path, skip_if_updated_today: bool = False, dry_run: b
     prior_states = prior_state_doc.get("resorts", {}) if isinstance(prior_state_doc, dict) else {}
 
     geoms = [resolve_resort_geometry(r) for r in unique_resorts]
+    bootstrap_geoms = [g for g in geoms if needs_bootstrap(prior_states.get(g["id"]), season_id, now_utc)]
+    steady_geoms = [g for g in geoms if not needs_bootstrap(prior_states.get(g["id"]), season_id, now_utc)]
+
     print(
-        f"Fetching batched Open-Meteo forecasts for {len(geoms)} unique resorts "
-        f"(deduplicated from {len(public_resorts)} public + {len(personal_resorts)} personal)...",
+        f"Fetching Open-Meteo forecasts for {len(geoms)} unique resorts "
+        f"({len(steady_geoms)} steady past_days={STEADY_PAST_DAYS}, "
+        f"{len(bootstrap_geoms)} bootstrap past_days={BOOTSTRAP_PAST_DAYS})...",
         flush=True,
     )
-    forecasts_by_id = fetch_forecasts_batched(geoms)
+
+    forecasts_by_id: dict[str, tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = {}
+    if steady_geoms:
+        forecasts_by_id.update(
+            fetch_forecasts_batched(
+                steady_geoms,
+                past_days=STEADY_PAST_DAYS,
+                batch_size=STEADY_BATCH_SIZE,
+                pace_seconds=steady_pace,
+            )
+        )
+    if bootstrap_geoms:
+        if steady_geoms and steady_pace > 0:
+            time.sleep(steady_pace)
+        forecasts_by_id.update(
+            fetch_forecasts_batched(
+                bootstrap_geoms,
+                past_days=BOOTSTRAP_PAST_DAYS,
+                batch_size=BOOTSTRAP_BATCH_SIZE,
+                pace_seconds=bootstrap_pace,
+            )
+        )
 
     metrics_by_id: dict[str, dict[str, Any]] = {}
-    updated_states: dict[str, Any] = {}
+    updated_states: dict[str, Any] = dict(prior_states)
     failed_ids: set[str] = set()
 
     for geom in geoms:
@@ -295,6 +363,32 @@ def run_pipeline(root_dir: Path, skip_if_updated_today: bool = False, dry_run: b
             )
         )
 
+    extended_payload: dict[str, Any] | None = None
+    if extended_resorts:
+        public_ids = {r["id"] for r in public_resorts}
+        personal_ids = {r["id"] for r in personal_resorts}
+        extended_payload = build_extended_payload(
+            extended_resorts,
+            metrics_by_id,
+            public_ids=public_ids,
+            personal_ids=personal_ids,
+            climatology_ids=climatology_ids,
+            now_utc=now_utc,
+            scope=str(extended_doc.get("scope", "")),
+        )
+        ext_failed = sum(1 for r in extended_resorts if (r.get("tracker_id") or r["slug"]) in failed_ids)
+        ext_rows = [{"slug": s, **v} for s, v in extended_payload["resorts"].items()]
+        validation_errors.extend(
+            validate_tracker_results(
+                ext_rows,
+                len(extended_resorts),
+                ext_failed,
+                now_utc.date(),
+                "all-resorts-snow",
+                require_baselines=False,
+            )
+        )
+
     if validation_errors:
         print("[ERROR] Pre-commit validation failed; refusing to overwrite tracker files:", flush=True)
         for err in validation_errors:
@@ -303,8 +397,9 @@ def run_pipeline(root_dir: Path, skip_if_updated_today: bool = False, dry_run: b
 
     if dry_run:
         print(
-            f"[DRY-RUN] Validation passed for {len(public_resorts)} public + {len(personal_resorts)} personal resorts "
-            f"(failed forecasts: {len(failed_ids)}).",
+            f"[DRY-RUN] Validation passed for {len(geoms)} unique resorts "
+            f"({len(public_resorts)} public, {len(personal_resorts)} personal, {len(extended_resorts)} extended; "
+            f"failed forecasts: {len(failed_ids)}).",
             flush=True,
         )
         return 0
@@ -315,32 +410,45 @@ def run_pipeline(root_dir: Path, skip_if_updated_today: bool = False, dry_run: b
     if personal_payload is not None and personal_hist_payload is not None:
         personal_out.write_text(json.dumps(personal_payload, indent=2) + "\n", encoding="utf-8")
         personal_hist.write_text(json.dumps(personal_hist_payload, indent=2) + "\n", encoding="utf-8")
+    if extended_payload is not None:
+        extended_out.write_text(json.dumps(extended_payload, separators=(",", ":")) + "\n", encoding="utf-8")
 
     state_payload = {
         "schema_version": 1,
         "updated_at": now_utc.isoformat(),
         "resorts": updated_states,
     }
-    state_path.write_text(json.dumps(state_payload, indent=2) + "\n", encoding="utf-8")
+    state_path.write_text(json.dumps(state_payload, separators=(",", ":")) + "\n", encoding="utf-8")
     print(
-        f"Tracker update complete: {len(public_resorts)} public + {len(personal_resorts)} personal resorts "
-        f"({len(geoms)} unique fetched, {len(failed_ids)} fallback).",
+        f"Tracker update complete: {len(geoms)} unique resorts fetched "
+        f"({len(public_resorts)} public, {len(personal_resorts)} personal, {len(extended_resorts)} extended, "
+        f"{len(failed_ids)} fallback).",
         flush=True,
     )
     return 0
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Fetch and update public and personal ski weather trackers.")
+    parser = argparse.ArgumentParser(description="Fetch and update ski weather trackers.")
     parser.add_argument("--root", default=".", help="Repository root directory.")
     parser.add_argument(
         "--skip-if-updated-today",
         action="store_true",
-        help="Skip cleanly when data/el-nino-tracker.json already has a valid snapshot for today's UTC date.",
+        help="Skip cleanly when trackers already have a valid snapshot for today's UTC date.",
     )
     parser.add_argument("--dry-run", action="store_true", help="Fetch and validate without writing output JSON.")
+    parser.add_argument("--steady-pace", type=float, default=STEADY_PACE_SECONDS)
+    parser.add_argument("--bootstrap-pace", type=float, default=BOOTSTRAP_PACE_SECONDS)
     args = parser.parse_args()
-    sys.exit(run_pipeline(Path(args.root).resolve(), args.skip_if_updated_today, args.dry_run))
+    sys.exit(
+        run_pipeline(
+            Path(args.root).resolve(),
+            skip_if_updated_today=args.skip_if_updated_today,
+            dry_run=args.dry_run,
+            steady_pace=args.steady_pace,
+            bootstrap_pace=args.bootstrap_pace,
+        )
+    )
 
 
 if __name__ == "__main__":

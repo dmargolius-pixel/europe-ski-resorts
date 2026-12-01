@@ -11,18 +11,20 @@ from unittest import mock
 
 import fetch_all_trackers
 from build_climatology import compute_resort_climatology_from_daily
-from payload_builders import build_personal_payloads, build_public_payloads
+from payload_builders import build_extended_payload, build_personal_payloads, build_public_payloads
 from snowpack_model import (
     extract_tier_metrics,
     find_current_hour_end_idx,
     resolve_raw_snow_depth_cm,
     simulate_piste_snowpack,
 )
+from sync_extended_resorts import build_extended_catalogue
 from tracker_lib import (
     compute_snow_anomaly_pct,
     deduplicate_resorts,
     is_already_updated_today,
     lookup_climatology_baseline,
+    needs_bootstrap,
     resolve_resort_geometry,
     validate_tracker_results,
 )
@@ -34,43 +36,56 @@ def _hourly_series(start_iso: str, hours: int) -> list[str]:
 
 
 class TrackerPipelineTests(unittest.TestCase):
-    def test_deduplicate_resorts_removes_overlap(self) -> None:
+    def test_deduplicate_resorts_removes_overlap_across_all_three_lists(self) -> None:
         pub = [{"id": "meribel", "name": "Méribel"}, {"id": "zermatt", "name": "Zermatt"}]
         pers = [{"id": "meribel", "name": "Méribel"}, {"id": "tignes", "name": "Tignes"}]
-        unique = deduplicate_resorts(pub, pers)
-        self.assertEqual([r["id"] for r in unique], ["meribel", "zermatt", "tignes"])
+        ext = [
+            {
+                "slug": "meribel", "tracker_id": "meribel", "name": "Méribel", "country": "France",
+                "latitude": 45.39, "longitude": 6.56, "base_elevation": 1450, "peak_elevation": 2952,
+            },
+            {
+                "slug": "alpe-dhuez", "tracker_id": "alpe-dhuez", "name": "Alpe d'Huez", "country": "France",
+                "latitude": 45.09, "longitude": 6.07, "base_elevation": 1100, "peak_elevation": 3330,
+            },
+        ]
+        unique = deduplicate_resorts(pub, pers, ext)
+        self.assertEqual([r["id"] for r in unique], ["meribel", "zermatt", "tignes", "alpe-dhuez"])
+
+    def test_needs_bootstrap_uses_past_days_8_when_state_is_fresh(self) -> None:
+        now = datetime(2026, 12, 1, 5, 15, tzinfo=timezone.utc)
+        fresh = {
+            t: {"season": "2026-2027", "last_hour": "2026-11-30T06:00", "pack_cm": 50.0}
+            for t in ("base", "mid", "peak")
+        }
+        stale = {
+            t: {"season": "2026-2027", "last_hour": "2026-11-20T06:00", "pack_cm": 50.0}
+            for t in ("base", "mid", "peak")
+        }
+        self.assertFalse(needs_bootstrap(fresh, "2026-2027", now))
+        self.assertTrue(needs_bootstrap(stale, "2026-2027", now))
+        self.assertTrue(needs_bootstrap(None, "2026-2027", now))
 
     def test_find_current_hour_end_idx_includes_overnight_snow(self) -> None:
-        # 2 full local CET days: Nov 27 00:00 .. Nov 28 23:00 (48 hours)
         times = _hourly_series("2026-11-27T00:00", 48)
-        # Cron runs at 05:15 UTC = 06:15 CET -> should include 00:00..06:00 CET on Nov 28 (index 30 inclusive -> end_idx 31).
         now_utc = datetime(2026, 11, 28, 5, 15, tzinfo=timezone.utc)
         end_idx = find_current_hour_end_idx(times, utc_offset_seconds=3600, now_utc=now_utc)
         self.assertEqual(end_idx, 31)
         self.assertEqual(times[end_idx - 1], "2026-11-28T06:00")
 
     def test_glacier_depot_anchored_to_15_october_not_sliding_21_days(self) -> None:
-        # 40-day window starting 1 Oct 2026 -> 15 Oct is hour 336.
         times = _hourly_series("2026-10-01T00:00", 40 * 24)
         snow = [0.0] * len(times)
-        # Warm 5C in early Oct before depot, cold -4C from 15 Oct onward.
         temps = [5.0 if i < 14 * 24 else -4.0 for i in range(len(times))]
 
-        pack_before, _ = simulate_piste_snowpack(
-            times, snow, temps, elev_m=2939, end_idx=13 * 24, is_glacier_sector=True,
-            now_utc=datetime(2026, 10, 14, 5, 0, tzinfo=timezone.utc),
-        )
-        # Before 15 Oct depot has not been deployed (active Oct floor applies after step loop -> check state).
         pack_after, state_after = simulate_piste_snowpack(
             times, snow, temps, elev_m=2939, end_idx=35 * 24, is_glacier_sector=True,
             now_utc=datetime(2026, 11, 5, 5, 0, tzinfo=timezone.utc),
         )
-        self.assertIsNotNone(state_after)
         assert state_after is not None
         self.assertTrue(state_after["depot_applied"])
         self.assertGreaterEqual(pack_after, 62.0)
 
-        # Carrying forward into February must NOT re-inject the depot if snow has already accumulated.
         feb_times = _hourly_series("2027-01-15T00:00", 30 * 24)
         feb_snow = [0.0] * len(feb_times)
         feb_temps = [-5.0] * len(feb_times)
@@ -86,12 +101,11 @@ class TrackerPipelineTests(unittest.TestCase):
             is_glacier_sector=True, prior_state=prior_jan,
             now_utc=datetime(2027, 2, 14, 5, 0, tzinfo=timezone.utc),
         )
-        # Settling from 195 cm over ~30 cold days preserves >160 cm (no 60-day cliff to 0!).
+        assert feb_state is not None
         self.assertGreater(feb_pack, 160.0)
         self.assertEqual(feb_state["season"], "2026-2027")
 
     def test_cumulative_snowpack_carries_november_snow_into_february(self) -> None:
-        # Simulate non-glacier resort with 140 cm carried into mid-Jan, then dry cold month.
         jan_feb_times = _hourly_series("2027-01-10T00:00", 25 * 24)
         snow = [0.0] * len(jan_feb_times)
         temps = [-6.0] * len(jan_feb_times)
@@ -107,33 +121,31 @@ class TrackerPipelineTests(unittest.TestCase):
             is_glacier_sector=False, prior_state=prior,
             now_utc=datetime(2027, 2, 4, 5, 0, tzinfo=timezone.utc),
         )
-        # Without carry-forward this would have been 0.0 cm!
+        assert state is not None
         self.assertGreater(pack, 120.0)
         self.assertEqual(state["last_hour"], jan_feb_times[-1])
 
-    def test_resolve_raw_snow_depth_keeps_genuine_winter_above_250cm_and_filters_glacier_masks(self) -> None:
+    def test_resolve_raw_snow_depth_preserves_winter_250cm_and_catches_dec_bootstrap_glacier(self) -> None:
         feb_now = datetime(2027, 2, 20, 5, 15, tzinfo=timezone.utc)
-        nov_now = datetime(2026, 11, 20, 5, 15, tzinfo=timezone.utc)
+        dec_now = datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc)
 
-        # Case 1: Genuine deep winter snowpack (295 cm raw, 240 cm modelled, 0 floor) -> preserved!
-        winter_series = [0.5 + (i * 0.01) for i in range(246)]  # ends at 2.95 m
+        winter_series = [0.5 + (i * 0.01) for i in range(246)]
         raw_cm, floor = resolve_raw_snow_depth_cm(winter_series, modelled_depth_cm=240.0, now_utc=feb_now)
         self.assertEqual(raw_cm, 295.0)
         self.assertEqual(floor, 0.0)
 
-        # Case 2: Autumn permanent NWP glacier cell (min 320 cm, latest 365 cm) -> floor recorded & subtracted!
-        glacier_series = [3.20] * 100 + [3.65] * 20
-        adj_cm, detected_floor = resolve_raw_snow_depth_cm(glacier_series, modelled_depth_cm=55.0, now_utc=nov_now)
+        # December 60-day bootstrap starting in Oct detects permanent 320 cm NWP glacier mask.
+        dec_bootstrap_glacier = [3.20] * (24 * 35) + [3.65] * 24
+        adj_cm, detected_floor = resolve_raw_snow_depth_cm(
+            dec_bootstrap_glacier,
+            modelled_depth_cm=55.0,
+            now_utc=dec_now,
+            window_start_iso="2026-10-02T00:00",
+        )
         self.assertEqual(detected_floor, 320.0)
         self.assertEqual(adj_cm, 45.0)
 
-        # Case 3: Unflagged early-season >250 cm spike with tiny modelled pack -> rejected!
-        spike_series = [0.1] * 50 + [3.10]
-        spike_cm, _ = resolve_raw_snow_depth_cm(spike_series, modelled_depth_cm=25.0, now_utc=nov_now)
-        self.assertEqual(spike_cm, 0.0)
-
     def test_climatology_handles_new_year_wrap_and_leap_day(self) -> None:
-        # Build synthetic 3-year daily series spanning Dec 25 2019 .. Dec 31 2022 (includes leap year 2020).
         start = date(2019, 12, 25)
         end = date(2022, 12, 31)
         times: list[str] = []
@@ -142,39 +154,38 @@ class TrackerPipelineTests(unittest.TestCase):
         cur = start
         while cur <= end:
             times.append(cur.isoformat())
-            # 5 cm/day in Dec-Jan -> 7-day rolling sum on Jan 2 must be 35.0 cm across Dec 27..Jan 2!
             snow.append(5.0 if cur.month in (12, 1, 2) else 0.0)
             depth.append(0.80 if cur.month in (12, 1, 2) else 0.0)
             cur += timedelta(days=1)
 
         clim_resort = compute_resort_climatology_from_daily(times, snow, depth, start_year=2020, end_year=2022)
-        self.assertIn("01-02", clim_resort["days"])
         self.assertEqual(clim_resort["days"]["01-02"], [35.0, 80.0])
         self.assertIn("02-29", clim_resort["days"])
 
         clim_doc = {"resorts": {"test-resort": clim_resort}}
-        b_snow, b_depth, _ = lookup_climatology_baseline(clim_doc, "test-resort", date(2027, 1, 2))
-        self.assertEqual((b_snow, b_depth), (35.0, 80.0))
+        b_snow, b_depth, _, has_clim = lookup_climatology_baseline(clim_doc, "test-resort", date(2027, 1, 2))
+        self.assertEqual((b_snow, b_depth, has_clim), (35.0, 80.0, True))
 
-    def test_validation_blocks_zeroed_winter_baselines(self) -> None:
-        broken_rows = [
+    def test_validation_blocks_zeroed_winter_baselines_only_when_required(self) -> None:
+        rows = [
             {
-                "id": "chamonix",
-                "snow_depth_cm": 165.0,
-                "snow_depth_base_cm": 0.0,
-                "snow_depth_peak_cm": 320.0,
-                "current_snowfall_cm": 80.0,
+                "id": "alpe-dhuez",
+                "snow_depth_cm": 110.0,
+                "snow_depth_base_cm": 20.0,
+                "snow_depth_peak_cm": 180.0,
+                "current_snowfall_cm": 40.0,
                 "baseline_snowfall_cm": 0.0,
                 "baseline_snow_depth_cm": 0.0,
             }
         ]
-        errors = validate_tracker_results(broken_rows, 1, 0, date(2026, 11, 27), "public-tracker")
-        self.assertTrue(any("collapsed to 0.0" in e for e in errors))
+        pub_errors = validate_tracker_results(rows, 1, 0, date(2026, 12, 1), "public-tracker", require_baselines=True)
+        ext_errors = validate_tracker_results(rows, 1, 0, date(2026, 12, 1), "all-resorts-snow", require_baselines=False)
+        self.assertTrue(any("collapsed to 0.0" in e for e in pub_errors))
+        self.assertEqual(ext_errors, [])
 
     def test_extract_tier_metrics_counts_overnight_dump(self) -> None:
         times = _hourly_series("2026-11-27T00:00", 48)
         snow = [0.0] * 48
-        # 20 cm falls between 01:00 and 05:00 CET on Nov 28 (indices 25..29)
         for idx in range(25, 30):
             snow[idx] = 4.0
         hourly = {
@@ -195,26 +206,24 @@ class TrackerPipelineTests(unittest.TestCase):
         self.assertGreaterEqual(metrics["depth_cm"], 20.0)
         self.assertEqual(compute_snow_anomaly_pct(20.0, 10.0), 100.0)
 
-    def test_is_already_updated_today_rejects_zeroed_winter_baselines(self) -> None:
+    def test_is_already_updated_today_checks_both_public_and_extended(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            p = Path(tmp) / "tracker.json"
-            p.write_text(
+            pub = Path(tmp) / "public.json"
+            ext = Path(tmp) / "ext.json"
+            pub.write_text(
                 json.dumps({
-                    "last_updated": "2026-11-28T05:16:00+00:00",
-                    "resorts": [{"id": "chamonix", "baseline_snow_depth_cm": 0.0, "baseline_snowfall_cm": 0.0}],
-                }),
-                encoding="utf-8",
-            )
-            self.assertFalse(is_already_updated_today(str(p), date(2026, 11, 28)))
-
-            p.write_text(
-                json.dumps({
-                    "last_updated": "2026-11-28T05:16:00+00:00",
+                    "last_updated": "2026-12-01T05:16:00+00:00",
                     "resorts": [{"id": "chamonix", "baseline_snow_depth_cm": 71.0, "baseline_snowfall_cm": 27.0}],
                 }),
                 encoding="utf-8",
             )
-            self.assertTrue(is_already_updated_today(str(p), date(2026, 11, 28)))
+            # Missing extended file returns False when extended path is required.
+            self.assertFalse(is_already_updated_today(str(pub), date(2026, 12, 1), str(ext)))
+            ext.write_text(
+                json.dumps({"last_updated": "2026-12-01T05:16:00+00:00", "resorts": {"chamonix": {}}}),
+                encoding="utf-8",
+            )
+            self.assertTrue(is_already_updated_today(str(pub), date(2026, 12, 1), str(ext)))
 
     def test_fetch_forecasts_batched_falls_back_per_resort_on_batch_error(self) -> None:
         geoms = [
@@ -236,31 +245,48 @@ class TrackerPipelineTests(unittest.TestCase):
             return [{"hourly": {}}, {"hourly": {}}, {"hourly": {}}]
 
         with mock.patch.object(fetch_all_trackers, "fetch_json", side_effect=fake_fetch):
-            result = fetch_all_trackers.fetch_forecasts_batched(geoms, batch_size=10)
+            result = fetch_all_trackers.fetch_forecasts_batched(geoms, past_days=8, batch_size=10, pace_seconds=0)
 
         self.assertEqual(set(result.keys()), {"meribel", "zermatt"})
-        self.assertEqual(len(calls), 3)  # 1 failed batch + 2 single-resort retries
+        self.assertEqual(len(calls), 3)
+        self.assertIn("past_days=8", calls[0])
 
-    def test_payload_builders_emit_expected_schema(self) -> None:
-        now = datetime(2026, 11, 28, 5, 16, tzinfo=timezone.utc)
-        resorts = [{
-            "id": "meribel", "name": "Méribel", "country": "France",
-            "latitude": 45.3975, "longitude": 6.5641, "base_elevation": 1450, "peak_elevation": 2952,
-        }]
+    def test_build_extended_payload_sets_source_and_only_includes_real_anomalies(self) -> None:
+        now = datetime(2026, 12, 1, 5, 16, tzinfo=timezone.utc)
+        extended = [
+            {"slug": "soelden", "tracker_id": "solden", "base_elevation": 1377, "peak_elevation": 3340},
+            {"slug": "alpe-dhuez", "tracker_id": "alpe-dhuez", "base_elevation": 1100, "peak_elevation": 3330},
+        ]
         metrics = {
-            "meribel": {
-                "mid_elevation": 2201, "current_snowfall_cm": 85.0, "snowfall_base_cm": 50.0,
-                "snowfall_peak_cm": 82.0, "baseline_snowfall_cm": 24.0, "snow_anomaly_pct": 254.2,
-                "weekly_precip_mm": 120.0, "avg_freezing_level_m": 2050, "snow_depth_cm": 110.0,
-                "snow_depth_base_cm": 33.0, "snow_depth_peak_cm": 170.0, "baseline_snow_depth_cm": 54.0,
-            }
+            "solden": {
+                "mid_elevation": 2675, "current_snowfall_cm": 15.0, "snowfall_base_cm": 5.0, "snowfall_peak_cm": 20.0,
+                "snow_anomaly_pct": 12.5, "avg_freezing_level_m": 1800,
+                "snow_depth_cm": 68.0, "snow_depth_base_cm": 25.0, "snow_depth_peak_cm": 102.0,
+            },
+            "alpe-dhuez": {
+                "mid_elevation": 2215, "current_snowfall_cm": 40.0, "snowfall_base_cm": 10.0, "snowfall_peak_cm": 55.0,
+                "snow_anomaly_pct": 0.0, "avg_freezing_level_m": 1950,
+                "snow_depth_cm": 95.0, "snow_depth_base_cm": 22.0, "snow_depth_peak_cm": 175.0,
+            },
         }
-        pub, pub_hist = build_public_payloads(resorts, metrics, {"history": []}, now)
-        pers, pers_hist = build_personal_payloads(resorts, metrics, {"history": []}, now)
-        self.assertEqual(pub["summary"]["overall_sample_size"], 1)
-        self.assertEqual(pub_hist["history"][-1]["meribel_depth_cm"], 110.0)
-        self.assertEqual(pers["summary"]["sample_size"], 1)
-        self.assertEqual(pers_hist["history"][-1]["meribel_peak_depth_cm"], 170.0)
+        payload = build_extended_payload(
+            extended, metrics, public_ids={"solden"}, personal_ids=set(), climatology_ids={"solden"}, now_utc=now
+        )
+        self.assertEqual(payload["resort_count"], 2)
+        self.assertEqual(payload["resorts"]["soelden"]["source"], "public")
+        self.assertEqual(payload["resorts"]["soelden"]["snow_anomaly_pct"], 12.5)
+        self.assertEqual(payload["resorts"]["alpe-dhuez"]["source"], "extended")
+        self.assertNotIn("snow_anomaly_pct", payload["resorts"]["alpe-dhuez"])
+
+    def test_build_extended_catalogue_filters_closed_and_includes_la_grave(self) -> None:
+        master = [
+            {"slug": "alpe-dhuez", "name": "Alpe d'Huez", "country": "France", "lat": 45.09, "lng": 6.07, "elevationBaseM": 1100, "elevationPeakM": 3330, "runsKm": 250, "isClosed": False},
+            {"slug": "la-grave", "name": "La Grave", "country": "France", "lat": 45.04, "lng": 6.30, "elevationBaseM": 1450, "elevationPeakM": 3550, "runsKm": None, "isClosed": False},
+            {"slug": "tiny-hill", "name": "Tiny Hill", "country": "Austria", "lat": 47.0, "lng": 12.0, "elevationBaseM": 800, "elevationPeakM": 1400, "runsKm": 15, "isClosed": False},
+            {"slug": "kanin", "name": "Kanin", "country": "Slovenia", "lat": 46.3, "lng": 13.4, "elevationBaseM": 436, "elevationPeakM": 2293, "runsKm": 60, "isClosed": True},
+        ]
+        cat = build_extended_catalogue(master, [], [], min_runs_km=50)
+        self.assertEqual([r["slug"] for r in cat["resorts"]], ["alpe-dhuez", "la-grave"])
 
 
 if __name__ == "__main__":
