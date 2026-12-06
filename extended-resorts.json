@@ -1,26 +1,50 @@
 {
   "schema_version": 1,
-  "min_runs_km": 50,
-  "scope": "Open resorts with >= 50 km runs plus 41 Alpine benchmarks and La Grave",
-  "resort_count": 209,
-  "country_count": 14,
+  "min_runs_km": 0,
+  "scope": "All open European resorts",
+  "resort_count": 436,
+  "country_count": 27,
   "countries": [
+    "Albania",
     "Andorra",
     "Austria",
+    "Bosnia & Herzegovina",
     "Bulgaria",
+    "Cyprus",
+    "Czech Republic",
     "Finland",
     "France",
+    "Georgia",
     "Germany",
+    "Greece",
     "Italy",
+    "Liechtenstein",
+    "Montenegro",
     "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Scotland",
     "Serbia",
     "Slovakia",
+    "Slovenia",
     "Spain",
     "Sweden",
     "Switzerland",
     "Ukraine"
   ],
   "resorts": [
+    {
+      "slug": "bigell-dardhe",
+      "tracker_id": "bigell-dardhe",
+      "name": "Bigëll - Dardhë",
+      "country": "Albania",
+      "latitude": 40.5217,
+      "longitude": 20.8258,
+      "base_elevation": 1600,
+      "peak_elevation": 1800,
+      "runs_km": 2
+    },
     {
       "slug": "grandvalira",
       "tracker_id": "grandvalira",
@@ -31,6 +55,17 @@
       "base_elevation": 1710,
       "peak_elevation": 2640,
       "runs_km": 210
+    },
+    {
+      "slug": "ordino-arcalis",
+      "tracker_id": "ordino-arcalis",
+      "name": "Ordino Arcalis",
+      "country": "Andorra",
+      "latitude": 42.6272,
+      "longitude": 1.4913,
+      "base_elevation": 1940,
+      "peak_elevation": 2625,
+      "runs_km": 30
     },
     {
       "slug": "vallnord",
@@ -44,6 +79,28 @@
       "runs_km": 63
     },
     {
+      "slug": "abtenau",
+      "tracker_id": "abtenau",
+      "name": "Abtenau",
+      "country": "Austria",
+      "latitude": 47.5642,
+      "longitude": 13.346,
+      "base_elevation": 712,
+      "peak_elevation": 1200,
+      "runs_km": 9
+    },
+    {
+      "slug": "achensee-christlum",
+      "tracker_id": "achensee-christlum",
+      "name": "Achensee - Christlum",
+      "country": "Austria",
+      "latitude": 47.5075,
+      "longitude": 11.6791,
+      "base_elevation": 950,
+      "peak_elevation": 1800,
+      "runs_km": 27
+    },
+    {
       "slug": "alpbach",
       "tracker_id": "alpbach",
       "name": "Alpbach",
@@ -55,6 +112,28 @@
       "runs_km": 113
     },
     {
+      "slug": "ankogel-mallnitz",
+      "tracker_id": "ankogel-mallnitz",
+      "name": "Ankogel-Mallnitz",
+      "country": "Austria",
+      "latitude": 47.0267,
+      "longitude": 13.1925,
+      "base_elevation": 1287,
+      "peak_elevation": 2636,
+      "runs_km": 30
+    },
+    {
+      "slug": "annaberg",
+      "tracker_id": "annaberg",
+      "name": "Annaberg",
+      "country": "Austria",
+      "latitude": 47.8717,
+      "longitude": 15.3756,
+      "base_elevation": 896,
+      "peak_elevation": 1300,
+      "runs_km": 12
+    },
+    {
       "slug": "auffach",
       "tracker_id": "auffach",
       "name": "Auffach",
@@ -64,6 +143,17 @@
       "base_elevation": 875,
       "peak_elevation": 2025,
       "runs_km": 113
+    },
+    {
+      "slug": "axamer-lizum",
+      "tracker_id": "axamer-lizum",
+      "name": "Axamer Lizum",
+      "country": "Austria",
+      "latitude": 47.1944,
+      "longitude": 11.303,
+      "base_elevation": 1560,
+      "peak_elevation": 2340,
+      "runs_km": 40
     },
     {
       "slug": "bad-gastein",
@@ -88,6 +178,17 @@
       "runs_km": 103
     },
     {
+      "slug": "bergeralm",
+      "tracker_id": "bergeralm",
+      "name": "Bergeralm",
+      "country": "Austria",
+      "latitude": 47.0692,
+      "longitude": 11.4489,
+      "base_elevation": 1048,
+      "peak_elevation": 2180,
+      "runs_km": 29
+    },
+    {
       "slug": "brandnertal",
       "tracker_id": "brandnertal",
       "name": "Brandnertal",
@@ -108,6 +209,17 @@
       "base_elevation": 794,
       "peak_elevation": 1888,
       "runs_km": 270
+    },
+    {
+      "slug": "dachstein-krippenstein",
+      "tracker_id": "dachstein-krippenstein",
+      "name": "Dachstein Krippenstein",
+      "country": "Austria",
+      "latitude": 47.4752,
+      "longitude": 13.6057,
+      "base_elevation": 600,
+      "peak_elevation": 2100,
+      "runs_km": 11
     },
     {
       "slug": "dachstein-west",
@@ -132,6 +244,39 @@
       "runs_km": 109
     },
     {
+      "slug": "diedamskopf",
+      "tracker_id": "diedamskopf",
+      "name": "Diedamskopf",
+      "country": "Austria",
+      "latitude": 47.3465,
+      "longitude": 10.0256,
+      "base_elevation": 850,
+      "peak_elevation": 2060,
+      "runs_km": 39
+    },
+    {
+      "slug": "dreilaendereck",
+      "tracker_id": "dreilaendereck",
+      "name": "Dreiländereck",
+      "country": "Austria",
+      "latitude": 46.523,
+      "longitude": 13.7141,
+      "base_elevation": 680,
+      "peak_elevation": 1600,
+      "runs_km": 17
+    },
+    {
+      "slug": "ehrwald-tiroler-zugspitz-arena",
+      "tracker_id": "ehrwald-tiroler-zugspitz-arena",
+      "name": "Ehrwald (Tiroler Zugspitz Arena)",
+      "country": "Austria",
+      "latitude": 47.3997,
+      "longitude": 10.9169,
+      "base_elevation": 1000,
+      "peak_elevation": 2962,
+      "runs_km": 45
+    },
+    {
       "slug": "ellmau-going",
       "tracker_id": "ellmau-going",
       "name": "Ellmau - Going",
@@ -141,6 +286,72 @@
       "base_elevation": 820,
       "peak_elevation": 1888,
       "runs_km": 270
+    },
+    {
+      "slug": "emberger-alm",
+      "tracker_id": "emberger-alm",
+      "name": "Emberger Alm",
+      "country": "Austria",
+      "latitude": 46.7751,
+      "longitude": 13.156,
+      "base_elevation": 1600,
+      "peak_elevation": 2150,
+      "runs_km": 10
+    },
+    {
+      "slug": "fageralm",
+      "tracker_id": "fageralm",
+      "name": "Fageralm",
+      "country": "Austria",
+      "latitude": 47.3609,
+      "longitude": 13.5367,
+      "base_elevation": 930,
+      "peak_elevation": 1885,
+      "runs_km": 15
+    },
+    {
+      "slug": "fanningberg",
+      "tracker_id": "fanningberg",
+      "name": "Fanningberg",
+      "country": "Austria",
+      "latitude": 47.1472,
+      "longitude": 13.6937,
+      "base_elevation": 1497,
+      "peak_elevation": 2150,
+      "runs_km": 30
+    },
+    {
+      "slug": "faschina-fontanella",
+      "tracker_id": "faschina-fontanella",
+      "name": "Faschina-Fontanella",
+      "country": "Austria",
+      "latitude": 47.2719,
+      "longitude": 9.907,
+      "base_elevation": 1485,
+      "peak_elevation": 2000,
+      "runs_km": 15
+    },
+    {
+      "slug": "fendels",
+      "tracker_id": "fendels",
+      "name": "Fendels",
+      "country": "Austria",
+      "latitude": 47.0538,
+      "longitude": 10.6764,
+      "base_elevation": 1350,
+      "peak_elevation": 2300,
+      "runs_km": 11
+    },
+    {
+      "slug": "feuerkogel",
+      "tracker_id": "feuerkogel",
+      "name": "Feuerkogel",
+      "country": "Austria",
+      "latitude": 47.816,
+      "longitude": 13.7223,
+      "base_elevation": 443,
+      "peak_elevation": 1625,
+      "runs_km": 16
     },
     {
       "slug": "fieberbrunn",
@@ -154,6 +365,17 @@
       "runs_km": 270
     },
     {
+      "slug": "filzmoos",
+      "tracker_id": "filzmoos",
+      "name": "Filzmoos",
+      "country": "Austria",
+      "latitude": 47.433,
+      "longitude": 13.5182,
+      "base_elevation": 1057,
+      "peak_elevation": 1600,
+      "runs_km": 13
+    },
+    {
       "slug": "flachau",
       "tracker_id": "flachau",
       "name": "Flachau",
@@ -163,6 +385,94 @@
       "base_elevation": 920,
       "peak_elevation": 2000,
       "runs_km": 210
+    },
+    {
+      "slug": "fuegen-spieljoch",
+      "tracker_id": "fuegen-spieljoch",
+      "name": "Fügen - Spieljoch",
+      "country": "Austria",
+      "latitude": 47.328,
+      "longitude": 11.7944,
+      "base_elevation": 650,
+      "peak_elevation": 2054,
+      "runs_km": 21
+    },
+    {
+      "slug": "gaberl",
+      "tracker_id": "gaberl",
+      "name": "Gaberl",
+      "country": "Austria",
+      "latitude": 47.1059,
+      "longitude": 14.9241,
+      "base_elevation": 1550,
+      "peak_elevation": 1700,
+      "runs_km": 10
+    },
+    {
+      "slug": "gaissau-hintersee",
+      "tracker_id": "gaissau-hintersee",
+      "name": "Gaißau-Hintersee",
+      "country": "Austria",
+      "latitude": 47.703,
+      "longitude": 13.2165,
+      "base_elevation": 750,
+      "peak_elevation": 1567,
+      "runs_km": 40
+    },
+    {
+      "slug": "galsterberg",
+      "tracker_id": "galsterberg",
+      "name": "Galsterberg",
+      "country": "Austria",
+      "latitude": 47.3906,
+      "longitude": 13.8673,
+      "base_elevation": 700,
+      "peak_elevation": 1984,
+      "runs_km": 20
+    },
+    {
+      "slug": "galtuer",
+      "tracker_id": "galtuer",
+      "name": "Galtür",
+      "country": "Austria",
+      "latitude": 46.9682,
+      "longitude": 10.1865,
+      "base_elevation": 1600,
+      "peak_elevation": 2300,
+      "runs_km": 43
+    },
+    {
+      "slug": "gargellen",
+      "tracker_id": "gargellen",
+      "name": "Gargellen",
+      "country": "Austria",
+      "latitude": 46.9721,
+      "longitude": 9.9187,
+      "base_elevation": 1423,
+      "peak_elevation": 2300,
+      "runs_km": 47
+    },
+    {
+      "slug": "gemeindealpe",
+      "tracker_id": "gemeindealpe",
+      "name": "Gemeindealpe",
+      "country": "Austria",
+      "latitude": 47.813,
+      "longitude": 15.2497,
+      "base_elevation": 800,
+      "peak_elevation": 1626,
+      "runs_km": 15
+    },
+    {
+      "slug": "gerlitzen",
+      "tracker_id": "gerlitzen",
+      "name": "Gerlitzen",
+      "country": "Austria",
+      "latitude": 46.6948,
+      "longitude": 13.9143,
+      "base_elevation": 504,
+      "peak_elevation": 1911,
+      "runs_km": 26
     },
     {
       "slug": "gerlos",
@@ -176,6 +486,50 @@
       "runs_km": 150
     },
     {
+      "slug": "glungezer",
+      "tracker_id": "glungezer",
+      "name": "Glungezer",
+      "country": "Austria",
+      "latitude": 47.2136,
+      "longitude": 11.5283,
+      "base_elevation": 950,
+      "peak_elevation": 2304,
+      "runs_km": 23
+    },
+    {
+      "slug": "goldeck",
+      "tracker_id": "goldeck",
+      "name": "Goldeck",
+      "country": "Austria",
+      "latitude": 46.7588,
+      "longitude": 13.4589,
+      "base_elevation": 556,
+      "peak_elevation": 2142,
+      "runs_km": 22
+    },
+    {
+      "slug": "golm",
+      "tracker_id": "golm",
+      "name": "Golm",
+      "country": "Austria",
+      "latitude": 47.0592,
+      "longitude": 9.8731,
+      "base_elevation": 650,
+      "peak_elevation": 2110,
+      "runs_km": 26
+    },
+    {
+      "slug": "grebenzen",
+      "tracker_id": "grebenzen",
+      "name": "Grebenzen",
+      "country": "Austria",
+      "latitude": 47.0388,
+      "longitude": 14.3315,
+      "base_elevation": 1000,
+      "peak_elevation": 1900,
+      "runs_km": 25
+    },
+    {
       "slug": "grossarl",
       "tracker_id": "grossarl",
       "name": "Grossarl",
@@ -185,6 +539,28 @@
       "base_elevation": 920,
       "peak_elevation": 2027,
       "runs_km": 73
+    },
+    {
+      "slug": "grossglockner-resort-kals-matrei",
+      "tracker_id": "grossglockner-resort-kals-matrei",
+      "name": "Grossglockner Resort Kals-Matrei",
+      "country": "Austria",
+      "latitude": 47.017,
+      "longitude": 12.6583,
+      "base_elevation": 933,
+      "peak_elevation": 2426,
+      "runs_km": 44
+    },
+    {
+      "slug": "grosseck-speiereck",
+      "tracker_id": "grosseck-speiereck",
+      "name": "Großeck-Speiereck",
+      "country": "Austria",
+      "latitude": 47.1218,
+      "longitude": 13.6441,
+      "base_elevation": 1100,
+      "peak_elevation": 2400,
+      "runs_km": 41
     },
     {
       "slug": "heiligenblut",
@@ -198,6 +574,17 @@
       "runs_km": 55
     },
     {
+      "slug": "heutal-unken",
+      "tracker_id": "heutal-unken",
+      "name": "Heutal - Unken",
+      "country": "Austria",
+      "latitude": 47.6591,
+      "longitude": 12.6631,
+      "base_elevation": 970,
+      "peak_elevation": 1600,
+      "runs_km": 11
+    },
+    {
       "slug": "hinterglemm",
       "tracker_id": "hinterglemm",
       "name": "Hinterglemm",
@@ -209,6 +596,17 @@
       "runs_km": 270
     },
     {
+      "slug": "hinterstoder",
+      "tracker_id": "hinterstoder",
+      "name": "Hinterstoder",
+      "country": "Austria",
+      "latitude": 47.6998,
+      "longitude": 14.1554,
+      "base_elevation": 600,
+      "peak_elevation": 2000,
+      "runs_km": 40
+    },
+    {
       "slug": "hintertux-glacier",
       "tracker_id": "hintertux-glacier",
       "name": "Hintertux Glacier",
@@ -218,6 +616,28 @@
       "base_elevation": 1500,
       "peak_elevation": 3250,
       "runs_km": 60
+    },
+    {
+      "slug": "hochficht",
+      "tracker_id": "hochficht",
+      "name": "Hochficht",
+      "country": "Austria",
+      "latitude": 48.6956,
+      "longitude": 13.8804,
+      "base_elevation": 930,
+      "peak_elevation": 1338,
+      "runs_km": 20
+    },
+    {
+      "slug": "hochkar",
+      "tracker_id": "hochkar",
+      "name": "Hochkar",
+      "country": "Austria",
+      "latitude": 47.7108,
+      "longitude": 14.9012,
+      "base_elevation": 1380,
+      "peak_elevation": 1808,
+      "runs_km": 19
     },
     {
       "slug": "hochkrimml",
@@ -242,6 +662,50 @@
       "runs_km": 120
     },
     {
+      "slug": "hochkoessen",
+      "tracker_id": "hochkoessen",
+      "name": "Hochkössen",
+      "country": "Austria",
+      "latitude": 47.6379,
+      "longitude": 12.4296,
+      "base_elevation": 600,
+      "peak_elevation": 1750,
+      "runs_km": 22
+    },
+    {
+      "slug": "hochoetz",
+      "tracker_id": "hochoetz",
+      "name": "Hochoetz",
+      "country": "Austria",
+      "latitude": 47.214,
+      "longitude": 10.9267,
+      "base_elevation": 1410,
+      "peak_elevation": 2272,
+      "runs_km": 41
+    },
+    {
+      "slug": "hochrindl",
+      "tracker_id": "hochrindl",
+      "name": "Hochrindl",
+      "country": "Austria",
+      "latitude": 46.86,
+      "longitude": 13.9942,
+      "base_elevation": 1540,
+      "peak_elevation": 1886,
+      "runs_km": 20
+    },
+    {
+      "slug": "hochzeiger",
+      "tracker_id": "hochzeiger",
+      "name": "Hochzeiger",
+      "country": "Austria",
+      "latitude": 47.1456,
+      "longitude": 10.7953,
+      "base_elevation": 1450,
+      "peak_elevation": 2450,
+      "runs_km": 40
+    },
+    {
       "slug": "hochzillertal-kaltenbach-hochfuegen",
       "tracker_id": "hochzillertal-kaltenbach-hochfuegen",
       "name": "Hochzillertal - Kaltenbach - Hochfügen",
@@ -251,6 +715,17 @@
       "base_elevation": 600,
       "peak_elevation": 2378,
       "runs_km": 88
+    },
+    {
+      "slug": "hohentauern",
+      "tracker_id": "hohentauern",
+      "name": "Hohentauern",
+      "country": "Austria",
+      "latitude": 47.434,
+      "longitude": 14.4835,
+      "base_elevation": 1250,
+      "peak_elevation": 1800,
+      "runs_km": 12
     },
     {
       "slug": "hopfgarten",
@@ -275,6 +750,39 @@
       "runs_km": 239
     },
     {
+      "slug": "jungholz",
+      "tracker_id": "jungholz",
+      "name": "Jungholz",
+      "country": "Austria",
+      "latitude": 47.5736,
+      "longitude": 10.4475,
+      "base_elevation": 1058,
+      "peak_elevation": 1500,
+      "runs_km": 10
+    },
+    {
+      "slug": "kappl",
+      "tracker_id": "kappl",
+      "name": "Kappl",
+      "country": "Austria",
+      "latitude": 47.0634,
+      "longitude": 10.3755,
+      "base_elevation": 1180,
+      "peak_elevation": 2690,
+      "runs_km": 42
+    },
+    {
+      "slug": "kasberg",
+      "tracker_id": "kasberg",
+      "name": "Kasberg",
+      "country": "Austria",
+      "latitude": 47.8016,
+      "longitude": 13.9982,
+      "base_elevation": 620,
+      "peak_elevation": 1600,
+      "runs_km": 21
+    },
+    {
       "slug": "katschberg-aineck",
       "tracker_id": "katschberg-aineck",
       "name": "Katschberg-Aineck",
@@ -284,6 +792,28 @@
       "base_elevation": 1066,
       "peak_elevation": 2220,
       "runs_km": 70
+    },
+    {
+      "slug": "kaunertal-glacier",
+      "tracker_id": "kaunertal-glacier",
+      "name": "Kaunertal Glacier",
+      "country": "Austria",
+      "latitude": 46.865,
+      "longitude": 10.7128,
+      "base_elevation": 2150,
+      "peak_elevation": 3113,
+      "runs_km": 30
+    },
+    {
+      "slug": "kellerjoch",
+      "tracker_id": "kellerjoch",
+      "name": "Kellerjoch",
+      "country": "Austria",
+      "latitude": 47.3191,
+      "longitude": 11.7705,
+      "base_elevation": 545,
+      "peak_elevation": 1887,
+      "runs_km": 14
     },
     {
       "slug": "kitzbuehel",
@@ -319,6 +849,39 @@
       "runs_km": 130
     },
     {
+      "slug": "klippitztoerl",
+      "tracker_id": "klippitztoerl",
+      "name": "Klippitztörl",
+      "country": "Austria",
+      "latitude": 46.9367,
+      "longitude": 14.6741,
+      "base_elevation": 1460,
+      "peak_elevation": 1818,
+      "runs_km": 28
+    },
+    {
+      "slug": "koralpe",
+      "tracker_id": "koralpe",
+      "name": "Koralpe",
+      "country": "Austria",
+      "latitude": 46.8035,
+      "longitude": 15.0207,
+      "base_elevation": 1550,
+      "peak_elevation": 2070,
+      "runs_km": 24
+    },
+    {
+      "slug": "kreischberg",
+      "tracker_id": "kreischberg",
+      "name": "Kreischberg",
+      "country": "Austria",
+      "latitude": 47.0774,
+      "longitude": 14.0571,
+      "base_elevation": 868,
+      "peak_elevation": 2118,
+      "runs_km": 42
+    },
+    {
       "slug": "koenigsleiten",
       "tracker_id": "koenigsleiten",
       "name": "Königsleiten",
@@ -328,6 +891,61 @@
       "base_elevation": 1600,
       "peak_elevation": 2500,
       "runs_km": 150
+    },
+    {
+      "slug": "koetschach-mauthen",
+      "tracker_id": "koetschach-mauthen",
+      "name": "Kötschach-Mauthen",
+      "country": "Austria",
+      "latitude": 46.6617,
+      "longitude": 12.9712,
+      "base_elevation": 700,
+      "peak_elevation": 1400,
+      "runs_km": 6
+    },
+    {
+      "slug": "kuehtai",
+      "tracker_id": "kuehtai",
+      "name": "Kühtai",
+      "country": "Austria",
+      "latitude": 47.2136,
+      "longitude": 11.0234,
+      "base_elevation": 2020,
+      "peak_elevation": 2520,
+      "runs_km": 44
+    },
+    {
+      "slug": "lachtal",
+      "tracker_id": "lachtal",
+      "name": "Lachtal",
+      "country": "Austria",
+      "latitude": 47.2525,
+      "longitude": 14.3682,
+      "base_elevation": 1600,
+      "peak_elevation": 2222,
+      "runs_km": 25
+    },
+    {
+      "slug": "lackenhof-am-oetscher",
+      "tracker_id": "lackenhof-am-oetscher",
+      "name": "Lackenhof am Ötscher",
+      "country": "Austria",
+      "latitude": 47.8598,
+      "longitude": 15.1591,
+      "base_elevation": 810,
+      "peak_elevation": 1425,
+      "runs_km": 19
+    },
+    {
+      "slug": "laterns-gapfohl",
+      "tracker_id": "laterns-gapfohl",
+      "name": "Laterns - Gapfohl",
+      "country": "Austria",
+      "latitude": 47.2706,
+      "longitude": 9.757,
+      "base_elevation": 900,
+      "peak_elevation": 1785,
+      "runs_km": 27
     },
     {
       "slug": "lech-zuers",
@@ -352,6 +970,50 @@
       "runs_km": 270
     },
     {
+      "slug": "lermoos",
+      "tracker_id": "lermoos",
+      "name": "Lermoos",
+      "country": "Austria",
+      "latitude": 47.3989,
+      "longitude": 10.8878,
+      "base_elevation": 1000,
+      "peak_elevation": 2100,
+      "runs_km": 27
+    },
+    {
+      "slug": "lienz",
+      "tracker_id": "lienz",
+      "name": "Lienz",
+      "country": "Austria",
+      "latitude": 46.8299,
+      "longitude": 12.7681,
+      "base_elevation": 686,
+      "peak_elevation": 2278,
+      "runs_km": 40
+    },
+    {
+      "slug": "loferer-alm",
+      "tracker_id": "loferer-alm",
+      "name": "Loferer Alm",
+      "country": "Austria",
+      "latitude": 47.6063,
+      "longitude": 12.6482,
+      "base_elevation": 640,
+      "peak_elevation": 1750,
+      "runs_km": 46
+    },
+    {
+      "slug": "loser-altaussee",
+      "tracker_id": "loser-altaussee",
+      "name": "Loser - Altaussee",
+      "country": "Austria",
+      "latitude": 47.6607,
+      "longitude": 13.771,
+      "base_elevation": 850,
+      "peak_elevation": 1830,
+      "runs_km": 33
+    },
+    {
       "slug": "mayrhofen",
       "tracker_id": "mayrhofen",
       "name": "Mayrhofen",
@@ -361,6 +1023,50 @@
       "base_elevation": 630,
       "peak_elevation": 2500,
       "runs_km": 142
+    },
+    {
+      "slug": "muttereralm",
+      "tracker_id": "muttereralm",
+      "name": "Muttereralm",
+      "country": "Austria",
+      "latitude": 47.2176,
+      "longitude": 11.3547,
+      "base_elevation": 950,
+      "peak_elevation": 1800,
+      "runs_km": 16
+    },
+    {
+      "slug": "moelltal-glacier",
+      "tracker_id": "moelltal-glacier",
+      "name": "Mölltal Glacier",
+      "country": "Austria",
+      "latitude": 46.8633,
+      "longitude": 12.9693,
+      "base_elevation": 2100,
+      "peak_elevation": 3122,
+      "runs_km": 17
+    },
+    {
+      "slug": "moenichkirchen-mariensee",
+      "tracker_id": "moenichkirchen-mariensee",
+      "name": "Mönichkirchen-Mariensee",
+      "country": "Austria",
+      "latitude": 47.5119,
+      "longitude": 16.0406,
+      "base_elevation": 870,
+      "peak_elevation": 1450,
+      "runs_km": 13
+    },
+    {
+      "slug": "naglkoepfl-piesendorf",
+      "tracker_id": "naglkoepfl-piesendorf",
+      "name": "Naglköpfl Piesendorf",
+      "country": "Austria",
+      "latitude": 47.2923,
+      "longitude": 12.7197,
+      "base_elevation": 800,
+      "peak_elevation": 1040,
+      "runs_km": 3
     },
     {
       "slug": "nassfeld",
@@ -396,6 +1102,28 @@
       "runs_km": 113
     },
     {
+      "slug": "niedere-andelsbuch",
+      "tracker_id": "niedere-andelsbuch",
+      "name": "Niedere - Andelsbuch",
+      "country": "Austria",
+      "latitude": 47.3993,
+      "longitude": 9.9477,
+      "base_elevation": 655,
+      "peak_elevation": 1715,
+      "runs_km": 10
+    },
+    {
+      "slug": "nordkette",
+      "tracker_id": "nordkette",
+      "name": "Nordkette",
+      "country": "Austria",
+      "latitude": 47.317,
+      "longitude": 11.4055,
+      "base_elevation": 860,
+      "peak_elevation": 2256,
+      "runs_km": 15
+    },
+    {
       "slug": "obergurgl-hochgurgl",
       "tracker_id": "obergurgl",
       "name": "Obergurgl-Hochgurgl",
@@ -418,6 +1146,138 @@
       "runs_km": 100
     },
     {
+      "slug": "patscherkofel",
+      "tracker_id": "patscherkofel",
+      "name": "Patscherkofel",
+      "country": "Austria",
+      "latitude": 47.2088,
+      "longitude": 11.4606,
+      "base_elevation": 900,
+      "peak_elevation": 1965,
+      "runs_km": 18
+    },
+    {
+      "slug": "petzen",
+      "tracker_id": "petzen",
+      "name": "Petzen",
+      "country": "Austria",
+      "latitude": 46.5058,
+      "longitude": 14.7244,
+      "base_elevation": 600,
+      "peak_elevation": 1920,
+      "runs_km": 15
+    },
+    {
+      "slug": "pitztal-glacier",
+      "tracker_id": "pitztal-glacier",
+      "name": "Pitztal Glacier",
+      "country": "Austria",
+      "latitude": 47.0826,
+      "longitude": 10.8321,
+      "base_elevation": 1640,
+      "peak_elevation": 3440,
+      "runs_km": 41
+    },
+    {
+      "slug": "planneralm",
+      "tracker_id": "planneralm",
+      "name": "Planneralm",
+      "country": "Austria",
+      "latitude": 47.409,
+      "longitude": 14.198,
+      "base_elevation": 1600,
+      "peak_elevation": 2200,
+      "runs_km": 16
+    },
+    {
+      "slug": "postalm",
+      "tracker_id": "postalm",
+      "name": "Postalm",
+      "country": "Austria",
+      "latitude": 47.6625,
+      "longitude": 13.4319,
+      "base_elevation": 1160,
+      "peak_elevation": 1350,
+      "runs_km": 12
+    },
+    {
+      "slug": "praebichl",
+      "tracker_id": "praebichl",
+      "name": "Präbichl",
+      "country": "Austria",
+      "latitude": 47.5242,
+      "longitude": 14.9472,
+      "base_elevation": 1100,
+      "peak_elevation": 1800,
+      "runs_km": 20
+    },
+    {
+      "slug": "radstadt-altenmarkt",
+      "tracker_id": "radstadt-altenmarkt",
+      "name": "Radstadt-Altenmarkt",
+      "country": "Austria",
+      "latitude": 47.3638,
+      "longitude": 13.4525,
+      "base_elevation": 858,
+      "peak_elevation": 1571,
+      "runs_km": 17
+    },
+    {
+      "slug": "ranggerkoepfl",
+      "tracker_id": "ranggerkoepfl",
+      "name": "Ranggerköpfl",
+      "country": "Austria",
+      "latitude": 47.2339,
+      "longitude": 11.1851,
+      "base_elevation": 820,
+      "peak_elevation": 2000,
+      "runs_km": 17
+    },
+    {
+      "slug": "rauris",
+      "tracker_id": "rauris",
+      "name": "Rauris",
+      "country": "Austria",
+      "latitude": 47.2286,
+      "longitude": 12.9941,
+      "base_elevation": 950,
+      "peak_elevation": 2175,
+      "runs_km": 32
+    },
+    {
+      "slug": "reiteralm",
+      "tracker_id": "reiteralm",
+      "name": "Reiteralm",
+      "country": "Austria",
+      "latitude": 47.3769,
+      "longitude": 13.6192,
+      "base_elevation": 765,
+      "peak_elevation": 1860,
+      "runs_km": 32
+    },
+    {
+      "slug": "riesneralm",
+      "tracker_id": "riesneralm",
+      "name": "Riesneralm",
+      "country": "Austria",
+      "latitude": 47.3754,
+      "longitude": 14.1196,
+      "base_elevation": 980,
+      "peak_elevation": 1820,
+      "runs_km": 32
+    },
+    {
+      "slug": "rofan",
+      "tracker_id": "rofan",
+      "name": "Rofan",
+      "country": "Austria",
+      "latitude": 47.5151,
+      "longitude": 11.7965,
+      "base_elevation": 980,
+      "peak_elevation": 1840,
+      "runs_km": 11
+    },
+    {
       "slug": "saalbach",
       "tracker_id": "saalbach",
       "name": "Saalbach",
@@ -427,6 +1287,17 @@
       "base_elevation": 1003,
       "peak_elevation": 2100,
       "runs_km": 270
+    },
+    {
+      "slug": "schetteregg",
+      "tracker_id": "schetteregg",
+      "name": "Schetteregg",
+      "country": "Austria",
+      "latitude": 47.4168,
+      "longitude": 9.9827,
+      "base_elevation": 1100,
+      "peak_elevation": 1400,
+      "runs_km": 10
     },
     {
       "slug": "schladming",
@@ -440,6 +1311,61 @@
       "runs_km": 123
     },
     {
+      "slug": "schlick-2000",
+      "tracker_id": "schlick-2000",
+      "name": "Schlick 2000",
+      "country": "Austria",
+      "latitude": 47.1517,
+      "longitude": 11.319,
+      "base_elevation": 1000,
+      "peak_elevation": 2240,
+      "runs_km": 22
+    },
+    {
+      "slug": "see",
+      "tracker_id": "see",
+      "name": "See",
+      "country": "Austria",
+      "latitude": 47.0825,
+      "longitude": 10.4647,
+      "base_elevation": 1000,
+      "peak_elevation": 2450,
+      "runs_km": 41
+    },
+    {
+      "slug": "seefeld-rosshuette",
+      "tracker_id": "seefeld-rosshuette",
+      "name": "Seefeld - Rosshütte",
+      "country": "Austria",
+      "latitude": 47.3324,
+      "longitude": 11.2086,
+      "base_elevation": 1200,
+      "peak_elevation": 2064,
+      "runs_km": 20
+    },
+    {
+      "slug": "semmering-hirschenkogel",
+      "tracker_id": "semmering-hirschenkogel",
+      "name": "Semmering (Hirschenkogel)",
+      "country": "Austria",
+      "latitude": 47.626,
+      "longitude": 15.8323,
+      "base_elevation": 1000,
+      "peak_elevation": 1340,
+      "runs_km": 14
+    },
+    {
+      "slug": "semmering-stuhleck",
+      "tracker_id": "semmering-stuhleck",
+      "name": "Semmering (Stuhleck)",
+      "country": "Austria",
+      "latitude": 47.5742,
+      "longitude": 15.79,
+      "base_elevation": 777,
+      "peak_elevation": 1774,
+      "runs_km": 26
+    },
+    {
       "slug": "serfaus-fiss-ladis",
       "tracker_id": "serfaus-fiss-ladis",
       "name": "Serfaus-Fiss-Ladis",
@@ -449,6 +1375,17 @@
       "base_elevation": 1200,
       "peak_elevation": 2820,
       "runs_km": 214
+    },
+    {
+      "slug": "sillian-hochpustertal",
+      "tracker_id": "sillian-hochpustertal",
+      "name": "Sillian-Hochpustertal",
+      "country": "Austria",
+      "latitude": 46.7676,
+      "longitude": 12.4023,
+      "base_elevation": 1100,
+      "peak_elevation": 2400,
+      "runs_km": 22
     },
     {
       "slug": "silvretta-montafon",
@@ -462,6 +1399,39 @@
       "runs_km": 140
     },
     {
+      "slug": "simonhoehe",
+      "tracker_id": "simonhoehe",
+      "name": "Simonhöhe",
+      "country": "Austria",
+      "latitude": 46.7755,
+      "longitude": 14.1698,
+      "base_elevation": 990,
+      "peak_elevation": 1340,
+      "runs_km": 13
+    },
+    {
+      "slug": "sonnenkopf",
+      "tracker_id": "sonnenkopf",
+      "name": "Sonnenkopf",
+      "country": "Austria",
+      "latitude": 47.1311,
+      "longitude": 10.0542,
+      "base_elevation": 1000,
+      "peak_elevation": 2300,
+      "runs_km": 31
+    },
+    {
+      "slug": "sonntag-stein",
+      "tracker_id": "sonntag-stein",
+      "name": "Sonntag-Stein",
+      "country": "Austria",
+      "latitude": 47.2308,
+      "longitude": 9.9313,
+      "base_elevation": 900,
+      "peak_elevation": 1750,
+      "runs_km": 7
+    },
+    {
       "slug": "st-anton-am-arlberg",
       "tracker_id": "st-anton",
       "name": "St. Anton am Arlberg",
@@ -473,6 +1443,28 @@
       "runs_km": 305
     },
     {
+      "slug": "st-jakob-im-defereggental",
+      "tracker_id": "st-jakob-im-defereggental",
+      "name": "St. Jakob im Defereggental",
+      "country": "Austria",
+      "latitude": 46.9169,
+      "longitude": 12.3331,
+      "base_elevation": 1400,
+      "peak_elevation": 2525,
+      "runs_km": 24
+    },
+    {
+      "slug": "st-jakob-im-walde",
+      "tracker_id": "st-jakob-im-walde",
+      "name": "St. Jakob im Walde",
+      "country": "Austria",
+      "latitude": 47.466,
+      "longitude": 15.7869,
+      "base_elevation": 1000,
+      "peak_elevation": 1200,
+      "runs_km": 4
+    },
+    {
       "slug": "st-johann-im-pongau-alpendorf",
       "tracker_id": "st-johann-im-pongau-alpendorf",
       "name": "St. Johann im Pongau (Alpendorf)",
@@ -482,6 +1474,39 @@
       "base_elevation": 714,
       "peak_elevation": 2000,
       "runs_km": 210
+    },
+    {
+      "slug": "st-johann-in-tirol",
+      "tracker_id": "st-johann-in-tirol",
+      "name": "St. Johann in Tirol",
+      "country": "Austria",
+      "latitude": 47.5224,
+      "longitude": 12.4287,
+      "base_elevation": 660,
+      "peak_elevation": 1604,
+      "runs_km": 43
+    },
+    {
+      "slug": "st-ulrich-buchensteinwand",
+      "tracker_id": "st-ulrich-buchensteinwand",
+      "name": "St. Ulrich-Buchensteinwand",
+      "country": "Austria",
+      "latitude": 47.4839,
+      "longitude": 12.5834,
+      "base_elevation": 850,
+      "peak_elevation": 1456,
+      "runs_km": 22
+    },
+    {
+      "slug": "steinplatte-waidring",
+      "tracker_id": "steinplatte-waidring",
+      "name": "Steinplatte-Waidring",
+      "country": "Austria",
+      "latitude": 47.6042,
+      "longitude": 12.5801,
+      "base_elevation": 1100,
+      "peak_elevation": 1900,
+      "runs_km": 45
     },
     {
       "slug": "stubai-glacier",
@@ -517,6 +1542,50 @@
       "runs_km": 270
     },
     {
+      "slug": "tauplitz",
+      "tracker_id": "tauplitz",
+      "name": "Tauplitz",
+      "country": "Austria",
+      "latitude": 47.5607,
+      "longitude": 14.0121,
+      "base_elevation": 896,
+      "peak_elevation": 1965,
+      "runs_km": 42
+    },
+    {
+      "slug": "turracher-hoehe",
+      "tracker_id": "turracher-hoehe",
+      "name": "Turracher Höhe",
+      "country": "Austria",
+      "latitude": 46.9132,
+      "longitude": 13.8765,
+      "base_elevation": 1400,
+      "peak_elevation": 2205,
+      "runs_km": 42
+    },
+    {
+      "slug": "unterberg",
+      "tracker_id": "unterberg",
+      "name": "Unterberg",
+      "country": "Austria",
+      "latitude": 47.8936,
+      "longitude": 15.8672,
+      "base_elevation": 710,
+      "peak_elevation": 1342,
+      "runs_km": 16
+    },
+    {
+      "slug": "untersberg",
+      "tracker_id": "untersberg",
+      "name": "Untersberg",
+      "country": "Austria",
+      "latitude": 47.6974,
+      "longitude": 12.9913,
+      "base_elevation": 1320,
+      "peak_elevation": 1776,
+      "runs_km": 7
+    },
+    {
       "slug": "wagrain",
       "tracker_id": "wagrain",
       "name": "Wagrain",
@@ -537,6 +1606,50 @@
       "base_elevation": 1495,
       "peak_elevation": 2050,
       "runs_km": 305
+    },
+    {
+      "slug": "weinebene",
+      "tracker_id": "weinebene",
+      "name": "Weinebene",
+      "country": "Austria",
+      "latitude": 46.8399,
+      "longitude": 15.0165,
+      "base_elevation": 1580,
+      "peak_elevation": 1886,
+      "runs_km": 18
+    },
+    {
+      "slug": "weissensee",
+      "tracker_id": "weissensee",
+      "name": "Weissensee",
+      "country": "Austria",
+      "latitude": 46.7161,
+      "longitude": 13.2958,
+      "base_elevation": 930,
+      "peak_elevation": 1324,
+      "runs_km": 6
+    },
+    {
+      "slug": "weisssee-gletscherwelt",
+      "tracker_id": "weisssee-gletscherwelt",
+      "name": "Weisssee Gletscherwelt",
+      "country": "Austria",
+      "latitude": 47.1438,
+      "longitude": 12.6277,
+      "base_elevation": 1480,
+      "peak_elevation": 2600,
+      "runs_km": 23
+    },
+    {
+      "slug": "werfenweng",
+      "tracker_id": "werfenweng",
+      "name": "Werfenweng",
+      "country": "Austria",
+      "latitude": 47.4616,
+      "longitude": 13.2568,
+      "base_elevation": 1000,
+      "peak_elevation": 1900,
+      "runs_km": 25
     },
     {
       "slug": "westendorf",
@@ -561,6 +1674,28 @@
       "runs_km": 54
     },
     {
+      "slug": "wurzeralm",
+      "tracker_id": "wurzeralm",
+      "name": "Wurzeralm",
+      "country": "Austria",
+      "latitude": 47.6383,
+      "longitude": 14.2865,
+      "base_elevation": 810,
+      "peak_elevation": 1870,
+      "runs_km": 22
+    },
+    {
+      "slug": "zauchensee",
+      "tracker_id": "zauchensee",
+      "name": "Zauchensee",
+      "country": "Austria",
+      "latitude": 47.3793,
+      "longitude": 13.4184,
+      "base_elevation": 1350,
+      "peak_elevation": 2188,
+      "runs_km": 45
+    },
+    {
       "slug": "zell-am-see",
       "tracker_id": "zell-am-see",
       "name": "Zell am See",
@@ -583,6 +1718,39 @@
       "runs_km": 150
     },
     {
+      "slug": "zinkenlifte-hallein",
+      "tracker_id": "zinkenlifte-hallein",
+      "name": "Zinkenlifte Hallein",
+      "country": "Austria",
+      "latitude": 47.6526,
+      "longitude": 13.0917,
+      "base_elevation": 834,
+      "peak_elevation": 1324,
+      "runs_km": 8
+    },
+    {
+      "slug": "bjelasnica",
+      "tracker_id": "bjelasnica",
+      "name": "Bjelasnica",
+      "country": "Bosnia & Herzegovina",
+      "latitude": 43.6832,
+      "longitude": 18.224,
+      "base_elevation": 1270,
+      "peak_elevation": 2067,
+      "runs_km": 14
+    },
+    {
+      "slug": "jahorina",
+      "tracker_id": "jahorina",
+      "name": "Jahorina",
+      "country": "Bosnia & Herzegovina",
+      "latitude": 43.7227,
+      "longitude": 18.5976,
+      "base_elevation": 1300,
+      "peak_elevation": 1916,
+      "runs_km": 47
+    },
+    {
       "slug": "bansko",
       "tracker_id": "bansko",
       "name": "Bansko",
@@ -603,6 +1771,105 @@
       "base_elevation": 1300,
       "peak_elevation": 2560,
       "runs_km": 58
+    },
+    {
+      "slug": "pamporovo",
+      "tracker_id": "pamporovo",
+      "name": "Pamporovo",
+      "country": "Bulgaria",
+      "latitude": 41.6518,
+      "longitude": 24.6949,
+      "base_elevation": 1650,
+      "peak_elevation": 1926,
+      "runs_km": 37
+    },
+    {
+      "slug": "troodos-mount-olympus",
+      "tracker_id": "troodos-mount-olympus",
+      "name": "Troodos - Mount Olympus",
+      "country": "Cyprus",
+      "latitude": 34.9149,
+      "longitude": 32.8821,
+      "base_elevation": 1731,
+      "peak_elevation": 1951,
+      "runs_km": 4
+    },
+    {
+      "slug": "harrachov",
+      "tracker_id": "harrachov",
+      "name": "Harrachov",
+      "country": "Czech Republic",
+      "latitude": 50.772,
+      "longitude": 15.4315,
+      "base_elevation": 650,
+      "peak_elevation": 1020,
+      "runs_km": 8
+    },
+    {
+      "slug": "klinovec",
+      "tracker_id": "klinovec",
+      "name": "Klínovec",
+      "country": "Czech Republic",
+      "latitude": 50.3962,
+      "longitude": 12.968,
+      "base_elevation": 763,
+      "peak_elevation": 1244,
+      "runs_km": 32
+    },
+    {
+      "slug": "lipno",
+      "tracker_id": "lipno",
+      "name": "Lipno",
+      "country": "Czech Republic",
+      "latitude": 48.6419,
+      "longitude": 14.2217,
+      "base_elevation": 710,
+      "peak_elevation": 900,
+      "runs_km": 13
+    },
+    {
+      "slug": "pec-pod-snezkou",
+      "tracker_id": "pec-pod-snezkou",
+      "name": "Pec pod Sněžkou",
+      "country": "Czech Republic",
+      "latitude": 50.6936,
+      "longitude": 15.7336,
+      "base_elevation": 830,
+      "peak_elevation": 1215,
+      "runs_km": 13
+    },
+    {
+      "slug": "spindleruv-mlyn",
+      "tracker_id": "spindleruv-mlyn",
+      "name": "Špindlerův Mlýn",
+      "country": "Czech Republic",
+      "latitude": 50.7256,
+      "longitude": 15.6068,
+      "base_elevation": 702,
+      "peak_elevation": 1235,
+      "runs_km": 27
+    },
+    {
+      "slug": "levi",
+      "tracker_id": "levi",
+      "name": "Levi",
+      "country": "Finland",
+      "latitude": 67.804,
+      "longitude": 24.802,
+      "base_elevation": 206,
+      "peak_elevation": 531,
+      "runs_km": 44
+    },
+    {
+      "slug": "ruka",
+      "tracker_id": "ruka",
+      "name": "Ruka",
+      "country": "Finland",
+      "latitude": 66.1656,
+      "longitude": 29.1419,
+      "base_elevation": 291,
+      "peak_elevation": 492,
+      "runs_km": 29
     },
     {
       "slug": "yllaes",
@@ -671,6 +1938,28 @@
       "runs_km": 80
     },
     {
+      "slug": "bonneval-sur-arc",
+      "tracker_id": "bonneval-sur-arc",
+      "name": "Bonneval-sur-Arc",
+      "country": "France",
+      "latitude": 45.3717,
+      "longitude": 7.0468,
+      "base_elevation": 1800,
+      "peak_elevation": 3000,
+      "runs_km": 32
+    },
+    {
+      "slug": "cauterets",
+      "tracker_id": "cauterets",
+      "name": "Cauterets",
+      "country": "France",
+      "latitude": 42.8893,
+      "longitude": -0.1145,
+      "base_elevation": 1730,
+      "peak_elevation": 2450,
+      "runs_km": 36
+    },
+    {
       "slug": "chamonix",
       "tracker_id": "chamonix",
       "name": "Chamonix",
@@ -726,6 +2015,50 @@
       "runs_km": 265
     },
     {
+      "slug": "font-romeu-pyrenees-2000",
+      "tracker_id": "font-romeu-pyrenees-2000",
+      "name": "Font-Romeu Pyrénées 2000",
+      "country": "France",
+      "latitude": 42.5042,
+      "longitude": 2.0369,
+      "base_elevation": 1650,
+      "peak_elevation": 2213,
+      "runs_km": 43
+    },
+    {
+      "slug": "gavarnie-gedre",
+      "tracker_id": "gavarnie-gedre",
+      "name": "Gavarnie-Gèdre",
+      "country": "France",
+      "latitude": 42.7567,
+      "longitude": -0.0003,
+      "base_elevation": 1820,
+      "peak_elevation": 2322,
+      "runs_km": 34
+    },
+    {
+      "slug": "ghisoni-capanelle",
+      "tracker_id": "ghisoni-capanelle",
+      "name": "Ghisoni - Capanelle",
+      "country": "France",
+      "latitude": 42.0779,
+      "longitude": 9.1497,
+      "base_elevation": 1580,
+      "peak_elevation": 1870,
+      "runs_km": 3
+    },
+    {
+      "slug": "gourette",
+      "tracker_id": "gourette",
+      "name": "Gourette",
+      "country": "France",
+      "latitude": 42.9438,
+      "longitude": -0.3291,
+      "base_elevation": 1350,
+      "peak_elevation": 2450,
+      "runs_km": 35
+    },
+    {
       "slug": "grand-tourmalet",
       "tracker_id": "grand-tourmalet",
       "name": "Grand Tourmalet",
@@ -737,6 +2070,28 @@
       "runs_km": 100
     },
     {
+      "slug": "guzet-neige",
+      "tracker_id": "guzet-neige",
+      "name": "Guzet-Neige",
+      "country": "France",
+      "latitude": 42.7791,
+      "longitude": 1.3021,
+      "base_elevation": 1370,
+      "peak_elevation": 2100,
+      "runs_km": 40
+    },
+    {
+      "slug": "hautacam",
+      "tracker_id": "hautacam",
+      "name": "Hautacam",
+      "country": "France",
+      "latitude": 43.0024,
+      "longitude": -0.0148,
+      "base_elevation": 1500,
+      "peak_elevation": 1800,
+      "runs_km": 26
+    },
+    {
       "slug": "isola-2000",
       "tracker_id": "isola-2000",
       "name": "Isola 2000",
@@ -746,6 +2101,17 @@
       "base_elevation": 1800,
       "peak_elevation": 2610,
       "runs_km": 120
+    },
+    {
+      "slug": "la-bresse-hohneck",
+      "tracker_id": "la-bresse-hohneck",
+      "name": "La Bresse-Hohneck",
+      "country": "France",
+      "latitude": 48.034,
+      "longitude": 6.9833,
+      "base_elevation": 900,
+      "peak_elevation": 1350,
+      "runs_km": 34
     },
     {
       "slug": "la-clusaz",
@@ -768,6 +2134,17 @@
       "base_elevation": 1450,
       "peak_elevation": 3550,
       "runs_km": null
+    },
+    {
+      "slug": "la-pierre-saint-martin",
+      "tracker_id": "la-pierre-saint-martin",
+      "name": "La Pierre Saint-Martin",
+      "country": "France",
+      "latitude": 42.9778,
+      "longitude": -0.7458,
+      "base_elevation": 1520,
+      "peak_elevation": 2153,
+      "runs_km": 27
     },
     {
       "slug": "la-plagne",
@@ -812,6 +2189,17 @@
       "base_elevation": 1160,
       "peak_elevation": 1850,
       "runs_km": 60
+    },
+    {
+      "slug": "le-mont-dore",
+      "tracker_id": "le-mont-dore",
+      "name": "Le Mont-Dore",
+      "country": "France",
+      "latitude": 45.575,
+      "longitude": 2.8097,
+      "base_elevation": 1200,
+      "peak_elevation": 1840,
+      "runs_km": 41
     },
     {
       "slug": "les-7-laux",
@@ -968,6 +2356,17 @@
       "runs_km": 60
     },
     {
+      "slug": "lelex-crozet",
+      "tracker_id": "lelex-crozet",
+      "name": "Lélex-Crozet",
+      "country": "France",
+      "latitude": 46.3017,
+      "longitude": 5.941,
+      "base_elevation": 900,
+      "peak_elevation": 1680,
+      "runs_km": 26
+    },
+    {
       "slug": "megeve",
       "tracker_id": "megeve",
       "name": "Megève",
@@ -1010,6 +2409,17 @@
       "base_elevation": 1450,
       "peak_elevation": 2952,
       "runs_km": 600
+    },
+    {
+      "slug": "metabief",
+      "tracker_id": "metabief",
+      "name": "Métabief",
+      "country": "France",
+      "latitude": 46.7723,
+      "longitude": 6.3505,
+      "base_elevation": 1000,
+      "peak_elevation": 1420,
+      "runs_km": 37
     },
     {
       "slug": "orcieres-merlette",
@@ -1065,6 +2475,17 @@
       "base_elevation": 1860,
       "peak_elevation": 2600,
       "runs_km": 65
+    },
+    {
+      "slug": "pralognan-la-vanoise",
+      "tracker_id": "pralognan-la-vanoise",
+      "name": "Pralognan-la-Vanoise",
+      "country": "France",
+      "latitude": 45.3818,
+      "longitude": 6.7213,
+      "base_elevation": 1410,
+      "peak_elevation": 2355,
+      "runs_km": 26
     },
     {
       "slug": "praloup",
@@ -1144,6 +2565,17 @@
       "runs_km": 100
     },
     {
+      "slug": "sainte-foy",
+      "tracker_id": "sainte-foy",
+      "name": "Sainte-Foy",
+      "country": "France",
+      "latitude": 45.5892,
+      "longitude": 6.8839,
+      "base_elevation": 1550,
+      "peak_elevation": 2620,
+      "runs_km": 41
+    },
+    {
       "slug": "samoens",
       "tracker_id": "samoens",
       "name": "Samoëns",
@@ -1175,6 +2607,17 @@
       "base_elevation": 1450,
       "peak_elevation": 3230,
       "runs_km": 600
+    },
+    {
+      "slug": "superbesse",
+      "tracker_id": "superbesse",
+      "name": "SuperBesse",
+      "country": "France",
+      "latitude": 45.5086,
+      "longitude": 2.8614,
+      "base_elevation": 1300,
+      "peak_elevation": 1850,
+      "runs_km": 43
     },
     {
       "slug": "tignes",
@@ -1219,6 +2662,17 @@
       "base_elevation": 1800,
       "peak_elevation": 2600,
       "runs_km": 180
+    },
+    {
+      "slug": "val-dese",
+      "tracker_id": "val-dese",
+      "name": "Val d'Ese",
+      "country": "France",
+      "latitude": 41.9998,
+      "longitude": 9.1231,
+      "base_elevation": 1600,
+      "peak_elevation": 1750,
+      "runs_km": 6
     },
     {
       "slug": "val-disere",
@@ -1287,6 +2741,39 @@
       "runs_km": 185
     },
     {
+      "slug": "gudauri",
+      "tracker_id": "gudauri",
+      "name": "Gudauri",
+      "country": "Georgia",
+      "latitude": 42.4766,
+      "longitude": 44.477,
+      "base_elevation": 1990,
+      "peak_elevation": 3279,
+      "runs_km": 35
+    },
+    {
+      "slug": "balderschwang",
+      "tracker_id": "balderschwang",
+      "name": "Balderschwang",
+      "country": "Germany",
+      "latitude": 47.4657,
+      "longitude": 10.1043,
+      "base_elevation": 1044,
+      "peak_elevation": 1500,
+      "runs_km": 30
+    },
+    {
+      "slug": "brauneck",
+      "tracker_id": "brauneck",
+      "name": "Brauneck",
+      "country": "Germany",
+      "latitude": 47.6642,
+      "longitude": 11.5248,
+      "base_elevation": 700,
+      "peak_elevation": 1712,
+      "runs_km": 34
+    },
+    {
       "slug": "feldberg",
       "tracker_id": "feldberg",
       "name": "Feldberg",
@@ -1309,6 +2796,61 @@
       "runs_km": 60
     },
     {
+      "slug": "grosser-arber",
+      "tracker_id": "grosser-arber",
+      "name": "Großer Arber",
+      "country": "Germany",
+      "latitude": 49.1125,
+      "longitude": 13.1362,
+      "base_elevation": 1050,
+      "peak_elevation": 1456,
+      "runs_km": 12
+    },
+    {
+      "slug": "hocheck",
+      "tracker_id": "hocheck",
+      "name": "Hocheck",
+      "country": "Germany",
+      "latitude": 47.6531,
+      "longitude": 12.1489,
+      "base_elevation": 500,
+      "peak_elevation": 900,
+      "runs_km": 8
+    },
+    {
+      "slug": "jenner",
+      "tracker_id": "jenner",
+      "name": "Jenner",
+      "country": "Germany",
+      "latitude": 47.5769,
+      "longitude": 12.9897,
+      "base_elevation": 630,
+      "peak_elevation": 1800,
+      "runs_km": 8
+    },
+    {
+      "slug": "kampenwand",
+      "tracker_id": "kampenwand",
+      "name": "Kampenwand",
+      "country": "Germany",
+      "latitude": 47.7555,
+      "longitude": 12.364,
+      "base_elevation": 620,
+      "peak_elevation": 1669,
+      "runs_km": 12
+    },
+    {
+      "slug": "oberjoch",
+      "tracker_id": "oberjoch",
+      "name": "Oberjoch",
+      "country": "Germany",
+      "latitude": 47.5164,
+      "longitude": 10.4064,
+      "base_elevation": 1136,
+      "peak_elevation": 1559,
+      "runs_km": 32
+    },
+    {
       "slug": "oberstdorf",
       "tracker_id": "oberstdorf",
       "name": "Oberstdorf",
@@ -1318,6 +2860,72 @@
       "base_elevation": 813,
       "peak_elevation": 2224,
       "runs_km": 130
+    },
+    {
+      "slug": "oberwiesenthal",
+      "tracker_id": "oberwiesenthal",
+      "name": "Oberwiesenthal",
+      "country": "Germany",
+      "latitude": 50.4356,
+      "longitude": 12.9489,
+      "base_elevation": 911,
+      "peak_elevation": 1215,
+      "runs_km": 16
+    },
+    {
+      "slug": "reit-im-winkl",
+      "tracker_id": "reit-im-winkl",
+      "name": "Reit im Winkl",
+      "country": "Germany",
+      "latitude": 47.6767,
+      "longitude": 12.4704,
+      "base_elevation": 750,
+      "peak_elevation": 1500,
+      "runs_km": 44
+    },
+    {
+      "slug": "spitzingsee-tegernsee",
+      "tracker_id": "spitzingsee-tegernsee",
+      "name": "Spitzingsee-Tegernsee",
+      "country": "Germany",
+      "latitude": 47.6619,
+      "longitude": 11.8593,
+      "base_elevation": 980,
+      "peak_elevation": 1600,
+      "runs_km": 20
+    },
+    {
+      "slug": "sudelfeld",
+      "tracker_id": "sudelfeld",
+      "name": "Sudelfeld",
+      "country": "Germany",
+      "latitude": 47.678,
+      "longitude": 12.0365,
+      "base_elevation": 800,
+      "peak_elevation": 1563,
+      "runs_km": 31
+    },
+    {
+      "slug": "winterberg",
+      "tracker_id": "winterberg",
+      "name": "Winterberg",
+      "country": "Germany",
+      "latitude": 51.1933,
+      "longitude": 8.5334,
+      "base_elevation": 630,
+      "peak_elevation": 820,
+      "runs_km": 28
+    },
+    {
+      "slug": "parnassos",
+      "tracker_id": "parnassos",
+      "name": "Parnassos",
+      "country": "Greece",
+      "latitude": 38.5349,
+      "longitude": 22.6223,
+      "base_elevation": 1640,
+      "peak_elevation": 2260,
+      "runs_km": 34
     },
     {
       "slug": "3-zinnen-dolomites",
@@ -1419,6 +3027,50 @@
       "runs_km": 50
     },
     {
+      "slug": "camigliatello-silano",
+      "tracker_id": "camigliatello-silano",
+      "name": "Camigliatello Silano",
+      "country": "Italy",
+      "latitude": 39.3396,
+      "longitude": 16.4441,
+      "base_elevation": 1360,
+      "peak_elevation": 1765,
+      "runs_km": 4
+    },
+    {
+      "slug": "campo-felice",
+      "tracker_id": "campo-felice",
+      "name": "Campo Felice",
+      "country": "Italy",
+      "latitude": 42.2129,
+      "longitude": 13.4582,
+      "base_elevation": 1538,
+      "peak_elevation": 2064,
+      "runs_km": 30
+    },
+    {
+      "slug": "campo-imperatore",
+      "tracker_id": "campo-imperatore",
+      "name": "Campo Imperatore",
+      "country": "Italy",
+      "latitude": 42.443,
+      "longitude": 13.5587,
+      "base_elevation": 1115,
+      "peak_elevation": 2235,
+      "runs_km": 15
+    },
+    {
+      "slug": "carezza",
+      "tracker_id": "carezza",
+      "name": "Carezza",
+      "country": "Italy",
+      "latitude": 46.4093,
+      "longitude": 11.5759,
+      "base_elevation": 1170,
+      "peak_elevation": 2337,
+      "runs_km": 40
+    },
+    {
       "slug": "cervinia",
       "tracker_id": "cervinia",
       "name": "Cervinia",
@@ -1474,6 +3126,39 @@
       "runs_km": 41
     },
     {
+      "slug": "crevacol",
+      "tracker_id": "crevacol",
+      "name": "Crévacol",
+      "country": "Italy",
+      "latitude": 45.8302,
+      "longitude": 7.151,
+      "base_elevation": 1640,
+      "peak_elevation": 2450,
+      "runs_km": 22
+    },
+    {
+      "slug": "etna-nord-piano-provenzana",
+      "tracker_id": "etna-nord-piano-provenzana",
+      "name": "Etna Nord - Piano Provenzana",
+      "country": "Italy",
+      "latitude": 37.5408,
+      "longitude": 14.9605,
+      "base_elevation": 1800,
+      "peak_elevation": 2336,
+      "runs_km": 10
+    },
+    {
+      "slug": "etna-sud-nicolosi",
+      "tracker_id": "etna-sud-nicolosi",
+      "name": "Etna Sud - Nicolosi",
+      "country": "Italy",
+      "latitude": 37.7003,
+      "longitude": 14.9984,
+      "base_elevation": 1910,
+      "peak_elevation": 2700,
+      "runs_km": 10
+    },
+    {
       "slug": "folgaria-fiorentini",
       "tracker_id": "folgaria-fiorentini",
       "name": "Folgaria - Fiorentini",
@@ -1496,6 +3181,17 @@
       "runs_km": 62
     },
     {
+      "slug": "gambarie-daspromonte",
+      "tracker_id": "gambarie-daspromonte",
+      "name": "Gambarie d'Aspromonte",
+      "country": "Italy",
+      "latitude": 38.1785,
+      "longitude": 15.8446,
+      "base_elevation": 1300,
+      "peak_elevation": 1700,
+      "runs_km": 10
+    },
+    {
       "slug": "gitschberg-jochtal",
       "tracker_id": "gitschberg-jochtal",
       "name": "Gitschberg Jochtal",
@@ -1505,6 +3201,17 @@
       "base_elevation": 1307,
       "peak_elevation": 2510,
       "runs_km": 55
+    },
+    {
+      "slug": "klausberg",
+      "tracker_id": "klausberg",
+      "name": "Klausberg",
+      "country": "Italy",
+      "latitude": 46.9767,
+      "longitude": 11.9817,
+      "base_elevation": 1050,
+      "peak_elevation": 2510,
+      "runs_km": 33
     },
     {
       "slug": "kronplatz",
@@ -1527,6 +3234,17 @@
       "base_elevation": 1450,
       "peak_elevation": 2641,
       "runs_km": 160
+    },
+    {
+      "slug": "ladurns",
+      "tracker_id": "ladurns",
+      "name": "Ladurns",
+      "country": "Italy",
+      "latitude": 46.9459,
+      "longitude": 11.3813,
+      "base_elevation": 1130,
+      "peak_elevation": 2030,
+      "runs_km": 18
     },
     {
       "slug": "limone-piemonte",
@@ -1573,6 +3291,17 @@
       "runs_km": 150
     },
     {
+      "slug": "meran-2000",
+      "tracker_id": "meran-2000",
+      "name": "Meran 2000",
+      "country": "Italy",
+      "latitude": 46.6788,
+      "longitude": 11.2569,
+      "base_elevation": 1670,
+      "peak_elevation": 2300,
+      "runs_km": 40
+    },
+    {
       "slug": "mondole-ski-prato-nevoso",
       "tracker_id": "mondole-ski-prato-nevoso",
       "name": "Mondolè Ski (Prato Nevoso)",
@@ -1582,6 +3311,28 @@
       "base_elevation": 800,
       "peak_elevation": 2300,
       "runs_km": 130
+    },
+    {
+      "slug": "monte-bondone",
+      "tracker_id": "monte-bondone",
+      "name": "Monte Bondone",
+      "country": "Italy",
+      "latitude": 45.988,
+      "longitude": 11.0318,
+      "base_elevation": 1184,
+      "peak_elevation": 2090,
+      "runs_km": 20
+    },
+    {
+      "slug": "monte-cavallo-vipiteno",
+      "tracker_id": "monte-cavallo-vipiteno",
+      "name": "Monte Cavallo - Vipiteno",
+      "country": "Italy",
+      "latitude": 46.9145,
+      "longitude": 11.3841,
+      "base_elevation": 948,
+      "peak_elevation": 2120,
+      "runs_km": 20
     },
     {
       "slug": "monte-cimone",
@@ -1606,6 +3357,28 @@
       "runs_km": 180
     },
     {
+      "slug": "obereggen",
+      "tracker_id": "obereggen",
+      "name": "Obereggen",
+      "country": "Italy",
+      "latitude": 46.385,
+      "longitude": 11.526,
+      "base_elevation": 1550,
+      "peak_elevation": 2500,
+      "runs_km": 48
+    },
+    {
+      "slug": "ovindoli-monte-magnola",
+      "tracker_id": "ovindoli-monte-magnola",
+      "name": "Ovindoli Monte Magnola",
+      "country": "Italy",
+      "latitude": 42.1464,
+      "longitude": 13.5167,
+      "base_elevation": 1400,
+      "peak_elevation": 2220,
+      "runs_km": 30
+    },
+    {
       "slug": "passo-tonale-ponte-di-legno",
       "tracker_id": "passo-tonale-ponte-di-legno",
       "name": "Passo Tonale - Ponte di Legno",
@@ -1615,6 +3388,17 @@
       "base_elevation": 1121,
       "peak_elevation": 3000,
       "runs_km": 100
+    },
+    {
+      "slug": "piano-battaglia",
+      "tracker_id": "piano-battaglia",
+      "name": "Piano Battaglia",
+      "country": "Italy",
+      "latitude": 37.8788,
+      "longitude": 14.0262,
+      "base_elevation": 1570,
+      "peak_elevation": 1845,
+      "runs_km": 5
     },
     {
       "slug": "pila",
@@ -1628,6 +3412,17 @@
       "runs_km": 70
     },
     {
+      "slug": "plose",
+      "tracker_id": "plose",
+      "name": "Plose",
+      "country": "Italy",
+      "latitude": 46.724,
+      "longitude": 11.782,
+      "base_elevation": 1067,
+      "peak_elevation": 2505,
+      "runs_km": 43
+    },
+    {
       "slug": "pragelato",
       "tracker_id": "pragelato",
       "name": "Pragelato",
@@ -1637,6 +3432,39 @@
       "base_elevation": 1525,
       "peak_elevation": 2700,
       "runs_km": 400
+    },
+    {
+      "slug": "ratschings-jaufen",
+      "tracker_id": "ratschings-jaufen",
+      "name": "Ratschings-Jaufen",
+      "country": "Italy",
+      "latitude": 46.8525,
+      "longitude": 11.3007,
+      "base_elevation": 1300,
+      "peak_elevation": 2150,
+      "runs_km": 28
+    },
+    {
+      "slug": "ravascletto-zoncolan",
+      "tracker_id": "ravascletto-zoncolan",
+      "name": "Ravascletto-Zoncolan",
+      "country": "Italy",
+      "latitude": 46.5055,
+      "longitude": 12.9386,
+      "base_elevation": 950,
+      "peak_elevation": 1750,
+      "runs_km": 22
+    },
+    {
+      "slug": "reinswald",
+      "tracker_id": "reinswald",
+      "name": "Reinswald",
+      "country": "Italy",
+      "latitude": 46.6887,
+      "longitude": 11.4167,
+      "base_elevation": 1570,
+      "peak_elevation": 2460,
+      "runs_km": 22
     },
     {
       "slug": "roccaraso",
@@ -1672,6 +3500,17 @@
       "runs_km": 400
     },
     {
+      "slug": "santa-caterina-valfurva",
+      "tracker_id": "santa-caterina-valfurva",
+      "name": "Santa Caterina Valfurva",
+      "country": "Italy",
+      "latitude": 46.4117,
+      "longitude": 10.4966,
+      "base_elevation": 1738,
+      "peak_elevation": 2800,
+      "runs_km": 35
+    },
+    {
       "slug": "sauze-doulx",
       "tracker_id": "sauze-doulx",
       "name": "Sauze d'Oulx",
@@ -1681,6 +3520,28 @@
       "base_elevation": 1509,
       "peak_elevation": 2700,
       "runs_km": 400
+    },
+    {
+      "slug": "schnalstal",
+      "tracker_id": "schnalstal",
+      "name": "Schnalstal",
+      "country": "Italy",
+      "latitude": 46.7154,
+      "longitude": 10.8749,
+      "base_elevation": 2011,
+      "peak_elevation": 3212,
+      "runs_km": 30
+    },
+    {
+      "slug": "schwemmalm",
+      "tracker_id": "schwemmalm",
+      "name": "Schwemmalm",
+      "country": "Italy",
+      "latitude": 46.5369,
+      "longitude": 10.9204,
+      "base_elevation": 1150,
+      "peak_elevation": 2625,
+      "runs_km": 25
     },
     {
       "slug": "schoeneben-haideralm",
@@ -1694,6 +3555,17 @@
       "runs_km": 65
     },
     {
+      "slug": "sella-nevea",
+      "tracker_id": "sella-nevea",
+      "name": "Sella Nevea",
+      "country": "Italy",
+      "latitude": 46.3895,
+      "longitude": 13.4741,
+      "base_elevation": 1100,
+      "peak_elevation": 2300,
+      "runs_km": 30
+    },
+    {
       "slug": "sestriere",
       "tracker_id": "sestriere",
       "name": "Sestriere",
@@ -1703,6 +3575,39 @@
       "base_elevation": 2035,
       "peak_elevation": 2823,
       "runs_km": 400
+    },
+    {
+      "slug": "speikboden",
+      "tracker_id": "speikboden",
+      "name": "Speikboden",
+      "country": "Italy",
+      "latitude": 46.9182,
+      "longitude": 11.8903,
+      "base_elevation": 950,
+      "peak_elevation": 2400,
+      "runs_km": 38
+    },
+    {
+      "slug": "sulden-am-ortler",
+      "tracker_id": "sulden-am-ortler",
+      "name": "Sulden am Ortler",
+      "country": "Italy",
+      "latitude": 46.5091,
+      "longitude": 10.5968,
+      "base_elevation": 1900,
+      "peak_elevation": 3250,
+      "runs_km": 44
+    },
+    {
+      "slug": "tarvisio",
+      "tracker_id": "tarvisio",
+      "name": "Tarvisio",
+      "country": "Italy",
+      "latitude": 46.5053,
+      "longitude": 13.5784,
+      "base_elevation": 754,
+      "peak_elevation": 1756,
+      "runs_km": 25
     },
     {
       "slug": "val-gardena-selva-ortisei-s-cristina",
@@ -1738,6 +3643,116 @@
       "runs_km": 110
     },
     {
+      "slug": "watles",
+      "tracker_id": "watles",
+      "name": "Watles",
+      "country": "Italy",
+      "latitude": 46.7234,
+      "longitude": 10.4884,
+      "base_elevation": 1750,
+      "peak_elevation": 2500,
+      "runs_km": 18
+    },
+    {
+      "slug": "malbun",
+      "tracker_id": "malbun",
+      "name": "Malbun",
+      "country": "Liechtenstein",
+      "latitude": 47.1026,
+      "longitude": 9.6083,
+      "base_elevation": 1600,
+      "peak_elevation": 2100,
+      "runs_km": 23
+    },
+    {
+      "slug": "kolasin",
+      "tracker_id": "kolasin",
+      "name": "Kolašin",
+      "country": "Montenegro",
+      "latitude": 42.8238,
+      "longitude": 19.5218,
+      "base_elevation": 1420,
+      "peak_elevation": 2072,
+      "runs_km": 45
+    },
+    {
+      "slug": "geilo",
+      "tracker_id": "geilo",
+      "name": "Geilo",
+      "country": "Norway",
+      "latitude": 60.5337,
+      "longitude": 8.209,
+      "base_elevation": 800,
+      "peak_elevation": 1178,
+      "runs_km": 34
+    },
+    {
+      "slug": "hafjell",
+      "tracker_id": "hafjell",
+      "name": "Hafjell",
+      "country": "Norway",
+      "latitude": 61.2297,
+      "longitude": 10.527,
+      "base_elevation": 195,
+      "peak_elevation": 1030,
+      "runs_km": 44
+    },
+    {
+      "slug": "hemsedal",
+      "tracker_id": "hemsedal",
+      "name": "Hemsedal",
+      "country": "Norway",
+      "latitude": 60.9282,
+      "longitude": 8.3835,
+      "base_elevation": 620,
+      "peak_elevation": 1450,
+      "runs_km": 48
+    },
+    {
+      "slug": "hovden",
+      "tracker_id": "hovden",
+      "name": "Hovden",
+      "country": "Norway",
+      "latitude": 59.5606,
+      "longitude": 7.3567,
+      "base_elevation": 800,
+      "peak_elevation": 1183,
+      "runs_km": 34
+    },
+    {
+      "slug": "kvitfjell",
+      "tracker_id": "kvitfjell",
+      "name": "Kvitfjell",
+      "country": "Norway",
+      "latitude": 61.4738,
+      "longitude": 10.1299,
+      "base_elevation": 185,
+      "peak_elevation": 1044,
+      "runs_km": 34
+    },
+    {
+      "slug": "myrkdalen",
+      "tracker_id": "myrkdalen",
+      "name": "Myrkdalen",
+      "country": "Norway",
+      "latitude": 60.842,
+      "longitude": 6.4666,
+      "base_elevation": 450,
+      "peak_elevation": 1060,
+      "runs_km": 32
+    },
+    {
+      "slug": "narvik",
+      "tracker_id": "narvik",
+      "name": "Narvik",
+      "country": "Norway",
+      "latitude": 68.4384,
+      "longitude": 17.4272,
+      "base_elevation": 200,
+      "peak_elevation": 1006,
+      "runs_km": 15
+    },
+    {
       "slug": "oppdal",
       "tracker_id": "oppdal",
       "name": "Oppdal",
@@ -1747,6 +3762,17 @@
       "base_elevation": 585,
       "peak_elevation": 1300,
       "runs_km": 56
+    },
+    {
+      "slug": "strandafjellet",
+      "tracker_id": "strandafjellet",
+      "name": "Strandafjellet",
+      "country": "Norway",
+      "latitude": 62.2758,
+      "longitude": 6.8403,
+      "base_elevation": 430,
+      "peak_elevation": 1230,
+      "runs_km": 25
     },
     {
       "slug": "trysil",
@@ -1760,6 +3786,116 @@
       "runs_km": 71
     },
     {
+      "slug": "bialka-tatrzanska",
+      "tracker_id": "bialka-tatrzanska",
+      "name": "Białka Tatrzańska",
+      "country": "Poland",
+      "latitude": 49.3946,
+      "longitude": 20.1051,
+      "base_elevation": 704,
+      "peak_elevation": 938,
+      "runs_km": 21
+    },
+    {
+      "slug": "szczyrk",
+      "tracker_id": "szczyrk",
+      "name": "Szczyrk",
+      "country": "Poland",
+      "latitude": 49.7166,
+      "longitude": 19.0255,
+      "base_elevation": 524,
+      "peak_elevation": 1257,
+      "runs_km": 37
+    },
+    {
+      "slug": "zakopane",
+      "tracker_id": "zakopane",
+      "name": "Zakopane",
+      "country": "Poland",
+      "latitude": 49.2969,
+      "longitude": 19.9505,
+      "base_elevation": 1014,
+      "peak_elevation": 1987,
+      "runs_km": 15
+    },
+    {
+      "slug": "serra-da-estrela",
+      "tracker_id": "serra-da-estrela",
+      "name": "Serra da Estrela",
+      "country": "Portugal",
+      "latitude": 40.4359,
+      "longitude": -7.5169,
+      "base_elevation": 1851,
+      "peak_elevation": 1988,
+      "runs_km": 7
+    },
+    {
+      "slug": "poiana-brasov",
+      "tracker_id": "poiana-brasov",
+      "name": "Poiana Brasov",
+      "country": "Romania",
+      "latitude": 45.5967,
+      "longitude": 25.5562,
+      "base_elevation": 1020,
+      "peak_elevation": 1799,
+      "runs_km": 24
+    },
+    {
+      "slug": "sinaia",
+      "tracker_id": "sinaia",
+      "name": "Sinaia",
+      "country": "Romania",
+      "latitude": 45.3455,
+      "longitude": 25.5481,
+      "base_elevation": 1000,
+      "peak_elevation": 2090,
+      "runs_km": 20
+    },
+    {
+      "slug": "cairngorm",
+      "tracker_id": "cairngorm",
+      "name": "Cairngorm",
+      "country": "Scotland",
+      "latitude": 57.1168,
+      "longitude": -3.6445,
+      "base_elevation": 640,
+      "peak_elevation": 1230,
+      "runs_km": 30
+    },
+    {
+      "slug": "glencoe",
+      "tracker_id": "glencoe",
+      "name": "Glencoe",
+      "country": "Scotland",
+      "latitude": 56.6828,
+      "longitude": -5.1015,
+      "base_elevation": 360,
+      "peak_elevation": 1108,
+      "runs_km": 22
+    },
+    {
+      "slug": "glenshee",
+      "tracker_id": "glenshee",
+      "name": "Glenshee",
+      "country": "Scotland",
+      "latitude": 56.7533,
+      "longitude": -3.3997,
+      "base_elevation": 650,
+      "peak_elevation": 1068,
+      "runs_km": 40
+    },
+    {
+      "slug": "nevis-range",
+      "tracker_id": "nevis-range",
+      "name": "Nevis Range",
+      "country": "Scotland",
+      "latitude": 56.8514,
+      "longitude": -4.9988,
+      "base_elevation": 655,
+      "peak_elevation": 1190,
+      "runs_km": 35
+    },
+    {
       "slug": "kopaonik",
       "tracker_id": "kopaonik",
       "name": "Kopaonik",
@@ -1771,6 +3907,17 @@
       "runs_km": 55
     },
     {
+      "slug": "donovaly",
+      "tracker_id": "donovaly",
+      "name": "Donovaly",
+      "country": "Slovakia",
+      "latitude": 48.8781,
+      "longitude": 19.2242,
+      "base_elevation": 914,
+      "peak_elevation": 1361,
+      "runs_km": 11
+    },
+    {
       "slug": "jasna",
       "tracker_id": "jasna",
       "name": "Jasná",
@@ -1780,6 +3927,116 @@
       "base_elevation": 943,
       "peak_elevation": 2024,
       "runs_km": 50
+    },
+    {
+      "slug": "kubinska-hola",
+      "tracker_id": "kubinska-hola",
+      "name": "Kubínska hoľa",
+      "country": "Slovakia",
+      "latitude": 49.2822,
+      "longitude": 19.2746,
+      "base_elevation": 720,
+      "peak_elevation": 1390,
+      "runs_km": 14
+    },
+    {
+      "slug": "tatranska-lomnica",
+      "tracker_id": "tatranska-lomnica",
+      "name": "Tatranská Lomnica",
+      "country": "Slovakia",
+      "latitude": 49.1646,
+      "longitude": 20.2806,
+      "base_elevation": 888,
+      "peak_elevation": 2190,
+      "runs_km": 12
+    },
+    {
+      "slug": "vratna",
+      "tracker_id": "vratna",
+      "name": "Vrátna",
+      "country": "Slovakia",
+      "latitude": 49.2333,
+      "longitude": 19.0333,
+      "base_elevation": 600,
+      "peak_elevation": 1709,
+      "runs_km": 14
+    },
+    {
+      "slug": "cerkno",
+      "tracker_id": "cerkno",
+      "name": "Cerkno",
+      "country": "Slovenia",
+      "latitude": 46.128,
+      "longitude": 13.9881,
+      "base_elevation": 935,
+      "peak_elevation": 1287,
+      "runs_km": 18
+    },
+    {
+      "slug": "kranjska-gora",
+      "tracker_id": "kranjska-gora",
+      "name": "Kranjska Gora",
+      "country": "Slovenia",
+      "latitude": 46.4851,
+      "longitude": 13.7844,
+      "base_elevation": 800,
+      "peak_elevation": 1215,
+      "runs_km": 20
+    },
+    {
+      "slug": "krvavec",
+      "tracker_id": "krvavec",
+      "name": "Krvavec",
+      "country": "Slovenia",
+      "latitude": 46.2997,
+      "longitude": 14.5367,
+      "base_elevation": 1450,
+      "peak_elevation": 1971,
+      "runs_km": 30
+    },
+    {
+      "slug": "mariborsko-pohorje",
+      "tracker_id": "mariborsko-pohorje",
+      "name": "Mariborsko Pohorje",
+      "country": "Slovenia",
+      "latitude": 46.5153,
+      "longitude": 15.5782,
+      "base_elevation": 325,
+      "peak_elevation": 1327,
+      "runs_km": 42
+    },
+    {
+      "slug": "rogla",
+      "tracker_id": "rogla",
+      "name": "Rogla",
+      "country": "Slovenia",
+      "latitude": 46.4565,
+      "longitude": 15.3459,
+      "base_elevation": 1050,
+      "peak_elevation": 1517,
+      "runs_km": 12
+    },
+    {
+      "slug": "vogel",
+      "tracker_id": "vogel",
+      "name": "Vogel",
+      "country": "Slovenia",
+      "latitude": 46.2383,
+      "longitude": 13.8125,
+      "base_elevation": 569,
+      "peak_elevation": 1800,
+      "runs_km": 22
+    },
+    {
+      "slug": "alto-campoo",
+      "tracker_id": "alto-campoo",
+      "name": "Alto Campoo",
+      "country": "Spain",
+      "latitude": 43.0369,
+      "longitude": -4.3869,
+      "base_elevation": 1650,
+      "peak_elevation": 2125,
+      "runs_km": 28
     },
     {
       "slug": "astun",
@@ -1802,6 +4059,17 @@
       "base_elevation": 1500,
       "peak_elevation": 2610,
       "runs_km": 165
+    },
+    {
+      "slug": "boi-tauell",
+      "tracker_id": "boi-tauell",
+      "name": "Boí Taüll",
+      "country": "Spain",
+      "latitude": 42.5186,
+      "longitude": 0.8487,
+      "base_elevation": 2020,
+      "peak_elevation": 2751,
+      "runs_km": 45
     },
     {
       "slug": "candanchu",
@@ -1848,6 +4116,17 @@
       "runs_km": 71
     },
     {
+      "slug": "manzaneda",
+      "tracker_id": "manzaneda",
+      "name": "Manzaneda",
+      "country": "Spain",
+      "latitude": 42.3099,
+      "longitude": -7.235,
+      "base_elevation": 1500,
+      "peak_elevation": 1760,
+      "runs_km": 16
+    },
+    {
       "slug": "masella",
       "tracker_id": "masella",
       "name": "Masella",
@@ -1859,6 +4138,28 @@
       "runs_km": 74
     },
     {
+      "slug": "panticosa",
+      "tracker_id": "panticosa",
+      "name": "Panticosa",
+      "country": "Spain",
+      "latitude": 42.7237,
+      "longitude": -0.2844,
+      "base_elevation": 1145,
+      "peak_elevation": 2220,
+      "runs_km": 38
+    },
+    {
+      "slug": "puerto-de-navacerrada",
+      "tracker_id": "puerto-de-navacerrada",
+      "name": "Puerto de Navacerrada",
+      "country": "Spain",
+      "latitude": 40.7844,
+      "longitude": -4.0047,
+      "base_elevation": 1700,
+      "peak_elevation": 2177,
+      "runs_km": 10
+    },
+    {
       "slug": "sierra-nevada",
       "tracker_id": "sierra-nevada",
       "name": "Sierra Nevada",
@@ -1868,6 +4169,83 @@
       "base_elevation": 2100,
       "peak_elevation": 3300,
       "runs_km": 110
+    },
+    {
+      "slug": "valdesqui",
+      "tracker_id": "valdesqui",
+      "name": "Valdesquí",
+      "country": "Spain",
+      "latitude": 40.8048,
+      "longitude": -3.9698,
+      "base_elevation": 1860,
+      "peak_elevation": 2280,
+      "runs_km": 22
+    },
+    {
+      "slug": "valgrande-pajares",
+      "tracker_id": "valgrande-pajares",
+      "name": "Valgrande-Pajares",
+      "country": "Spain",
+      "latitude": 42.9744,
+      "longitude": -5.7776,
+      "base_elevation": 1350,
+      "peak_elevation": 1860,
+      "runs_km": 22
+    },
+    {
+      "slug": "branaes",
+      "tracker_id": "branaes",
+      "name": "Branäs",
+      "country": "Sweden",
+      "latitude": 60.6611,
+      "longitude": 12.9632,
+      "base_elevation": 152,
+      "peak_elevation": 567,
+      "runs_km": 23
+    },
+    {
+      "slug": "idre-fjaell",
+      "tracker_id": "idre-fjaell",
+      "name": "Idre Fjäll",
+      "country": "Sweden",
+      "latitude": 61.8896,
+      "longitude": 12.8331,
+      "base_elevation": 588,
+      "peak_elevation": 890,
+      "runs_km": 41
+    },
+    {
+      "slug": "riksgraensen",
+      "tracker_id": "riksgraensen",
+      "name": "Riksgränsen",
+      "country": "Sweden",
+      "latitude": 68.4149,
+      "longitude": 18.1205,
+      "base_elevation": 522,
+      "peak_elevation": 909,
+      "runs_km": 21
+    },
+    {
+      "slug": "romme-alpin",
+      "tracker_id": "romme-alpin",
+      "name": "Romme Alpin",
+      "country": "Sweden",
+      "latitude": 60.3865,
+      "longitude": 15.4032,
+      "base_elevation": 132,
+      "peak_elevation": 407,
+      "runs_km": 23
+    },
+    {
+      "slug": "stoeten",
+      "tracker_id": "stoeten",
+      "name": "Stöten",
+      "country": "Sweden",
+      "latitude": 61.266,
+      "longitude": 12.8905,
+      "base_elevation": 457,
+      "peak_elevation": 830,
+      "runs_km": 45
     },
     {
       "slug": "saelen",
@@ -1914,6 +4292,17 @@
       "runs_km": 205
     },
     {
+      "slug": "airolo-pesciuem",
+      "tracker_id": "airolo-pesciuem",
+      "name": "Airolo-Pesciüm",
+      "country": "Switzerland",
+      "latitude": 46.5126,
+      "longitude": 8.6125,
+      "base_elevation": 1175,
+      "peak_elevation": 2250,
+      "runs_km": 30
+    },
+    {
       "slug": "aletsch-arena-riederalp-bettmeralp-fiesch",
       "tracker_id": "aletsch-arena-riederalp-bettmeralp-fiesch",
       "name": "Aletsch Arena (Riederalp / Bettmeralp / Fiesch)",
@@ -1947,6 +4336,17 @@
       "runs_km": 58
     },
     {
+      "slug": "arolla",
+      "tracker_id": "arolla",
+      "name": "Arolla",
+      "country": "Switzerland",
+      "latitude": 46.026,
+      "longitude": 7.4811,
+      "base_elevation": 2000,
+      "peak_elevation": 3000,
+      "runs_km": 47
+    },
+    {
       "slug": "arosa-lenzerheide",
       "tracker_id": "arosa-lenzerheide",
       "name": "Arosa Lenzerheide",
@@ -1967,6 +4367,28 @@
       "base_elevation": 1100,
       "peak_elevation": 2418,
       "runs_km": 50
+    },
+    {
+      "slug": "brunni-alpthal",
+      "tracker_id": "brunni-alpthal",
+      "name": "Brunni-Alpthal",
+      "country": "Switzerland",
+      "latitude": 47.0425,
+      "longitude": 8.7018,
+      "base_elevation": 1098,
+      "peak_elevation": 1500,
+      "runs_km": 20
+    },
+    {
+      "slug": "champex-lac",
+      "tracker_id": "champex-lac",
+      "name": "Champex-Lac",
+      "country": "Switzerland",
+      "latitude": 46.0306,
+      "longitude": 7.1168,
+      "base_elevation": 1500,
+      "peak_elevation": 2000,
+      "runs_km": 20
     },
     {
       "slug": "crans-montana",
@@ -2000,6 +4422,17 @@
       "base_elevation": 1150,
       "peak_elevation": 2833,
       "runs_km": 60
+    },
+    {
+      "slug": "elm",
+      "tracker_id": "elm",
+      "name": "Elm",
+      "country": "Switzerland",
+      "latitude": 46.9197,
+      "longitude": 9.1725,
+      "base_elevation": 1020,
+      "peak_elevation": 2105,
+      "runs_km": 40
     },
     {
       "slug": "engelberg",
@@ -2068,6 +4501,28 @@
       "runs_km": 50
     },
     {
+      "slug": "kandersteg",
+      "tracker_id": "kandersteg",
+      "name": "Kandersteg",
+      "country": "Switzerland",
+      "latitude": 46.4976,
+      "longitude": 7.6757,
+      "base_elevation": 1200,
+      "peak_elevation": 1930,
+      "runs_km": 14
+    },
+    {
+      "slug": "klewenalp-stockhuette",
+      "tracker_id": "klewenalp-stockhuette",
+      "name": "Klewenalp-Stockhütte",
+      "country": "Switzerland",
+      "latitude": 46.9304,
+      "longitude": 8.4791,
+      "base_elevation": 1200,
+      "peak_elevation": 2001,
+      "runs_km": 40
+    },
+    {
       "slug": "lauchernalp",
       "tracker_id": "lauchernalp",
       "name": "Lauchernalp",
@@ -2110,6 +4565,17 @@
       "base_elevation": 1055,
       "peak_elevation": 2433,
       "runs_km": 60
+    },
+    {
+      "slug": "melchsee-frutt",
+      "tracker_id": "melchsee-frutt",
+      "name": "Melchsee-Frutt",
+      "country": "Switzerland",
+      "latitude": 46.7741,
+      "longitude": 8.2695,
+      "base_elevation": 1080,
+      "peak_elevation": 2255,
+      "runs_km": 36
     },
     {
       "slug": "mythenregion",
@@ -2189,6 +4655,17 @@
       "runs_km": 239
     },
     {
+      "slug": "sattel-hochstuckli",
+      "tracker_id": "sattel-hochstuckli",
+      "name": "Sattel-Hochstuckli",
+      "country": "Switzerland",
+      "latitude": 47.0681,
+      "longitude": 8.6482,
+      "base_elevation": 800,
+      "peak_elevation": 1600,
+      "runs_km": 14
+    },
+    {
       "slug": "savognin",
       "tracker_id": "savognin",
       "name": "Savognin",
@@ -2211,6 +4688,17 @@
       "runs_km": 70
     },
     {
+      "slug": "spluegen-tambo",
+      "tracker_id": "spluegen-tambo",
+      "name": "Splügen-Tambo",
+      "country": "Switzerland",
+      "latitude": 46.5572,
+      "longitude": 9.3343,
+      "base_elevation": 1480,
+      "peak_elevation": 2215,
+      "runs_km": 30
+    },
+    {
       "slug": "st-moritz",
       "tracker_id": "st-moritz",
       "name": "St. Moritz",
@@ -2220,6 +4708,17 @@
       "base_elevation": 1775,
       "peak_elevation": 3057,
       "runs_km": 155
+    },
+    {
+      "slug": "stoos",
+      "tracker_id": "stoos",
+      "name": "Stoos",
+      "country": "Switzerland",
+      "latitude": 46.9774,
+      "longitude": 8.6666,
+      "base_elevation": 1300,
+      "peak_elevation": 1935,
+      "runs_km": 35
     },
     {
       "slug": "soerenberg",
@@ -2264,6 +4763,17 @@
       "base_elevation": 1340,
       "peak_elevation": 3025,
       "runs_km": 215
+    },
+    {
+      "slug": "vals-3000",
+      "tracker_id": "vals-3000",
+      "name": "Vals 3000",
+      "country": "Switzerland",
+      "latitude": 46.6167,
+      "longitude": 9.1806,
+      "base_elevation": 1250,
+      "peak_elevation": 3000,
+      "runs_km": 25
     },
     {
       "slug": "verbier",
