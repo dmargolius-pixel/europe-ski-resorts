@@ -124,11 +124,28 @@ def compute_resort_metrics(
         if previous_resort_data:
             fallback_mid_depth = float(previous_resort_data.get("snow_depth_cm", 0.0) or 0.0)
             fallback_mid_snow = float(previous_resort_data.get("current_snowfall_cm", 0.0) or 0.0)
+            fallback_base_snow = float(previous_resort_data.get("snowfall_base_cm", fallback_mid_snow) or 0.0)
+            fallback_peak_snow = float(previous_resort_data.get("snowfall_peak_cm", fallback_mid_snow) or 0.0)
+            fallback_mid_3d = min(
+                max(0.0, round(float(previous_resort_data.get("snowfall_3d_cm", 0.0) or 0.0), 1)),
+                fallback_mid_snow,
+            )
+            fallback_base_3d = min(
+                max(0.0, round(float(previous_resort_data.get("snowfall_3d_base_cm", 0.0) or 0.0), 1)),
+                fallback_base_snow,
+            )
+            fallback_peak_3d = min(
+                max(0.0, round(float(previous_resort_data.get("snowfall_3d_peak_cm", 0.0) or 0.0), 1)),
+                fallback_peak_snow,
+            )
             return {
                 "mid_elevation": geom["mid_elev"],
                 "current_snowfall_cm": fallback_mid_snow,
-                "snowfall_base_cm": float(previous_resort_data.get("snowfall_base_cm", fallback_mid_snow) or 0.0),
-                "snowfall_peak_cm": float(previous_resort_data.get("snowfall_peak_cm", fallback_mid_snow) or 0.0),
+                "snowfall_base_cm": fallback_base_snow,
+                "snowfall_peak_cm": fallback_peak_snow,
+                "snowfall_3d_cm": fallback_mid_3d,
+                "snowfall_3d_base_cm": fallback_base_3d,
+                "snowfall_3d_peak_cm": fallback_peak_3d,
                 "baseline_snowfall_cm": round(baseline_snow, 1),
                 "snow_anomaly_pct": compute_snow_anomaly_pct(fallback_mid_snow, baseline_snow) if has_clim else 0.0,
                 "weekly_precip_mm": float(previous_resort_data.get("weekly_precip_mm", 0.0) or 0.0),
@@ -143,6 +160,9 @@ def compute_resort_metrics(
             "current_snowfall_cm": 0.0,
             "snowfall_base_cm": 0.0,
             "snowfall_peak_cm": 0.0,
+            "snowfall_3d_cm": 0.0,
+            "snowfall_3d_base_cm": 0.0,
+            "snowfall_3d_peak_cm": 0.0,
             "baseline_snowfall_cm": round(baseline_snow, 1),
             "snow_anomaly_pct": 0.0,
             "weekly_precip_mm": 0.0,
@@ -211,6 +231,9 @@ def compute_resort_metrics(
         "current_snowfall_cm": round(current_snow, 1),
         "snowfall_base_cm": round(base_tier["snow_cm"], 1),
         "snowfall_peak_cm": round(peak_tier["snow_cm"], 1),
+        "snowfall_3d_cm": round(mid_tier["snow_3d_cm"], 1),
+        "snowfall_3d_base_cm": round(base_tier["snow_3d_cm"], 1),
+        "snowfall_3d_peak_cm": round(peak_tier["snow_3d_cm"], 1),
         "baseline_snowfall_cm": round(baseline_snow, 1),
         "snow_anomaly_pct": compute_snow_anomaly_pct(current_snow, baseline_snow) if has_clim else 0.0,
         "weekly_precip_mm": round(current_precip, 1),

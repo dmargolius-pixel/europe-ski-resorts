@@ -174,6 +174,11 @@ class TrackerPipelineTests(unittest.TestCase):
                 "snow_depth_base_cm": 20.0,
                 "snow_depth_peak_cm": 180.0,
                 "current_snowfall_cm": 40.0,
+                "snowfall_base_cm": 10.0,
+                "snowfall_peak_cm": 55.0,
+                "snowfall_3d_cm": 12.0,
+                "snowfall_3d_base_cm": 3.0,
+                "snowfall_3d_peak_cm": 18.0,
                 "baseline_snowfall_cm": 0.0,
                 "baseline_snow_depth_cm": 0.0,
             }
@@ -203,8 +208,172 @@ class TrackerPipelineTests(unittest.TestCase):
             now_utc=datetime(2026, 11, 28, 5, 15, tzinfo=timezone.utc),
         )
         self.assertEqual(round(metrics["snow_cm"], 1), 20.0)
+        self.assertEqual(round(metrics["snow_3d_cm"], 1), 20.0)
         self.assertGreaterEqual(metrics["depth_cm"], 20.0)
         self.assertEqual(compute_snow_anomaly_pct(20.0, 10.0), 100.0)
+
+    def test_extract_tier_metrics_72h_slice_partial_day_boundaries_and_nulls(self) -> None:
+        times = _hourly_series("2026-12-12T00:00", 9 * 24)
+        snow: list[float | None] = [0.0] * len(times)
+        # now_utc=2026-12-20T05:15Z, utc_offset=+3600 -> local 06:15 -> end_idx=199 (times[198]=2026-12-20T06:00)
+        # 7d window: [31:199], 3d window: [127:199] (times[127]=2026-12-17T07:00)
+        snow[30] = 50.0   # 169h back: outside 7d and 3d
+        snow[50] = 10.0   # inside 7d, outside 3d
+        snow[126] = 7.0   # 73rd hour back: inside 7d, excluded from 3d
+        snow[127] = 3.5   # 72nd hour back: included in 3d
+        snow[150] = None  # null hour inside 3d: safely treated as 0.0
+        snow[198] = 2.2   # partial current day latest completed hour: included in 3d
+        snow[199] = 25.0  # future forecast hour: excluded from both
+
+        hourly = {
+            "time": times,
+            "snowfall": snow,
+            "precipitation": [0.0] * len(times),
+            "freezing_level_height": [1500.0] * len(times),
+            "snow_depth": [0.50] * len(times),
+            "temperature_2m": [-4.0] * len(times),
+        }
+        metrics, _ = extract_tier_metrics(
+            hourly,
+            elev_m=2200,
+            utc_offset_seconds=3600,
+            now_utc=datetime(2026, 12, 20, 5, 15, tzinfo=timezone.utc),
+        )
+        self.assertEqual(round(metrics["snow_3d_cm"], 1), 5.7)
+        self.assertEqual(round(metrics["snow_cm"], 1), 22.7)
+        self.assertLessEqual(metrics["snow_3d_cm"], metrics["snow_cm"])
+
+    def test_extract_tier_metrics_72h_timezone_offsets_and_zero_or_missing_snow(self) -> None:
+        times = _hourly_series("2026-12-12T00:00", 9 * 24)
+        now_utc = datetime(2026, 12, 20, 5, 15, tzinfo=timezone.utc)
+
+        # For UTC+2 (+7200): local 07:15 -> end_idx=200, start_3d=128 (times[128]=2026-12-17T08:00).
+        # For UTC-1 (-3600): local 04:15 -> end_idx=197, start_3d=125 (times[125]=2026-12-17T05:00).
+        snow_tz: list[float | None] = [0.0] * len(times)
+        snow_tz[127] = 4.0  # in UTC-1 3d window, outside UTC+2 3d window
+        snow_tz[199] = 6.0  # in UTC+2 3d window (07:00), future in UTC-1
+        hourly_tz = {
+            "time": times,
+            "snowfall": snow_tz,
+            "precipitation": [0.0] * len(times),
+            "freezing_level_height": [1400.0] * len(times),
+            "snow_depth": [0.40] * len(times),
+            "temperature_2m": [-3.0] * len(times),
+        }
+        m_plus2, _ = extract_tier_metrics(hourly_tz, elev_m=2000, utc_offset_seconds=7200, now_utc=now_utc)
+        m_minus1, _ = extract_tier_metrics(hourly_tz, elev_m=2000, utc_offset_seconds=-3600, now_utc=now_utc)
+        self.assertEqual(round(m_plus2["snow_3d_cm"], 1), 6.0)
+        self.assertEqual(round(m_plus2["snow_cm"], 1), 10.0)
+        self.assertEqual(round(m_minus1["snow_3d_cm"], 1), 4.0)
+        self.assertEqual(round(m_minus1["snow_cm"], 1), 4.0)
+
+        # Zero snow in the last 72h with earlier 7-day snowfall present.
+        snow_zero_recent = [0.0] * len(times)
+        snow_zero_recent[80] = 18.0
+        m_zero, _ = extract_tier_metrics(
+            {**hourly_tz, "snowfall": snow_zero_recent},
+            elev_m=2000,
+            utc_offset_seconds=3600,
+            now_utc=now_utc,
+        )
+        self.assertEqual(m_zero["snow_3d_cm"], 0.0)
+        self.assertEqual(round(m_zero["snow_cm"], 1), 18.0)
+
+        # Missing snowfall key and all-None array safely return 0.0.
+        m_missing, _ = extract_tier_metrics(
+            {"time": times},
+            elev_m=2000,
+            utc_offset_seconds=3600,
+            now_utc=now_utc,
+        )
+        m_nulls, _ = extract_tier_metrics(
+            {"time": times, "snowfall": [None] * len(times)},
+            elev_m=2000,
+            utc_offset_seconds=3600,
+            now_utc=now_utc,
+        )
+        self.assertEqual(m_missing["snow_3d_cm"], 0.0)
+        self.assertEqual(m_nulls["snow_3d_cm"], 0.0)
+
+    def test_compute_resort_metrics_emits_3d_tiers_and_fallbacks(self) -> None:
+        geom = resolve_resort_geometry({
+            "id": "meribel",
+            "name": "Méribel",
+            "latitude": 45.39,
+            "longitude": 6.56,
+            "base_elevation": 1450,
+            "peak_elevation": 2952,
+        })
+        now_utc = datetime(2026, 12, 20, 5, 15, tzinfo=timezone.utc)
+        times = _hourly_series("2026-12-12T00:00", 9 * 24)
+
+        def _make_resp(older_cm: float, recent_cm: float) -> dict[str, object]:
+            snow = [0.0] * len(times)
+            snow[80] = older_cm
+            snow[190] = recent_cm
+            return {
+                "utc_offset_seconds": 3600,
+                "hourly": {
+                    "time": times,
+                    "snowfall": snow,
+                    "precipitation": snow,
+                    "freezing_level_height": [1500.0] * len(times),
+                    "snow_depth": [0.60] * len(times),
+                    "temperature_2m": [-4.0] * len(times),
+                },
+            }
+
+        triplet = (_make_resp(5.0, 2.34), _make_resp(12.0, 8.66), _make_resp(20.0, 15.14))
+        metrics, _, failed = fetch_all_trackers.compute_resort_metrics(
+            geom=geom,
+            triplet=triplet,
+            climatology=None,
+            resort_state={},
+            previous_resort_data=None,
+            now_utc=now_utc,
+        )
+        self.assertFalse(failed)
+        self.assertEqual(metrics["snowfall_3d_base_cm"], 2.3)
+        self.assertEqual(metrics["snowfall_3d_cm"], 8.7)
+        self.assertEqual(metrics["snowfall_3d_peak_cm"], 15.1)
+        self.assertLessEqual(metrics["snowfall_3d_cm"], metrics["current_snowfall_cm"])
+
+        # Fallback carries forward prior snowfall_3d_* values when present.
+        prev_with_3d = {
+            "current_snowfall_cm": 20.7,
+            "snowfall_base_cm": 7.3,
+            "snowfall_peak_cm": 35.1,
+            "snowfall_3d_cm": 8.7,
+            "snowfall_3d_base_cm": 2.3,
+            "snowfall_3d_peak_cm": 15.1,
+            "snow_depth_cm": 80.0,
+            "snow_depth_base_cm": 30.0,
+            "snow_depth_peak_cm": 120.0,
+        }
+        fb_metrics, _, fb_failed = fetch_all_trackers.compute_resort_metrics(
+            geom=geom, triplet=None, climatology=None, resort_state={}, previous_resort_data=prev_with_3d, now_utc=now_utc
+        )
+        self.assertTrue(fb_failed)
+        self.assertEqual(fb_metrics["snowfall_3d_cm"], 8.7)
+        self.assertEqual(fb_metrics["snowfall_3d_base_cm"], 2.3)
+        self.assertEqual(fb_metrics["snowfall_3d_peak_cm"], 15.1)
+
+        # Fallback defaults absent prior snowfall_3d_* fields cleanly to 0.0.
+        prev_legacy = {"current_snowfall_cm": 14.0, "snowfall_base_cm": 5.0, "snowfall_peak_cm": 22.0}
+        fb_legacy, _, _ = fetch_all_trackers.compute_resort_metrics(
+            geom=geom, triplet=None, climatology=None, resort_state={}, previous_resort_data=prev_legacy, now_utc=now_utc
+        )
+        self.assertEqual(fb_legacy["snowfall_3d_cm"], 0.0)
+        self.assertEqual(fb_legacy["snowfall_3d_base_cm"], 0.0)
+        self.assertEqual(fb_legacy["snowfall_3d_peak_cm"], 0.0)
+
+        # Fallback with no previous data emits 0.0 across all 3d tiers.
+        fb_empty, _, _ = fetch_all_trackers.compute_resort_metrics(
+            geom=geom, triplet=None, climatology=None, resort_state={}, previous_resort_data=None, now_utc=now_utc
+        )
+        self.assertEqual(fb_empty["snowfall_3d_cm"], 0.0)
+        self.assertEqual(fb_empty["snowfall_3d_base_cm"], 0.0)
+        self.assertEqual(fb_empty["snowfall_3d_peak_cm"], 0.0)
 
     def test_is_already_updated_today_checks_both_public_and_extended(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -260,13 +429,17 @@ class TrackerPipelineTests(unittest.TestCase):
         metrics = {
             "solden": {
                 "mid_elevation": 2675, "current_snowfall_cm": 15.0, "snowfall_base_cm": 5.0, "snowfall_peak_cm": 20.0,
+                "snowfall_3d_cm": 6.5, "snowfall_3d_base_cm": 2.0, "snowfall_3d_peak_cm": 9.5,
                 "snow_anomaly_pct": 12.5, "avg_freezing_level_m": 1800,
                 "snow_depth_cm": 68.0, "snow_depth_base_cm": 25.0, "snow_depth_peak_cm": 102.0,
+                "baseline_snowfall_cm": 20.0, "baseline_snow_depth_cm": 70.0,
             },
             "alpe-dhuez": {
                 "mid_elevation": 2215, "current_snowfall_cm": 40.0, "snowfall_base_cm": 10.0, "snowfall_peak_cm": 55.0,
+                "snowfall_3d_cm": 14.0, "snowfall_3d_base_cm": 4.0, "snowfall_3d_peak_cm": 21.0,
                 "snow_anomaly_pct": 0.0, "avg_freezing_level_m": 1950,
                 "snow_depth_cm": 95.0, "snow_depth_base_cm": 22.0, "snow_depth_peak_cm": 175.0,
+                "baseline_snowfall_cm": 0.0, "baseline_snow_depth_cm": 0.0,
             },
         }
         payload = build_extended_payload(
@@ -275,8 +448,40 @@ class TrackerPipelineTests(unittest.TestCase):
         self.assertEqual(payload["resort_count"], 2)
         self.assertEqual(payload["resorts"]["soelden"]["source"], "public")
         self.assertEqual(payload["resorts"]["soelden"]["snow_anomaly_pct"], 12.5)
+        self.assertEqual(payload["resorts"]["soelden"]["snowfall_3d_cm"], 6.5)
+        self.assertEqual(payload["resorts"]["soelden"]["snowfall_3d_base_cm"], 2.0)
+        self.assertEqual(payload["resorts"]["soelden"]["snowfall_3d_peak_cm"], 9.5)
         self.assertEqual(payload["resorts"]["alpe-dhuez"]["source"], "extended")
+        self.assertEqual(payload["resorts"]["alpe-dhuez"]["snowfall_3d_cm"], 14.0)
         self.assertNotIn("snow_anomaly_pct", payload["resorts"]["alpe-dhuez"])
+
+        pub_payload, _ = build_public_payloads([{"id": "solden", "name": "Sölden"}], metrics, {"history": []}, now)
+        pers_payload, _ = build_personal_payloads([{"id": "solden", "name": "Sölden"}], metrics, {"history": []}, now)
+        for feed in (pub_payload, pers_payload):
+            row = feed["resorts"][0]
+            self.assertEqual(row["snowfall_3d_cm"], 6.5)
+            self.assertEqual(row["snowfall_3d_base_cm"], 2.0)
+            self.assertEqual(row["snowfall_3d_peak_cm"], 9.5)
+            self.assertEqual(row["current_snowfall_cm"], 15.0)
+
+    def test_validation_rejects_invalid_or_exceeding_3d_snowfall(self) -> None:
+        bad_row = {
+            "id": "meribel",
+            "snow_depth_cm": 90.0,
+            "snow_depth_base_cm": 30.0,
+            "snow_depth_peak_cm": 140.0,
+            "current_snowfall_cm": 10.0,
+            "snowfall_base_cm": 4.0,
+            "snowfall_peak_cm": 15.0,
+            "snowfall_3d_cm": 12.5,
+            "snowfall_3d_base_cm": -1.0,
+            "snowfall_3d_peak_cm": 10.0,
+            "baseline_snowfall_cm": 20.0,
+            "baseline_snow_depth_cm": 80.0,
+        }
+        errors = validate_tracker_results([bad_row], 1, 0, date(2026, 12, 20), "public-tracker")
+        self.assertTrue(any("snowfall_3d_cm=12.5 exceeds current_snowfall_cm=10.0" in e for e in errors))
+        self.assertTrue(any("invalid snowfall_3d_base_cm=-1.0" in e for e in errors))
 
     def test_build_extended_catalogue_filters_closed_and_includes_la_grave(self) -> None:
         master = [

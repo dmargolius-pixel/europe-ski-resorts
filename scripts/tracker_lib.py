@@ -321,9 +321,32 @@ def validate_tracker_results(
             )
 
     for r in results:
-        for field in ("snow_depth_cm", "snow_depth_base_cm", "snow_depth_peak_cm", "current_snowfall_cm"):
+        rid = r.get("id") or r.get("slug")
+        for field in (
+            "snow_depth_cm",
+            "snow_depth_base_cm",
+            "snow_depth_peak_cm",
+            "current_snowfall_cm",
+            "snowfall_3d_cm",
+            "snowfall_3d_base_cm",
+            "snowfall_3d_peak_cm",
+        ):
             val = r.get(field)
-            if not isinstance(val, (int, float)) or not math.isfinite(val) or val < 0:
-                errors.append(f"{label}: invalid {field}={val!r} for {r.get('id') or r.get('slug')}.")
+            if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val) or val < 0:
+                errors.append(f"{label}: invalid {field}={val!r} for {rid}.")
+        for field_3d, field_7d in (
+            ("snowfall_3d_cm", "current_snowfall_cm"),
+            ("snowfall_3d_base_cm", "snowfall_base_cm"),
+            ("snowfall_3d_peak_cm", "snowfall_peak_cm"),
+        ):
+            val_3d, val_7d = r.get(field_3d), r.get(field_7d)
+            if (
+                not isinstance(val_3d, bool)
+                and not isinstance(val_7d, bool)
+                and isinstance(val_3d, (int, float))
+                and isinstance(val_7d, (int, float))
+                and val_3d > val_7d
+            ):
+                errors.append(f"{label}: {field_3d}={val_3d} exceeds {field_7d}={val_7d} for {rid}.")
 
     return errors

@@ -194,7 +194,7 @@ def extract_tier_metrics(
     era5_summer_floor_cm: float = 0.0,
     now_utc: datetime | None = None,
 ) -> tuple[dict[str, float], dict[str, Any] | None]:
-    """Compute 7-day snowfall, precip, freezing level, and settled snow depth for one elevation tier."""
+    """Compute 7-day and 3-day snowfall, precip, freezing level, and settled snow depth for one elevation tier."""
     now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
     time_list = hourly_data.get("time") or []
     snow_list = hourly_data.get("snowfall") or []
@@ -208,14 +208,17 @@ def extract_tier_metrics(
     else:
         end_idx = max(0, len(snow_list) - 24)
     start_7d = max(0, end_idx - 168)
+    start_3d = max(0, end_idx - 72)
 
     snow_7d = snow_list[start_7d:end_idx] if end_idx > 0 else snow_list
+    snow_3d = snow_list[start_3d:end_idx] if end_idx > 0 else snow_list[-72:]
     precip_7d = precip_list[start_7d:end_idx] if end_idx > 0 else precip_list
     freezing_7d = freezing_list[start_7d:end_idx] if end_idx > 0 else freezing_list
     depth_upto_now = depth_list[:end_idx] if end_idx > 0 else depth_list
 
-    snow_cm = sum(float(f) for f in snow_7d if f is not None)
-    precip_mm = sum(float(p) for p in precip_7d if p is not None)
+    snow_cm = sum((float(f) for f in snow_7d if f is not None), 0.0)
+    snow_3d_cm = sum((float(f) for f in snow_3d if f is not None), 0.0)
+    precip_mm = sum((float(p) for p in precip_7d if p is not None), 0.0)
     valid_freezing = [float(fl) for fl in freezing_7d if fl is not None]
     avg_freezing_m = sum(valid_freezing) / len(valid_freezing) if valid_freezing else 0.0
 
@@ -248,6 +251,7 @@ def extract_tier_metrics(
     final_depth_cm = max(raw_depth_cm, modelled_depth_cm)
     return {
         "snow_cm": snow_cm,
+        "snow_3d_cm": snow_3d_cm,
         "precip_mm": precip_mm,
         "avg_freezing_m": avg_freezing_m,
         "depth_cm": final_depth_cm,

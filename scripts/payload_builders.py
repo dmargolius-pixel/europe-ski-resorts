@@ -143,6 +143,9 @@ def build_extended_payload(
             "current_snowfall_cm": m["current_snowfall_cm"],
             "snowfall_base_cm": m["snowfall_base_cm"],
             "snowfall_peak_cm": m["snowfall_peak_cm"],
+            "snowfall_3d_cm": m["snowfall_3d_cm"],
+            "snowfall_3d_base_cm": m["snowfall_3d_base_cm"],
+            "snowfall_3d_peak_cm": m["snowfall_3d_peak_cm"],
             "avg_freezing_level_m": m["avg_freezing_level_m"],
         }
         if tid in climatology_ids:
