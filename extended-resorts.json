@@ -2,7 +2,7 @@
   "schema_version": 1,
   "min_runs_km": 0,
   "scope": "All open European resorts",
-  "resort_count": 436,
+  "resort_count": 437,
   "country_count": 27,
   "countries": [
     "Albania",
@@ -1892,6 +1892,17 @@
       "base_elevation": 1100,
       "peak_elevation": 3330,
       "runs_km": 250
+    },
+    {
+      "slug": "areches-beaufort",
+      "tracker_id": "areches-beaufort",
+      "name": "Arêches-Beaufort",
+      "country": "France",
+      "latitude": 45.69,
+      "longitude": 6.57,
+      "base_elevation": 1080,
+      "peak_elevation": 2320,
+      "runs_km": 50
     },
     {
       "slug": "auron",
