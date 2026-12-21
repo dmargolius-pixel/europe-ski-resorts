@@ -2,7 +2,7 @@
   "schema_version": 1,
   "min_runs_km": 0,
   "scope": "All open European resorts",
-  "resort_count": 437,
+  "resort_count": 445,
   "country_count": 27,
   "countries": [
     "Albania",
@@ -189,6 +189,17 @@
       "runs_km": 29
     },
     {
+      "slug": "berwang-bichlbach",
+      "tracker_id": "berwang-bichlbach",
+      "name": "Berwang-Bichlbach",
+      "country": "Austria",
+      "latitude": 47.41,
+      "longitude": 10.75,
+      "base_elevation": 1074,
+      "peak_elevation": 1740,
+      "runs_km": 36
+    },
+    {
       "slug": "brandnertal",
       "tracker_id": "brandnertal",
       "name": "Brandnertal",
@@ -209,6 +220,28 @@
       "base_elevation": 794,
       "peak_elevation": 1888,
       "runs_km": 270
+    },
+    {
+      "slug": "boedele",
+      "tracker_id": "boedele",
+      "name": "Bödele",
+      "country": "Austria",
+      "latitude": 47.42,
+      "longitude": 9.81,
+      "base_elevation": 700,
+      "peak_elevation": 1467,
+      "runs_km": 25
+    },
+    {
+      "slug": "buergeralpe-mariazell",
+      "tracker_id": "buergeralpe-mariazell",
+      "name": "Bürgeralpe Mariazell",
+      "country": "Austria",
+      "latitude": 47.78,
+      "longitude": 15.32,
+      "base_elevation": 851,
+      "peak_elevation": 1267,
+      "runs_km": 11.5
     },
     {
       "slug": "dachstein-krippenstein",
@@ -385,6 +418,17 @@
       "base_elevation": 920,
       "peak_elevation": 2000,
       "runs_km": 210
+    },
+    {
+      "slug": "forsteralm",
+      "tracker_id": "forsteralm",
+      "name": "Forsteralm",
+      "country": "Austria",
+      "latitude": 47.9,
+      "longitude": 14.76,
+      "base_elevation": 680,
+      "peak_elevation": 825,
+      "runs_km": 2.8
     },
     {
       "slug": "fuegen-spieljoch",
@@ -761,6 +805,17 @@
       "runs_km": 10
     },
     {
+      "slug": "kaiserau",
+      "tracker_id": "kaiserau",
+      "name": "Kaiserau",
+      "country": "Austria",
+      "latitude": 47.53,
+      "longitude": 14.5,
+      "base_elevation": 1130,
+      "peak_elevation": 1370,
+      "runs_km": 2.5
+    },
+    {
       "slug": "kappl",
       "tracker_id": "kappl",
       "name": "Kappl",
@@ -1089,6 +1144,17 @@
       "base_elevation": 1400,
       "peak_elevation": 2750,
       "runs_km": 75
+    },
+    {
+      "slug": "niederalpl",
+      "tracker_id": "niederalpl",
+      "name": "Niederalpl",
+      "country": "Austria",
+      "latitude": 47.68,
+      "longitude": 15.47,
+      "base_elevation": 1220,
+      "peak_elevation": 1460,
+      "runs_km": 12
     },
     {
       "slug": "niederau",
@@ -1509,6 +1575,17 @@
       "runs_km": 45
     },
     {
+      "slug": "sternstein",
+      "tracker_id": "sternstein",
+      "name": "Sternstein",
+      "country": "Austria",
+      "latitude": 48.55,
+      "longitude": 14.27,
+      "base_elevation": 814,
+      "peak_elevation": 1102,
+      "runs_km": 5
+    },
+    {
       "slug": "stubai-glacier",
       "tracker_id": "stubai-glacier",
       "name": "Stubai Glacier",
@@ -1540,6 +1617,17 @@
       "base_elevation": 703,
       "peak_elevation": 1888,
       "runs_km": 270
+    },
+    {
+      "slug": "tannheimer-tal",
+      "tracker_id": "tannheimer-tal",
+      "name": "Tannheimer Tal",
+      "country": "Austria",
+      "latitude": 47.5,
+      "longitude": 10.52,
+      "base_elevation": 1083,
+      "peak_elevation": 1821,
+      "runs_km": 39
     },
     {
       "slug": "tauplitz",
