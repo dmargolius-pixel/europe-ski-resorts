@@ -493,6 +493,58 @@ class TrackerPipelineTests(unittest.TestCase):
         cat = build_extended_catalogue(master, [], [], min_runs_km=50)
         self.assertEqual([r["slug"] for r in cat["resorts"]], ["alpe-dhuez", "la-grave"])
 
+    def test_glacier_3000_gstaad_and_villars_geometry_and_elevation_bootstrap(self) -> None:
+        g3000 = resolve_resort_geometry({
+            "slug": "glacier-3000", "tracker_id": "glacier-3000", "name": "Glacier 3000",
+            "latitude": 46.3547, "longitude": 7.2036, "base_elevation": 1300, "peak_elevation": 3000,
+        })
+        self.assertEqual((g3000["base_elev"], g3000["mid_elev"], g3000["peak_elev"]), (1300, 2150, 3000))
+        self.assertTrue(g3000["is_glacier_peak"])
+        self.assertFalse(g3000["is_glacier_mid"])
+
+        gstaad = resolve_resort_geometry({
+            "slug": "gstaad", "tracker_id": "gstaad", "name": "Gstaad",
+            "latitude": 46.4722, "longitude": 7.2887, "base_elevation": 1000, "peak_elevation": 2151,
+        })
+        self.assertEqual((gstaad["base_elev"], gstaad["mid_elev"], gstaad["peak_elev"]), (1000, 1576, 2151))
+        self.assertFalse(gstaad["is_glacier_peak"])
+
+        villars = resolve_resort_geometry({
+            "slug": "villars-gryon", "tracker_id": "villars-gryon", "name": "Villars-Gryon",
+            "latitude": 46.3289, "longitude": 7.1096, "base_elevation": 1200, "peak_elevation": 2120,
+        })
+        self.assertEqual((villars["base_elev"], villars["mid_elev"], villars["peak_elev"]), (1200, 1660, 2120))
+        self.assertFalse(villars["is_glacier_peak"])
+
+        now = datetime(2026, 12, 22, 5, 15, tzinfo=timezone.utc)
+        fresh_with_old_elev = {
+            "base": {"season": "2026-2027", "last_hour": "2026-12-21T10:00", "pack_cm": 5.0, "elev_m": 1000},
+            "mid": {"season": "2026-2027", "last_hour": "2026-12-21T10:00", "pack_cm": 97.8, "elev_m": 2000},
+            "peak": {"season": "2026-2027", "last_hour": "2026-12-21T10:00", "pack_cm": 27.5, "elev_m": 3000},
+        }
+        expected_new = {"base": 1000, "mid": 1576, "peak": 2151}
+        expected_old = {"base": 1000, "mid": 2000, "peak": 3000}
+        self.assertFalse(needs_bootstrap(fresh_with_old_elev, "2026-2027", now, expected_elevs=expected_old))
+        self.assertTrue(needs_bootstrap(fresh_with_old_elev, "2026-2027", now, expected_elevs=expected_new))
+
+        # Backwards-compatible: legacy state without elev_m does not trigger elevation-mismatch bootstrap.
+        legacy_fresh = {
+            t: {"season": "2026-2027", "last_hour": "2026-12-21T10:00", "pack_cm": 50.0}
+            for t in ("base", "mid", "peak")
+        }
+        self.assertFalse(needs_bootstrap(legacy_fresh, "2026-2027", now, expected_elevs=expected_new))
+
+        # simulate_piste_snowpack ignores prior pack_cm when elev_m changed and records the new elev_m.
+        times = _hourly_series("2026-12-15T00:00", 7 * 24)
+        pack, state = simulate_piste_snowpack(
+            times, [0.0] * len(times), [-2.0] * len(times),
+            elev_m=1576, end_idx=len(times), prior_state=fresh_with_old_elev["mid"],
+            now_utc=now,
+        )
+        assert state is not None
+        self.assertEqual(pack, 0.0)
+        self.assertEqual(state["elev_m"], 1576)
+
 
 if __name__ == "__main__":
     unittest.main()

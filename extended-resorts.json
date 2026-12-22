@@ -2,7 +2,7 @@
   "schema_version": 1,
   "min_runs_km": 0,
   "scope": "All open European resorts",
-  "resort_count": 445,
+  "resort_count": 446,
   "country_count": 27,
   "countries": [
     "Albania",
@@ -4567,6 +4567,17 @@
       "runs_km": 65
     },
     {
+      "slug": "glacier-3000",
+      "tracker_id": "glacier-3000",
+      "name": "Glacier 3000",
+      "country": "Switzerland",
+      "latitude": 46.3547,
+      "longitude": 7.2036,
+      "base_elevation": 1300,
+      "peak_elevation": 3000,
+      "runs_km": 21
+    },
+    {
       "slug": "grindelwald-wengen",
       "tracker_id": "grindelwald",
       "name": "Grindelwald-Wengen",
@@ -4585,8 +4596,8 @@
       "latitude": 46.4722,
       "longitude": 7.2887,
       "base_elevation": 1000,
-      "peak_elevation": 3000,
-      "runs_km": 200
+      "peak_elevation": 2151,
+      "runs_km": 180
     },
     {
       "slug": "hoch-ybrig",
@@ -4903,9 +4914,9 @@
       "country": "Switzerland",
       "latitude": 46.3289,
       "longitude": 7.1096,
-      "base_elevation": 1300,
-      "peak_elevation": 3000,
-      "runs_km": 112
+      "base_elevation": 1200,
+      "peak_elevation": 2120,
+      "runs_km": 104
     },
     {
       "slug": "zermatt",

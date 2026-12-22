@@ -79,8 +79,12 @@ def simulate_piste_snowpack(
     pack_cm = 0.0
     depot_applied = False
 
+    prior_elev = prior_state.get("elev_m") if isinstance(prior_state, dict) else None
+    elev_matches = prior_elev is None or int(prior_elev) == int(elev_m)
+
     if (
         isinstance(prior_state, dict)
+        and elev_matches
         and prior_state.get("season") == season_id
         and isinstance(prior_state.get("last_hour"), str)
     ):
@@ -126,12 +130,14 @@ def simulate_piste_snowpack(
         pack_cm = max(pack_cm, round(depot_cm * 0.92, 1))
 
     final_pack = round(pack_cm, 1)
+    prior_floor = float((prior_state or {}).get("nwp_glacier_floor_cm", 0.0) or 0.0) if elev_matches else 0.0
     next_state = {
         "season": season_id,
         "last_hour": time_list[n - 1],
         "pack_cm": final_pack,
         "depot_applied": depot_applied,
-        "nwp_glacier_floor_cm": float((prior_state or {}).get("nwp_glacier_floor_cm", 0.0) or 0.0),
+        "nwp_glacier_floor_cm": prior_floor,
+        "elev_m": int(elev_m),
     }
     return final_pack, next_state
 
@@ -233,7 +239,9 @@ def extract_tier_metrics(
         now_utc=now,
     )
 
-    prior_nwp_floor = float((prior_state or {}).get("nwp_glacier_floor_cm", 0.0) or 0.0)
+    prior_elev = prior_state.get("elev_m") if isinstance(prior_state, dict) else None
+    elev_matches = prior_elev is None or int(prior_elev) == int(elev_m)
+    prior_nwp_floor = float((prior_state or {}).get("nwp_glacier_floor_cm", 0.0) or 0.0) if elev_matches else 0.0
     raw_depth_cm, updated_nwp_floor = resolve_raw_snow_depth_cm(
         depth_upto_now_m=depth_upto_now,
         modelled_depth_cm=modelled_depth_cm,

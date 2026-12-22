@@ -39,6 +39,7 @@ RESORT_GEO_OVERRIDES: dict[str, dict[str, Any]] = {
     "engelberg": {"peak_lat": 46.7720, "peak_lon": 8.4378, "glacier_peak": True, "glacier_mid": False},
     "verbier": {"peak_lat": 46.0803, "peak_lon": 7.3189, "glacier_peak": True, "glacier_mid": False},
     "crans-montana": {"peak_lat": 46.3820, "peak_lon": 7.5160, "glacier_peak": True, "glacier_mid": False},
+    "glacier-3000": {"glacier_peak": True, "glacier_mid": False},
     "st-moritz": {"peak_lat": 46.5040, "peak_lon": 9.7950, "glacier_peak": False, "glacier_mid": False},
     "grindelwald": {"peak_lat": 46.5780, "peak_lon": 7.9620, "glacier_peak": False, "glacier_mid": False},
     "adelboden-lenk": {"peak_lat": 46.4250, "peak_lon": 7.5280, "glacier_peak": False, "glacier_mid": False},
@@ -140,8 +141,9 @@ def needs_bootstrap(
     season_id: str,
     now_utc: datetime,
     max_gap_days: int = 6,
+    expected_elevs: dict[str, int] | None = None,
 ) -> bool:
-    """Return True if resort lacks recent current-season state and needs a past_days=60 bootstrap."""
+    """Return True if resort lacks recent current-season state (or changed elevation) and needs past_days=60."""
     if not isinstance(resort_state, dict):
         return True
     cutoff = (now_utc - timedelta(days=max_gap_days)).replace(tzinfo=None)
@@ -149,6 +151,10 @@ def needs_bootstrap(
         tier_state = resort_state.get(tier)
         if not isinstance(tier_state, dict) or tier_state.get("season") != season_id:
             return True
+        if expected_elevs and tier in expected_elevs:
+            recorded_elev = tier_state.get("elev_m")
+            if recorded_elev is not None and int(recorded_elev) != int(expected_elevs[tier]):
+                return True
         last_hour = tier_state.get("last_hour")
         if not isinstance(last_hour, str):
             return True

@@ -314,8 +314,13 @@ def run_pipeline(
     prior_states = prior_state_doc.get("resorts", {}) if isinstance(prior_state_doc, dict) else {}
 
     geoms = [resolve_resort_geometry(r) for r in unique_resorts]
-    bootstrap_geoms = [g for g in geoms if needs_bootstrap(prior_states.get(g["id"]), season_id, now_utc)]
-    steady_geoms = [g for g in geoms if not needs_bootstrap(prior_states.get(g["id"]), season_id, now_utc)]
+
+    def _needs_boot(g: dict[str, Any]) -> bool:
+        expected_elevs = {"base": g["base_elev"], "mid": g["mid_elev"], "peak": g["peak_elev"]}
+        return needs_bootstrap(prior_states.get(g["id"]), season_id, now_utc, expected_elevs=expected_elevs)
+
+    bootstrap_geoms = [g for g in geoms if _needs_boot(g)]
+    steady_geoms = [g for g in geoms if not _needs_boot(g)]
 
     print(
         f"Fetching Open-Meteo forecasts for {len(geoms)} unique resorts "
