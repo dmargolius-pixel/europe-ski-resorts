@@ -2,7 +2,7 @@
   "schema_version": 1,
   "min_runs_km": 0,
   "scope": "All open European resorts",
-  "resort_count": 446,
+  "resort_count": 445,
   "country_count": 27,
   "countries": [
     "Albania",
@@ -442,17 +442,6 @@
       "runs_km": 21
     },
     {
-      "slug": "gaberl",
-      "tracker_id": "gaberl",
-      "name": "Gaberl",
-      "country": "Austria",
-      "latitude": 47.1059,
-      "longitude": 14.9241,
-      "base_elevation": 1550,
-      "peak_elevation": 1700,
-      "runs_km": 10
-    },
-    {
       "slug": "gaissau-hintersee",
       "tracker_id": "gaissau-hintersee",
       "name": "Gaißau-Hintersee",
@@ -605,6 +594,17 @@
       "base_elevation": 1100,
       "peak_elevation": 2400,
       "runs_km": 41
+    },
+    {
+      "slug": "hebalm-kluglifte",
+      "tracker_id": "hebalm-kluglifte",
+      "name": "Hebalm (Kluglifte)",
+      "country": "Austria",
+      "latitude": 46.9128,
+      "longitude": 15.0306,
+      "base_elevation": 1350,
+      "peak_elevation": 1450,
+      "runs_km": 4
     },
     {
       "slug": "heiligenblut",
@@ -1650,17 +1650,6 @@
       "base_elevation": 1400,
       "peak_elevation": 2205,
       "runs_km": 42
-    },
-    {
-      "slug": "unterberg",
-      "tracker_id": "unterberg",
-      "name": "Unterberg",
-      "country": "Austria",
-      "latitude": 47.8936,
-      "longitude": 15.8672,
-      "base_elevation": 710,
-      "peak_elevation": 1342,
-      "runs_km": 16
     },
     {
       "slug": "untersberg",
