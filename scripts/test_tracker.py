@@ -499,6 +499,7 @@ class TrackerPipelineTests(unittest.TestCase):
             "latitude": 46.3547, "longitude": 7.2036, "base_elevation": 1300, "peak_elevation": 3000,
         })
         self.assertEqual((g3000["base_elev"], g3000["mid_elev"], g3000["peak_elev"]), (1300, 2150, 3000))
+        self.assertEqual((g3000["peak_lat"], g3000["peak_lon"]), (46.3267, 7.2031))
         self.assertTrue(g3000["is_glacier_peak"])
         self.assertFalse(g3000["is_glacier_mid"])
 

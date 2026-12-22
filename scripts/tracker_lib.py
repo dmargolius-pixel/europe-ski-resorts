@@ -39,7 +39,7 @@ RESORT_GEO_OVERRIDES: dict[str, dict[str, Any]] = {
     "engelberg": {"peak_lat": 46.7720, "peak_lon": 8.4378, "glacier_peak": True, "glacier_mid": False},
     "verbier": {"peak_lat": 46.0803, "peak_lon": 7.3189, "glacier_peak": True, "glacier_mid": False},
     "crans-montana": {"peak_lat": 46.3820, "peak_lon": 7.5160, "glacier_peak": True, "glacier_mid": False},
-    "glacier-3000": {"glacier_peak": True, "glacier_mid": False},
+    "glacier-3000": {"peak_lat": 46.3267, "peak_lon": 7.2031, "glacier_peak": True, "glacier_mid": False},
     "st-moritz": {"peak_lat": 46.5040, "peak_lon": 9.7950, "glacier_peak": False, "glacier_mid": False},
     "grindelwald": {"peak_lat": 46.5780, "peak_lon": 7.9620, "glacier_peak": False, "glacier_mid": False},
     "adelboden-lenk": {"peak_lat": 46.4250, "peak_lon": 7.5280, "glacier_peak": False, "glacier_mid": False},
