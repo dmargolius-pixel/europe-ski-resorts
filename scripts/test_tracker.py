@@ -13,6 +13,7 @@ import fetch_all_trackers
 from build_climatology import compute_resort_climatology_from_daily
 from payload_builders import build_extended_payload, build_personal_payloads, build_public_payloads
 from snowpack_model import (
+    apply_base_tier_nwp_guard,
     extract_tier_metrics,
     find_current_hour_end_idx,
     resolve_raw_snow_depth_cm,
@@ -545,6 +546,94 @@ class TrackerPipelineTests(unittest.TestCase):
         assert state is not None
         self.assertEqual(pack, 0.0)
         self.assertEqual(state["elev_m"], 1576)
+
+    def test_apply_base_tier_nwp_guard_blocks_warm_valley_bleed_with_light_snow(self) -> None:
+        # Stubai / Ischgl / St. Anton pattern: freezing line >250 m above village and <2 cm modelled.
+        stubai = apply_base_tier_nwp_guard(
+            raw_depth_cm=79.0, modelled_depth_cm=1.2, elev_m=1695,
+            avg_freezing_m=2322.0, snow_cm=1.6, is_base_tier=True,
+        )
+        ischgl = apply_base_tier_nwp_guard(
+            raw_depth_cm=59.0, modelled_depth_cm=1.0, elev_m=1400,
+            avg_freezing_m=2007.0, snow_cm=1.3, is_base_tier=True,
+        )
+        st_anton = apply_base_tier_nwp_guard(
+            raw_depth_cm=38.0, modelled_depth_cm=0.8, elev_m=1304,
+            avg_freezing_m=2013.0, snow_cm=1.3, is_base_tier=True,
+        )
+        # Deeper warm-valley pack (>=2 cm modelled) still permits up to 5 cm of recent base snow.
+        obertauern_mild = apply_base_tier_nwp_guard(
+            raw_depth_cm=46.0, modelled_depth_cm=25.3, elev_m=1630,
+            avg_freezing_m=2110.0, snow_cm=3.9, is_base_tier=True,
+        )
+        self.assertEqual(stubai, 1.2)
+        self.assertEqual(ischgl, 1.0)
+        self.assertEqual(st_anton, 0.8)
+        self.assertEqual(obertauern_mild, 29.2)
+
+    def test_apply_base_tier_nwp_guard_preserves_cold_high_snowy_villages(self) -> None:
+        # Cold high-altitude villages with deep modelled snowpacks keep realistic raw depths.
+        val_thorens = apply_base_tier_nwp_guard(
+            raw_depth_cm=140.0, modelled_depth_cm=124.2, elev_m=2300,
+            avg_freezing_m=2200.0, snow_cm=19.0, is_base_tier=True,
+        )
+        avoriaz = apply_base_tier_nwp_guard(
+            raw_depth_cm=155.0, modelled_depth_cm=135.1, elev_m=1800,
+            avg_freezing_m=1700.0, snow_cm=33.5, is_base_tier=True,
+        )
+        obertauern_cold = apply_base_tier_nwp_guard(
+            raw_depth_cm=45.0, modelled_depth_cm=28.0, elev_m=1630,
+            avg_freezing_m=1500.0, snow_cm=12.0, is_base_tier=True,
+        )
+        self.assertEqual(val_thorens, 140.0)
+        self.assertEqual(avoriaz, 155.0)
+        self.assertEqual(obertauern_cold, 45.0)
+
+    def test_apply_base_tier_nwp_guard_caps_steep_canyon_divergence(self) -> None:
+        # Obergurgl pattern: freezing line within 250 m of village, raw NWP triples modelled pack.
+        obergurgl = apply_base_tier_nwp_guard(
+            raw_depth_cm=76.0, modelled_depth_cm=15.7, elev_m=1930,
+            avg_freezing_m=2092.0, snow_cm=2.3, is_base_tier=True,
+        )
+        self.assertEqual(obergurgl, 35.7)
+
+        # Bare canyon village (<2 cm modelled) with freezing line just above base (Saas-Fee pattern).
+        saas_fee = apply_base_tier_nwp_guard(
+            raw_depth_cm=79.0, modelled_depth_cm=0.1, elev_m=1800,
+            avg_freezing_m=2044.0, snow_cm=0.1, is_base_tier=True,
+        )
+        self.assertEqual(saas_fee, 0.2)
+
+    def test_apply_base_tier_nwp_guard_ignores_non_base_tiers_and_isolates_state(self) -> None:
+        # Mid and peak tiers (is_base_tier=False) must pass through untouched.
+        mid_depth = apply_base_tier_nwp_guard(
+            raw_depth_cm=95.0, modelled_depth_cm=15.0, elev_m=2100,
+            avg_freezing_m=2600.0, snow_cm=1.5, is_base_tier=False,
+        )
+        self.assertEqual(mid_depth, 95.0)
+
+        # End-to-end check: extract_tier_metrics applies the guard and keeps state['pack_cm'] isolated.
+        times = _hourly_series("2026-12-15T00:00", 8 * 24)
+        snow = [0.0] * len(times)
+        snow[-5] = 1.6
+        hourly = {
+            "time": times,
+            "snowfall": snow,
+            "precipitation": snow,
+            "freezing_level_height": [2320.0] * len(times),
+            "snow_depth": [0.79] * len(times),
+            "temperature_2m": [2.0] * len(times),
+        }
+        metrics, state = extract_tier_metrics(
+            hourly,
+            elev_m=1695,
+            utc_offset_seconds=3600,
+            is_base_tier=True,
+            now_utc=datetime(2026, 12, 23, 5, 15, tzinfo=timezone.utc),
+        )
+        assert state is not None
+        self.assertLessEqual(metrics["depth_cm"], 3.0)
+        self.assertLess(state["pack_cm"], 2.0)
 
 
 if __name__ == "__main__":

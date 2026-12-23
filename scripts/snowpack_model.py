@@ -190,6 +190,37 @@ def resolve_raw_snow_depth_cm(
     return round(adjusted_cm, 1), nwp_floor_cm
 
 
+def apply_base_tier_nwp_guard(
+    raw_depth_cm: float,
+    modelled_depth_cm: float,
+    elev_m: int,
+    avg_freezing_m: float,
+    snow_cm: float,
+    is_base_tier: bool,
+) -> float:
+    """Cap coarse NWP grid-cell snow_depth bleed at the village-base tier."""
+    if not is_base_tier or raw_depth_cm <= 0.0:
+        return raw_depth_cm
+
+    recent_snow_allowance = min(5.0, max(0.0, snow_cm))
+
+    # Layer 1 - Warm-Valley Cap: when freezing level sits >250 m above village base,
+    # never drop the guard for a light dusting. Bare/melted valleys (<2 cm modelled)
+    # stay strictly at modelled depth; deeper packs allow up to 5 cm of recent base snow.
+    if avg_freezing_m > (elev_m + 250):
+        max_allowed_raw = modelled_depth_cm if modelled_depth_cm < 2.0 else (modelled_depth_cm + recent_snow_allowance)
+        return round(min(raw_depth_cm, max_allowed_raw), 1)
+
+    # Layer 2 - Steep-Canyon Divergence Cap: applies at all freezing levels for base tier
+    # so coarse mountain grid cells cannot wildly outrun the downscaled hourly model.
+    if modelled_depth_cm < 2.0 and avg_freezing_m > elev_m:
+        max_allowed_raw = modelled_depth_cm + recent_snow_allowance
+    else:
+        max_allowed_raw = max(modelled_depth_cm * 1.35 + 10.0, modelled_depth_cm + 20.0)
+
+    return round(min(raw_depth_cm, max_allowed_raw), 1)
+
+
 def extract_tier_metrics(
     hourly_data: dict[str, Any],
     elev_m: int,
@@ -253,8 +284,14 @@ def extract_tier_metrics(
     if isinstance(next_state, dict):
         next_state["nwp_glacier_floor_cm"] = updated_nwp_floor
 
-    if is_base_tier and avg_freezing_m > (elev_m + 250) and snow_cm < 1.0:
-        raw_depth_cm = 0.0
+    raw_depth_cm = apply_base_tier_nwp_guard(
+        raw_depth_cm=raw_depth_cm,
+        modelled_depth_cm=modelled_depth_cm,
+        elev_m=elev_m,
+        avg_freezing_m=avg_freezing_m,
+        snow_cm=snow_cm,
+        is_base_tier=is_base_tier,
+    )
 
     final_depth_cm = max(raw_depth_cm, modelled_depth_cm)
     return {
