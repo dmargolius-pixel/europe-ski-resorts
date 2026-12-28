@@ -241,7 +241,7 @@
       "longitude": 15.32,
       "base_elevation": 851,
       "peak_elevation": 1267,
-      "runs_km": 11.5
+      "runs_km": 12
     },
     {
       "slug": "dachstein-krippenstein",
@@ -362,7 +362,7 @@
       "longitude": 9.907,
       "base_elevation": 1485,
       "peak_elevation": 2000,
-      "runs_km": 15
+      "runs_km": 12
     },
     {
       "slug": "fendels",
@@ -428,7 +428,7 @@
       "longitude": 14.76,
       "base_elevation": 680,
       "peak_elevation": 825,
-      "runs_km": 2.8
+      "runs_km": 3
     },
     {
       "slug": "fuegen-spieljoch",
@@ -813,7 +813,7 @@
       "longitude": 14.5,
       "base_elevation": 1130,
       "peak_elevation": 1370,
-      "runs_km": 2.5
+      "runs_km": 2
     },
     {
       "slug": "kappl",
@@ -3871,7 +3871,7 @@
       "longitude": 10.8749,
       "base_elevation": 2011,
       "peak_elevation": 3212,
-      "runs_km": 30
+      "runs_km": 42
     },
     {
       "slug": "schwemmalm",
