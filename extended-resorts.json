@@ -2,7 +2,7 @@
   "schema_version": 1,
   "min_runs_km": 0,
   "scope": "All open European resorts",
-  "resort_count": 445,
+  "resort_count": 455,
   "country_count": 27,
   "countries": [
     "Albania",
@@ -1971,6 +1971,17 @@
       "runs_km": 250
     },
     {
+      "slug": "alpe-du-grand-serre",
+      "tracker_id": "alpe-du-grand-serre",
+      "name": "Alpe du Grand Serre",
+      "country": "France",
+      "latitude": 45.04412,
+      "longitude": 5.825944,
+      "base_elevation": 1367,
+      "peak_elevation": 2184,
+      "runs_km": 55
+    },
+    {
       "slug": "areches-beaufort",
       "tracker_id": "areches-beaufort",
       "name": "Arêches-Beaufort",
@@ -2180,6 +2191,17 @@
       "runs_km": 26
     },
     {
+      "slug": "hirmentaz-les-haberes",
+      "tracker_id": "hirmentaz-les-haberes",
+      "name": "Hirmentaz - Les Habères",
+      "country": "France",
+      "latitude": 46.256606,
+      "longitude": 6.530689,
+      "base_elevation": 1100,
+      "peak_elevation": 1610,
+      "runs_km": 50
+    },
+    {
       "slug": "isola-2000",
       "tracker_id": "isola-2000",
       "name": "Isola 2000",
@@ -2224,6 +2246,17 @@
       "runs_km": null
     },
     {
+      "slug": "la-norma",
+      "tracker_id": "la-norma",
+      "name": "La Norma",
+      "country": "France",
+      "latitude": 45.2023,
+      "longitude": 6.698766,
+      "base_elevation": 1350,
+      "peak_elevation": 2750,
+      "runs_km": 65
+    },
+    {
       "slug": "la-pierre-saint-martin",
       "tracker_id": "la-pierre-saint-martin",
       "name": "La Pierre Saint-Martin",
@@ -2257,6 +2290,17 @@
       "runs_km": 160
     },
     {
+      "slug": "le-devoluy",
+      "tracker_id": "le-devoluy",
+      "name": "Le Dévoluy",
+      "country": "France",
+      "latitude": 44.677139,
+      "longitude": 5.926679,
+      "base_elevation": 1500,
+      "peak_elevation": 2500,
+      "runs_km": 100
+    },
+    {
       "slug": "le-grand-bornand",
       "tracker_id": "le-grand-bornand",
       "name": "Le Grand Bornand",
@@ -2288,6 +2332,17 @@
       "base_elevation": 1200,
       "peak_elevation": 1840,
       "runs_km": 41
+    },
+    {
+      "slug": "le-sauze",
+      "tracker_id": "le-sauze",
+      "name": "Le Sauze",
+      "country": "France",
+      "latitude": 44.369543,
+      "longitude": 6.69109,
+      "base_elevation": 1400,
+      "peak_elevation": 2450,
+      "runs_km": 65
     },
     {
       "slug": "les-7-laux",
@@ -2365,6 +2420,17 @@
       "base_elevation": 1172,
       "peak_elevation": 2002,
       "runs_km": 600
+    },
+    {
+      "slug": "les-houches",
+      "tracker_id": "les-houches",
+      "name": "Les Houches",
+      "country": "France",
+      "latitude": 45.890388,
+      "longitude": 6.798735,
+      "base_elevation": 950,
+      "peak_elevation": 1900,
+      "runs_km": 55
     },
     {
       "slug": "les-karellis",
@@ -2464,6 +2530,17 @@
       "base_elevation": 1050,
       "peak_elevation": 2350,
       "runs_km": 325
+    },
+    {
+      "slug": "montclar-les-2-vallees",
+      "tracker_id": "montclar-les-2-vallees",
+      "name": "Montclar Les 2 Vallées",
+      "country": "France",
+      "latitude": 44.409317,
+      "longitude": 6.347806,
+      "base_elevation": 1350,
+      "peak_elevation": 2500,
+      "runs_km": 50
     },
     {
       "slug": "montgenevre",
@@ -2829,6 +2906,17 @@
       "runs_km": 185
     },
     {
+      "slug": "villard-de-lans-correncon-en-vercors",
+      "tracker_id": "villard-de-lans-correncon-en-vercors",
+      "name": "Villard-de-Lans - Corrençon-en-Vercors",
+      "country": "France",
+      "latitude": 45.070641,
+      "longitude": 5.55227,
+      "base_elevation": 1050,
+      "peak_elevation": 2050,
+      "runs_km": 125
+    },
+    {
       "slug": "gudauri",
       "tracker_id": "gudauri",
       "name": "Gudauri",
@@ -3170,6 +3258,17 @@
       "runs_km": 150
     },
     {
+      "slug": "chiesa-in-valmalenco",
+      "tracker_id": "chiesa-in-valmalenco",
+      "name": "Chiesa in Valmalenco",
+      "country": "Italy",
+      "latitude": 46.267,
+      "longitude": 9.849,
+      "base_elevation": 1000,
+      "peak_elevation": 2353,
+      "runs_km": 50
+    },
+    {
       "slug": "civetta",
       "tracker_id": "civetta",
       "name": "Civetta",
@@ -3476,6 +3575,17 @@
       "base_elevation": 1121,
       "peak_elevation": 3000,
       "runs_km": 100
+    },
+    {
+      "slug": "piani-di-bobbio",
+      "tracker_id": "piani-di-bobbio",
+      "name": "Piani di Bobbio",
+      "country": "Italy",
+      "latitude": 45.9554,
+      "longitude": 9.4641,
+      "base_elevation": 1340,
+      "peak_elevation": 1950,
+      "runs_km": 35
     },
     {
       "slug": "piano-battaglia",
