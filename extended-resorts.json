@@ -2,7 +2,7 @@
   "schema_version": 1,
   "min_runs_km": 0,
   "scope": "All open European resorts",
-  "resort_count": 455,
+  "resort_count": 468,
   "country_count": 27,
   "countries": [
     "Albania",
@@ -2059,6 +2059,17 @@
       "runs_km": 36
     },
     {
+      "slug": "chabanon",
+      "tracker_id": "chabanon",
+      "name": "Chabanon",
+      "country": "France",
+      "latitude": 44.3612,
+      "longitude": 6.2981,
+      "base_elevation": 1530,
+      "peak_elevation": 2030,
+      "runs_km": 40
+    },
+    {
       "slug": "chamonix",
       "tracker_id": "chamonix",
       "name": "Chamonix",
@@ -2288,6 +2299,17 @@
       "base_elevation": 1850,
       "peak_elevation": 2800,
       "runs_km": 160
+    },
+    {
+      "slug": "le-collet-dallevard",
+      "tracker_id": "le-collet-dallevard",
+      "name": "Le Collet d'Allevard",
+      "country": "France",
+      "latitude": 45.3941,
+      "longitude": 6.1105,
+      "base_elevation": 1450,
+      "peak_elevation": 2100,
+      "runs_km": 35
     },
     {
       "slug": "le-devoluy",
@@ -2532,6 +2554,17 @@
       "runs_km": 325
     },
     {
+      "slug": "molines-saint-veran",
+      "tracker_id": "molines-saint-veran",
+      "name": "Molines - Saint-Véran",
+      "country": "France",
+      "latitude": 44.7259,
+      "longitude": 6.8439,
+      "base_elevation": 1740,
+      "peak_elevation": 2830,
+      "runs_km": 35
+    },
+    {
       "slug": "montclar-les-2-vallees",
       "tracker_id": "montclar-les-2-vallees",
       "name": "Montclar Les 2 Vallées",
@@ -2618,6 +2651,17 @@
       "base_elevation": 1600,
       "peak_elevation": 3226,
       "runs_km": 425
+    },
+    {
+      "slug": "pelvoux-vallouise",
+      "tracker_id": "pelvoux-vallouise",
+      "name": "Pelvoux-Vallouise",
+      "country": "France",
+      "latitude": 44.8648,
+      "longitude": 6.4894,
+      "base_elevation": 1250,
+      "peak_elevation": 2300,
+      "runs_km": 25
     },
     {
       "slug": "peyragudes",
@@ -3269,6 +3313,17 @@
       "runs_km": 50
     },
     {
+      "slug": "cima-piazzi-san-colombano",
+      "tracker_id": "cima-piazzi-san-colombano",
+      "name": "Cima Piazzi - San Colombano",
+      "country": "Italy",
+      "latitude": 46.4848,
+      "longitude": 10.2995,
+      "base_elevation": 1342,
+      "peak_elevation": 2360,
+      "runs_km": 25
+    },
+    {
       "slug": "civetta",
       "tracker_id": "civetta",
       "name": "Civetta",
@@ -3289,6 +3344,17 @@
       "base_elevation": 1760,
       "peak_elevation": 2300,
       "runs_km": 400
+    },
+    {
+      "slug": "colere-2200",
+      "tracker_id": "colere-2200",
+      "name": "Colere 2200",
+      "country": "Italy",
+      "latitude": 45.9734,
+      "longitude": 10.0811,
+      "base_elevation": 1050,
+      "peak_elevation": 2200,
+      "runs_km": 25
     },
     {
       "slug": "cortina-dampezzo",
@@ -3366,6 +3432,17 @@
       "base_elevation": 1300,
       "peak_elevation": 2180,
       "runs_km": 62
+    },
+    {
+      "slug": "forni-di-sopra",
+      "tracker_id": "forni-di-sopra",
+      "name": "Forni di Sopra",
+      "country": "Italy",
+      "latitude": 46.4208,
+      "longitude": 12.5856,
+      "base_elevation": 907,
+      "peak_elevation": 2067,
+      "runs_km": 13
     },
     {
       "slug": "gambarie-daspromonte",
@@ -3454,6 +3531,17 @@
       "base_elevation": 1816,
       "peak_elevation": 2798,
       "runs_km": 115
+    },
+    {
+      "slug": "macugnaga",
+      "tracker_id": "macugnaga",
+      "name": "Macugnaga",
+      "country": "Italy",
+      "latitude": 45.9682,
+      "longitude": 7.9675,
+      "base_elevation": 1322,
+      "peak_elevation": 2875,
+      "runs_km": 22
     },
     {
       "slug": "madesimo",
@@ -3577,6 +3665,28 @@
       "runs_km": 100
     },
     {
+      "slug": "pejo-3000",
+      "tracker_id": "pejo-3000",
+      "name": "Pejo 3000",
+      "country": "Italy",
+      "latitude": 46.3612,
+      "longitude": 10.6736,
+      "base_elevation": 1400,
+      "peak_elevation": 3000,
+      "runs_km": 20
+    },
+    {
+      "slug": "piancavallo",
+      "tracker_id": "piancavallo",
+      "name": "Piancavallo",
+      "country": "Italy",
+      "latitude": 46.1072,
+      "longitude": 12.5177,
+      "base_elevation": 1280,
+      "peak_elevation": 1805,
+      "runs_km": 14
+    },
+    {
       "slug": "piani-di-bobbio",
       "tracker_id": "piani-di-bobbio",
       "name": "Piani di Bobbio",
@@ -3632,6 +3742,17 @@
       "runs_km": 400
     },
     {
+      "slug": "prali",
+      "tracker_id": "prali",
+      "name": "Prali",
+      "country": "Italy",
+      "latitude": 44.8927,
+      "longitude": 7.0484,
+      "base_elevation": 1455,
+      "peak_elevation": 2488,
+      "runs_km": 10
+    },
+    {
       "slug": "ratschings-jaufen",
       "tracker_id": "ratschings-jaufen",
       "name": "Ratschings-Jaufen",
@@ -3676,6 +3797,17 @@
       "runs_km": 100
     },
     {
+      "slug": "san-domenico-di-varzo",
+      "tracker_id": "san-domenico-di-varzo",
+      "name": "San Domenico di Varzo",
+      "country": "Italy",
+      "latitude": 46.2564,
+      "longitude": 8.2036,
+      "base_elevation": 1420,
+      "peak_elevation": 2500,
+      "runs_km": 35
+    },
+    {
       "slug": "san-martino-di-castrozza",
       "tracker_id": "san-martino-di-castrozza",
       "name": "San Martino di Castrozza",
@@ -3707,6 +3839,17 @@
       "base_elevation": 1738,
       "peak_elevation": 2800,
       "runs_km": 35
+    },
+    {
+      "slug": "sappada",
+      "tracker_id": "sappada",
+      "name": "Sappada",
+      "country": "Italy",
+      "latitude": 46.5656,
+      "longitude": 12.6908,
+      "base_elevation": 1245,
+      "peak_elevation": 2024,
+      "runs_km": 15
     },
     {
       "slug": "sauze-doulx",
