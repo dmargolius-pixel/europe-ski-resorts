@@ -2,7 +2,7 @@
   "schema_version": 1,
   "min_runs_km": 0,
   "scope": "All open European resorts",
-  "resort_count": 468,
+  "resort_count": 467,
   "country_count": 27,
   "countries": [
     "Albania",
@@ -440,17 +440,6 @@
       "base_elevation": 650,
       "peak_elevation": 2054,
       "runs_km": 21
-    },
-    {
-      "slug": "gaissau-hintersee",
-      "tracker_id": "gaissau-hintersee",
-      "name": "Gaißau-Hintersee",
-      "country": "Austria",
-      "latitude": 47.703,
-      "longitude": 13.2165,
-      "base_elevation": 750,
-      "peak_elevation": 1567,
-      "runs_km": 40
     },
     {
       "slug": "galsterberg",
